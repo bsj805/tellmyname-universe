@@ -8,7 +8,7 @@ directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "none"
 html_handling = "none"
-run_worker_first = ["/", "/level/*", "/name/*", "/worldcup*", "/myhome*", "/food*", "/job*", "/car*", "/r2/*", "/images/*", "/i18n/*", "/src/lib/*", "/api/*"]
+run_worker_first = ["/", "/guides*", "/gallery*", "/level/*", "/name/*", "/worldcup*", "/myhome*", "/food*", "/job*", "/car*", "/r2/*", "/images/*", "/i18n/*", "/src/lib/*", "/api/*"]
 
 [[routes]]
 pattern = "tellmyname.app"

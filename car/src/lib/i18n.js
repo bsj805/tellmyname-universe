@@ -321,7 +321,7 @@ export const UI_STRINGS = {
       art2P2: '또한 짝수 단계(0, 2, 4...)는 지구상에 실존했거나 실제 탑승 가능한 이색 차량과 생물 라이딩을, 홀수 단계(1, 3, 5...)는 영화·소설·애니·SF 속 허구의 탈것을 1단계 단위로 50:50 교차 배치하여 언제 타던 탈것인지, 추산 가격·유지비는 얼마인지, 특별한 주행 성능과 AI 수석 정비사 한 줄 시승 총평까지 생생하게 제공합니다.',
       art3Title: '🛡️ 3. 개인정보 저장 없는 안전한 테스트 & 9:16 인스타 스토리·카톡 공유',
       art3P1: '나에게 어울리는 자동차(MyCar)는 검색창에 입력한 어떠한 이름이나 검색 기록도 서버에 저장하지 않습니다. 모든 이름 획수 분석과 해시 매핑은 즉시 계산되므로 누구나 안심하고 즐길 수 있습니다.',
-      art3P2: '고정 공유 주소(car.tellmyname.app/name/이름)와 9:16 고해상도 인스타그램 스토리 카드 생성 기능을 통해 카카오톡, 인스타그램 스토리, X(트위터)로 내 시승 감정서 이미지를 간편하게 저장하고 공유해 보세요!',
+      art3P2: '고정 공유 주소(tellmyname.app/car/name/이름)와 9:16 고해상도 인스타그램 스토리 카드 생성 기능을 통해 카카오톡, 인스타그램 스토리, X(트위터)로 내 시승 감정서 이미지를 간편하게 저장하고 공유해 보세요!',
       art4Title: '🏆 4. 탈것 이상형 월드컵 — 최악 중 최선 vs 최선 중 최악',
       art4P1: '지금 당장 타고 출근해야 한다면 어떤 탈것을 고르시겠습니까? MyCar의 탈것 이상형 월드컵에서는 16강·32강·64강·128강·256강 토너먼트를 두 가지 반전 테마로 즐길 수 있습니다. 최악 중 최선 월드컵에서는 0~499단계 폭망 탈것 중 그나마 타고 다닐 만한 최선(최애 똥차)을 뽑고, 최선 중 최악 월드컵에서는 500~1,000단계 드림카·초월 탈것 중 의외로 제일 타기 싫은 최악을 가려냅니다.',
       art4P2: '동일 시드 URL 공유(?round=32&seed=...) 기능으로 친구에게 똑같은 대진표를 보내 서로의 선택을 비교할 수 있으며, 모바일 화면에서도 상하 스크롤을 통해 두 탈것의 사진과 스펙을 편하게 비교하고 터치할 수 있습니다.'
@@ -512,7 +512,7 @@ export const UI_STRINGS = {
       art2P2: 'Even levels strictly showcase real-world rides & animals, while odd levels bring fictional sci-fi & fantasy rides to life—complete with era, estimated price, special performance, and AI Chief Mechanic verdict.',
       art3Title: '🛡️ 3. Zero Data Storage & 9:16 Instagram Story Sharing',
       art3P1: 'MyCar stores no names or search logs on any server. Every stroke hash calculation happens deterministically on the fly.',
-      art3P2: 'Share your permanent result URL (car.tellmyname.app/name/Name) or download a crisp 9:16 Instagram Story card in one tap!',
+      art3P2: 'Share your permanent result URL (tellmyname.app/car/name/Name) or download a crisp 9:16 Instagram Story card in one tap!',
       art4Title: '🏆 4. Vehicle World Cup — Best of the Worst vs Worst of the Best',
       art4P1: 'Choose between Best of the Worst (Lv.0-499) and Worst of the Best (Lv.500-1000) across 16 to 256 brackets.',
       art4P2: 'Share exact tournament bracket seeds (?round=32&seed=...) with friends and compare choices with mobile vertical scroll.'
@@ -2762,7 +2762,11 @@ export function localizeCarConcept(car, lang = 'ko', nameQuery = null) {
   const estimatedPrice = masterEn?.estimatedPrice || masterEn?.estimatedSalary || masterEn?.estimatedValue || (hasHangul(rawPrice) ? 'Priceless' : rawPrice);
   const rawFeature = car.specialFeature || car.specialDuty;
   const specialFeature = masterEn?.specialFeature || masterEn?.specialDuty || (hasHangul(rawFeature) ? 'Delivers extraordinary multiverse mobility performance.' : rawFeature);
-  const aiVerdict = masterEn?.aiVerdict || (hasHangul(car.aiVerdict) ? 'An iconic ride certified by the Multiverse Garage Registry.' : car.aiVerdict);
+  const rawVerdict = masterEn?.aiVerdict || (hasHangul(car.aiVerdict) ? 'An iconic ride certified by the Multiverse Garage Registry.' : car.aiVerdict);
+  const aiVerdict = String(rawVerdict || '')
+    .replace(/\s*[—-]\s*Peak legendary dream mobility!?/gi, '')
+    .replace(/\s*[—-]\s*Tier\s*#\d+/gi, '')
+    .trim() || `Level ${lv} ${title} — ${categoryLabel}.`;
 
   return {
     ...car,

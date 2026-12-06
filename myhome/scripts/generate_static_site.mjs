@@ -178,46 +178,77 @@ export async function buildStaticSite() {
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/" />`
   ]);
 
+  const guideSlugs = [
+    'world-architecture-styles',
+    'extreme-habitat-engineering',
+    'korean-housing-evolution',
+    'korean-soul-food-culture',
+    'global-street-food-guide',
+    'ai-era-career-landscape',
+    'mobility-engineering-history',
+    'deterministic-hash-privacy'
+  ];
+
+  const cleanHreflang = (urlPath) => [
+    `    <xhtml:link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}${urlPath}" />`,
+    `    <xhtml:link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${urlPath}?lang=en" />`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${urlPath}" />`
+  ];
+
   const xmlMain = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
     '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     '  <url>',
     `    <loc>${SITE_ORIGIN}/</loc>`,
-    ...rootHreflangXml,
+    ...cleanHreflang('/'),
     `    <lastmod>${today}</lastmod>`,
     '    <changefreq>daily</changefreq>',
     '    <priority>1.0</priority>',
     '  </url>',
     '  <url>',
-    `    <loc>${SITE_ORIGIN}/worldcup</loc>`,
+    `    <loc>${SITE_ORIGIN}/guides</loc>`,
+    ...cleanHreflang('/guides'),
     `    <lastmod>${today}</lastmod>`,
     '    <changefreq>weekly</changefreq>',
-    '    <priority>0.9</priority>',
+    '    <priority>0.95</priority>',
     '  </url>',
+    ...guideSlugs.flatMap(slug => [
+      '  <url>',
+      `    <loc>${SITE_ORIGIN}/guides/${slug}</loc>`,
+      ...cleanHreflang(`/guides/${slug}`),
+      `    <lastmod>${today}</lastmod>`,
+      '    <changefreq>monthly</changefreq>',
+      '    <priority>0.9</priority>',
+      '  </url>'
+    ]),
     '  <url>',
-    `    <loc>${SITE_ORIGIN}/worldcup/worst-to-best</loc>`,
+    `    <loc>${SITE_ORIGIN}/gallery</loc>`,
+    ...cleanHreflang('/gallery'),
     `    <lastmod>${today}</lastmod>`,
     '    <changefreq>weekly</changefreq>',
-    '    <priority>0.9</priority>',
+    '    <priority>0.85</priority>',
     '  </url>',
     '  <url>',
-    `    <loc>${SITE_ORIGIN}/worldcup/best-to-worst</loc>`,
+    `    <loc>${SITE_ORIGIN}/food/</loc>`,
+    ...cleanHreflang('/food/'),
     `    <lastmod>${today}</lastmod>`,
     '    <changefreq>weekly</changefreq>',
-    '    <priority>0.9</priority>',
+    '    <priority>0.85</priority>',
     '  </url>',
     '  <url>',
-    `    <loc>${SITE_ORIGIN}/privacy.html</loc>`,
+    `    <loc>${SITE_ORIGIN}/job/</loc>`,
+    ...cleanHreflang('/job/'),
     `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>yearly</changefreq>',
-    '    <priority>0.3</priority>',
+    '    <changefreq>weekly</changefreq>',
+    '    <priority>0.8</priority>',
     '  </url>',
     '  <url>',
-    `    <loc>${SITE_ORIGIN}/terms.html</loc>`,
+    `    <loc>${SITE_ORIGIN}/car/</loc>`,
+    ...cleanHreflang('/car/'),
     `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>yearly</changefreq>',
-    '    <priority>0.3</priority>',
+    '    <changefreq>weekly</changefreq>',
+    '    <priority>0.8</priority>',
     '  </url>',
     '  <url>',
     `    <loc>${SITE_ORIGIN}/about.html</loc>`,
@@ -226,80 +257,28 @@ export async function buildStaticSite() {
     '    <priority>0.5</priority>',
     '  </url>',
     '  <url>',
-    `    <loc>${SITE_ORIGIN}/food/</loc>`,
+    `    <loc>${SITE_ORIGIN}/privacy.html</loc>`,
     `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>daily</changefreq>',
-    '    <priority>0.9</priority>',
+    '    <changefreq>yearly</changefreq>',
+    '    <priority>0.4</priority>',
     '  </url>',
     '  <url>',
-    `    <loc>${SITE_ORIGIN}/food/gallery</loc>`,
+    `    <loc>${SITE_ORIGIN}/terms.html</loc>`,
     `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>weekly</changefreq>',
-    '    <priority>0.9</priority>',
-    '  </url>',
-    '  <url>',
-    `    <loc>${SITE_ORIGIN}/job/</loc>`,
-    `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>daily</changefreq>',
-    '    <priority>0.9</priority>',
-    '  </url>',
-    '  <url>',
-    `    <loc>${SITE_ORIGIN}/car/</loc>`,
-    `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>daily</changefreq>',
-    '    <priority>0.9</priority>',
+    '    <changefreq>yearly</changefreq>',
+    '    <priority>0.4</priority>',
     '  </url>',
     '  <url>',
     `    <loc>${SITE_ORIGIN}/contact.html</loc>`,
     `    <lastmod>${today}</lastmod>`,
     '    <changefreq>monthly</changefreq>',
     '    <priority>0.5</priority>',
-    '  </url>'
+    '  </url>',
+    '</urlset>'
   ];
-
-  // All 1,000 levels from Lv.0 to Lv.999
-  for (let lv = MIN_LEVEL; lv <= MAX_LEVEL; lv++) {
-    xmlMain.push(
-      '  <url>',
-      `    <loc>${SITE_ORIGIN}/level/${lv}</loc>`,
-      '    <changefreq>weekly</changefreq>',
-      '    <priority>0.7</priority>',
-      '  </url>'
-    );
-  }
-  xmlMain.push('</urlset>');
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap-main.xml'), xmlMain.join('\n'), 'utf8');
 
-  // 5-d. dist/sitemap-images.xml (Google Image Sitemap for 1,000 levels)
-  console.log('\n[5-d] Generating sitemap-images.xml with Google Image Sitemap schema...');
-  const xmlImages = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-    '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
-  ];
-
-  for (let lv = MIN_LEVEL; lv <= MAX_LEVEL; lv++) {
-    const house = getHouseConceptByLevel(lv);
-    const padded = String(lv).padStart(5, '0');
-    const imageUrl = `${SITE_ORIGIN}/r2/houses/${padded}.webp`;
-    const pageUrl = `${SITE_ORIGIN}/level/${lv}`;
-
-    xmlImages.push(
-      '  <url>',
-      `    <loc>${pageUrl}</loc>`,
-      '    <image:image>',
-      `      <image:loc>${imageUrl}</image:loc>`,
-      `      <image:title>Lv.${lv} ${escapeXml(house.title)}</image:title>`,
-      `      <image:caption>Lv.${lv} ${escapeXml(house.title)} — ${escapeXml(house.specialFeature || '')}</image:caption>`,
-      '    </image:image>',
-      '  </url>'
-    );
-  }
-  xmlImages.push('</urlset>');
-  fs.writeFileSync(path.join(DIST_DIR, 'sitemap-images.xml'), xmlImages.join('\n'), 'utf8');
-  console.log('✔ Generated dist/sitemap-images.xml (1,000 house image URLs)');
-
-  // 5-e. dist/sitemap.xml (Clean Unified Sitemap Index — Zero self-reference, zero external subdomain split)
+  // 5-d. dist/sitemap.xml (Clean Unified Sitemap Index — High-value editorial & hub URLs only)
   const xmlIndex = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -307,14 +286,10 @@ export async function buildStaticSite() {
     `    <loc>${SITE_ORIGIN}/sitemap-main.xml</loc>`,
     `    <lastmod>${today}</lastmod>`,
     '  </sitemap>',
-    '  <sitemap>',
-    `    <loc>${SITE_ORIGIN}/sitemap-images.xml</loc>`,
-    `    <lastmod>${today}</lastmod>`,
-    '  </sitemap>',
     '</sitemapindex>'
   ];
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), xmlIndex.join('\n'), 'utf8');
-  console.log('✔ Generated sitemap.xml, sitemap-main.xml, and sitemap-images.xml (0 name URLs)');
+  console.log('✔ Generated clean sitemap.xml and sitemap-main.xml (High-value hub & editorial guides only)');
 
   // 6. dist/robots.txt 생성 (Yeti, Googlebot, kakaotalk, facebookexternalhit 명시 허용)
   console.log('\n[6/8] Generating robots.txt with search crawler & scraper permissions...');

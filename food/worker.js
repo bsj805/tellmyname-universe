@@ -6,6 +6,7 @@ import {
   SITE_NAME,
   MEAL_CATEGORIES,
   MEAL_MAP,
+  getDeliveryCategoryLabel,
   formatFoodCode
 } from './src/lib/constants.js';
 import {
@@ -30,7 +31,9 @@ import {
   normalizeLang,
   detectLanguage,
   t,
-  localizeFood
+  localizeFood,
+  formatCaloriesForLang,
+  formatPriceForLang
 } from './src/lib/i18n.js';
 import {
   WORLDCUP_SEO_SLUGS,
@@ -96,6 +99,22 @@ function withSecurityHeaders(res) {
 
 
 export const INDEXNOW_KEY = 'a8f4c2e9b1d703654e2a9c8b7d6f1e3a';
+
+/**
+ * Remove AdSense script tag on noindex / thin / non-KO-EN fallback routes
+ */
+export function stripAdSenseScript(html) {
+  if (typeof html !== 'string') return html;
+  return html.replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^>]*><\/script>\s*/gi, '');
+}
+
+/**
+ * Only Korean (ko) and English (en) hubs are indexable & eligible for AdSense
+ */
+export function isIndexableLang(lang) {
+  const norm = normalizeLang(lang);
+  return norm === 'ko' || norm === 'en';
+}
 
 /**
  * HTML 특수 문자 이스케이프
@@ -216,7 +235,7 @@ export function getFallbackHtmlTemplate() {
 
 /**
  * 사이트맵 인덱스 XML 생성 (/sitemap.xml)
- * Method B: Only tellmyname.app/food & tellmyname.app open, 0 name doorway sitemaps
+ * Only curated hub pages (no duplicate tellmyname.app, no photodiary, no 401 thin /food/00001..00401 pages)
  */
 export function generateSitemapIndex(origin = SITE_ORIGIN) {
   const today = new Date().toISOString().slice(0, 10);
@@ -224,18 +243,6 @@ export function generateSitemapIndex(origin = SITE_ORIGIN) {
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>${origin}/sitemap-pages.xml</loc>
-    <lastmod>${today}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${origin}/sitemap-foods.xml</loc>
-    <lastmod>${today}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${origin}/sitemap-images.xml</loc>
-    <lastmod>${today}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://tellmyname.app/sitemap.xml</loc>
     <lastmod>${today}</lastmod>
   </sitemap>
   <sitemap>
@@ -248,10 +255,6 @@ export function generateSitemapIndex(origin = SITE_ORIGIN) {
   </sitemap>
   <sitemap>
     <loc>https://tellmyname.app/car/sitemap.xml</loc>
-    <lastmod>${today}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://photodiary.tellmyname.app/sitemap.xml</loc>
     <lastmod>${today}</lastmod>
   </sitemap>
 </sitemapindex>`;
@@ -466,20 +469,31 @@ export function localizeStaticShellHtml(html, lang = 'ko') {
     return match;
   });
 
-  // 4. Replace data-i18n-placeholder="key"
-  html = html.replace(/\bdata-i18n-placeholder=["']([^"']+)["']/gi, (match, key) => {
+  // 4. Replace placeholder when data-i18n-placeholder="key" is present
+  html = html.replace(/(<[^>]+?)\s+placeholder=["'][^"']*["']([^>]*?\bdata-i18n-placeholder=["']([^"']+)["'][^>]*>)/gi, (match, before, after, key) => {
     const val = t(norm, key);
     if (val && val !== key) {
-      return `placeholder="${escapeHtml(val)}" data-i18n-placeholder="${key}"`;
+      return `${before} placeholder="${escapeHtml(val)}"${after}`;
     }
     return match;
   });
+  // Also localize share modal selective tab label
+  html = html.replace(/✅\s*선택\s*메뉴\s*\(<span id="modal-selected-count">([^<]*)<\/span>끼\)/g, '✅ Selected (<span id="modal-selected-count">$1</span>)');
 
   // 5. Replace data-i18n-title="key"
   html = html.replace(/\bdata-i18n-title=["']([^"']+)["']/gi, (match, key) => {
     const val = t(norm, key);
     if (val && val !== key) {
       return `title="${escapeHtml(val)}" data-i18n-title="${key}"`;
+    }
+    return match;
+  });
+
+  // 5b. Replace aria-label when data-i18n-aria="key" is present
+  html = html.replace(/(<[^>]+?)\s+aria-label=["'][^"']*["']([^>]*?\bdata-i18n-aria=["']([^"']+)["'][^>]*>)/gi, (match, before, after, key) => {
+    const val = t(norm, key);
+    if (val && val !== key) {
+      return `${before} aria-label="${escapeHtml(val)}"${after}`;
     }
     return match;
   });
@@ -537,7 +551,19 @@ export function localizeStaticShellHtml(html, lang = 'ko') {
     ['나에게 어울리는 직업', 'MyJob'],
     ['나에게 어울리는 자동차', 'MyCar'],
     ['포토 다이어리', 'PhotoDiary'],
-    ['오늘 뭐 먹지?', 'TellMyName Food']
+    ['오늘 뭐 먹지?', 'TellMyName Food'],
+    ['소개 (About)', 'About'],
+    ['문의 (Contact)', 'Contact'],
+    ['정밀 시간 조절:', 'Fine-tune hour:'],
+    ['아침 추천 시간', 'Breakfast time'],
+    ['점심 추천 시간', 'Lunch time'],
+    ['간식 추천 시간', 'Snack time'],
+    ['저녁 추천 시간', 'Dinner time'],
+    ['야식 추천 시간', 'Late-night time'],
+    ['언어 선택 (Language)', 'Language'],
+    ['김서윤</span>님의', "Chloe</span>'s"],
+    ['</span>님의', "</span>'s"],
+    ['김서윤님의', "Chloe's"]
   ];
   for (const [k, v] of _foodEnPairs) {
     if (html.includes(k)) html = html.split(k).join(v);
@@ -690,9 +716,13 @@ export function renderMukbangSeoHtml(baseHtml, ssrPayload, origin = SITE_ORIGIN)
 
   const jsonLdScript = `<script type="application/ld+json">\n${JSON.stringify(jsonLdGraph, null, 2)}\n  </script>`;
 
-  const robotsMetaTag = isHome
+  const shouldIndex = isHome && isIndexableLang(normLang);
+  const robotsMetaTag = shouldIndex
     ? '<meta name="robots" content="index, follow" />'
     : '<meta name="robots" content="noindex, follow" />';
+  if (!shouldIndex) {
+    html = stripAdSenseScript(html);
+  }
 
   const headElements = [
     `<title>${escapeHtml(titleText)}</title>`,
@@ -765,8 +795,8 @@ export function renderMukbangSeoHtml(baseHtml, ssrPayload, origin = SITE_ORIGIN)
     `  </div>`,
     `  <div class="hero-spotlight-specs">`,
     `    <dl class="hero-specs-list">`,
-    `      <div class="hero-spec-item"><dt>${escapeHtml(t(normLang, 'calLabel') || '열량')}</dt><dd>${escapeHtml(activeRec?.calories || (normLang === 'ko' ? '균형 영양식' : 'Balanced'))}</dd></div>`,
-    `      <div class="hero-spec-item"><dt>${escapeHtml(t(normLang, 'priceLabel') || '예상 가격')}</dt><dd>${escapeHtml(activeRec?.priceRange || (normLang === 'ko' ? '시세 기준' : 'Standard'))}</dd></div>`,
+    `      <div class="hero-spec-item"><dt>${escapeHtml(t(normLang, 'calLabel') || '열량')}</dt><dd>${escapeHtml(formatCaloriesForLang(activeRec?.calories, normLang) || (normLang === 'ko' ? '균형 영양식' : 'Balanced'))}</dd></div>`,
+    `      <div class="hero-spec-item"><dt>${escapeHtml(t(normLang, 'priceLabel') || '예상 가격')}</dt><dd>${escapeHtml(formatPriceForLang(activeRec?.priceRange, normLang) || (normLang === 'ko' ? '시세 기준' : 'Standard'))}</dd></div>`,
     (normLang === 'ko' && activeRec?.pairingTip) ? `      <div class="hero-spec-item"><dt>페어링 팁</dt><dd>${escapeHtml(activeRec.pairingTip)}</dd></div>` : '',
     `    </dl>`,
     `  </div>`,
@@ -791,11 +821,11 @@ export function renderMukbangSeoHtml(baseHtml, ssrPayload, origin = SITE_ORIGIN)
             </div>
             <div class="meal-info-wrap">
               <span class="food-origin-pill">${escapeHtml(f?.originBadge || '')}</span>
-              <h3 class="food-card-title">${escapeHtml(f?.name || '추천 메뉴')}</h3>
+              <h3 class="food-card-title">${escapeHtml(f?.name || (normLang === 'ko' ? '추천 메뉴' : 'Recommended Dish'))}</h3>
               <p class="food-card-desc">${escapeHtml(f?.tagline || (normLang === 'ko' ? f?.funComment : '') || '')}</p>
               <div class="food-meta-tags">
-                <span class="meta-tag tag-cal">${escapeHtml(f?.calories || '')}</span>
-                <span class="meta-tag tag-price">${escapeHtml(f?.priceRange || '')}</span>
+                <span class="meta-tag tag-cal">${escapeHtml(formatCaloriesForLang(f?.calories, normLang) || '')}</span>
+                <span class="meta-tag tag-price">${escapeHtml(formatPriceForLang(f?.priceRange, normLang) || '')}</span>
               </div>
             </div>
           </div>
@@ -803,10 +833,11 @@ export function renderMukbangSeoHtml(baseHtml, ssrPayload, origin = SITE_ORIGIN)
   }).join('\n');
 
   // 3. web/index.html 특정 DOM 요소 주입
+  const heroAriaLabel = escapeHtml(t(normLang, 'ariaHeroCurrentMeal') || (normLang === 'ko' ? '현재 시간 추천 끼니' : 'Recommended meal for current time'));
   if (/<section\s+id=["']hero-current-meal["'][^>]*>[\s\S]*?<\/section>/i.test(html)) {
     html = html.replace(
       /<section\s+id=["']hero-current-meal["'][^>]*>[\s\S]*?<\/section>/i,
-      `<section id="hero-current-meal" class="hero-current-meal-section" aria-label="현재 시간 추천 끼니">\n${heroCardHtml}\n      </section>`
+      `<section id="hero-current-meal" class="hero-current-meal-section" aria-label="${heroAriaLabel}" data-i18n-aria="ariaHeroCurrentMeal">\n${heroCardHtml}\n      </section>`
     );
   } else if (/<section\s+id=["']recommendation-root["'][^>]*>[\s\S]*?<\/section>/i.test(html)) {
     html = html.replace(
@@ -960,7 +991,9 @@ export function renderFoodDetailSeoHtml(baseHtml, food, lang = 'ko', dict = null
 
   const jsonLdScript = `<script type="application/ld+json">\n${JSON.stringify(jsonLdGraph, null, 2)}\n  </script>`;
 
-  const robotsMetaTag = '<meta name="robots" content="index, follow" />';
+  // Thin /food/:code detail pages must always be noindex, follow and free of AdSense scripts
+  const robotsMetaTag = '<meta name="robots" content="noindex, follow" />';
+  html = stripAdSenseScript(html);
 
   const headElements = [
     `<title>${escapeHtml(titleText)}</title>`,
@@ -1009,48 +1042,57 @@ export function renderFoodDetailSeoHtml(baseHtml, food, lang = 'ko', dict = null
     html = `<head>\n  ${headMetadata}\n</head>\n` + html;
   }
 
-  // 검색엔진 크롤러를 위한 SSR 마크업 (h1 번역명 + p 태그에 영어명 및 한국어 원명 포함)
+  const formattedCal = formatCaloriesForLang(food.calories, normLang) || (normLang === 'ko' ? '균형 영양식' : 'Balanced Meal');
+  const formattedPrice = formatPriceForLang(food.priceRange, normLang) || (normLang === 'ko' ? '시세 기준' : 'Est. Price');
+  const localizedMealLabel = t(normLang, `meal_${food.primaryMeal || 'lunch'}`) || (food.primaryMeal || 'lunch');
+  const deliveryLabel = getDeliveryCategoryLabel(food.deliveryCategory, normLang);
+  const safeTagline = localized.tagline || (normLang === 'ko' ? (food.tagline || '') : `${deliveryLabel ? deliveryLabel + ' · ' : ''}Recommended for ${localizedMealLabel}.`);
+  const bilingualSubtitleHtml = normLang === 'ko'
+    ? `<p class="food-names-bilingual"><span class="food-name-en">English: <strong>${escapeHtml(food.englishName || '')}</strong></span></p>`
+    : (deliveryLabel ? `<p class="food-names-bilingual"><span class="food-name-en">Category: <strong>${escapeHtml(deliveryLabel)}</strong></span></p>` : '');
+
+  // 검색엔진 크롤러를 위한 SSR 마크업
   const ssrFoodCardHtml = `
     <article class="food-detail-ssr" id="food-detail-card" data-code="${escapeHtml(code)}" data-lang="${escapeHtml(normLang)}">
       <header class="food-detail-header">
         <div class="food-badge-group">
           <span class="food-origin-pill">${escapeHtml(localized.originBadge || '')}</span>
+          ${deliveryLabel ? `<span class="food-origin-pill">📦 ${escapeHtml(deliveryLabel)}</span>` : ''}
           <span class="food-code-pill">#${escapeHtml(code)}</span>
         </div>
         <h1 class="food-title-localized">${escapeHtml(localized.name)}</h1>
-        <p class="food-names-bilingual">
-          <span class="food-name-en">English: <strong>${escapeHtml(food.englishName || '')}</strong></span>
-          <span class="food-name-ko">한국어 원명: <strong>${escapeHtml(food.name || '')}</strong></span>
-        </p>
-        <p class="food-tagline">${escapeHtml(localized.tagline || food.tagline || '')}</p>
+        ${bilingualSubtitleHtml}
+        <p class="food-tagline">${escapeHtml(safeTagline)}</p>
       </header>
       <div class="food-detail-visual">
         <picture>
           <source srcset="https://img.tellmyname.app/foods/${code}.png" type="image/png">
-          <img src="${ogImageUrl}" alt="${escapeHtml(localized.name)} (${escapeHtml(food.englishName)} / ${escapeHtml(food.name)}) 일러스트" width="800" height="800" loading="eager" class="food-hero-img" />
+          <img src="${ogImageUrl}" alt="${escapeHtml(localized.name)}" width="800" height="800" loading="eager" class="food-hero-img" />
         </picture>
       </div>
       <div class="food-detail-specs">
         <dl class="food-specs-list">
-          <div class="spec-row"><dt>열량 / Calories</dt><dd>${escapeHtml(food.calories || '균형 영양식')}</dd></div>
-          <div class="spec-row"><dt>예상 가격 / Price</dt><dd>${escapeHtml(food.priceRange || '시세 기준')}</dd></div>
-          <div class="spec-row"><dt>추천 끼니 / Meal</dt><dd>${escapeHtml(food.primaryMeal || 'lunch')}</dd></div>
+          <div class="spec-row"><dt>${escapeHtml(t(normLang, 'calLabel') || 'Calories')}</dt><dd>${escapeHtml(formattedCal)}</dd></div>
+          <div class="spec-row"><dt>${escapeHtml(t(normLang, 'priceLabel') || 'Estimated Price')}</dt><dd>${escapeHtml(formattedPrice)}</dd></div>
+          <div class="spec-row"><dt>${normLang === 'ko' ? '추천 끼니' : 'Best Meal Window'}</dt><dd>${escapeHtml(localizedMealLabel)}</dd></div>
           ${normLang === 'ko' && food.pairingTip ? `<div class="spec-row"><dt>페어링 팁</dt><dd>${escapeHtml(food.pairingTip)}</dd></div>` : ''}
           ${normLang === 'ko' && food.funComment ? `<div class="spec-row"><dt>한줄평</dt><dd>${escapeHtml(food.funComment)}</dd></div>` : ''}
+          ${normLang !== 'ko' ? `<div class="spec-row"><dt>Serving Note</dt><dd>${escapeHtml(`Best enjoyed for ${localizedMealLabel}${deliveryLabel ? ` · ${deliveryLabel}` : ''}.`)}</dd></div>` : ''}
         </dl>
       </div>
       <div class="food-detail-nav">
-        <a href="${origin}/gallery?lang=${normLang}" class="btn btn-outline">← ${escapeHtml(t(normLang, 'detailBackBtn') || '도감 둘러보기')}</a>
-        <a href="${origin}/?lang=${normLang}" class="btn btn-primary">${escapeHtml(t(normLang, 'brandTitle') || '오늘 뭐 먹지?')}</a>
+        <a href="${origin}/gallery${normLang !== 'ko' ? '?lang=' + normLang : ''}" class="btn btn-outline">${escapeHtml(t(normLang, 'detailBackBtn') || 'Back to Gallery')}</a>
+        <a href="${origin}/${normLang !== 'ko' ? '?lang=' + normLang : ''}" class="btn btn-primary">${escapeHtml(t(normLang, 'brandTitle') || 'TellMyName Food')}</a>
       </div>
     </article>
   `.trim();
 
   // hero-current-meal 또는 main 요소 교체
+  const detailAriaLabel = normLang === 'ko' ? '음식 상세' : 'Food detail';
   if (/<section\s+id=["']hero-current-meal["'][^>]*>[\s\S]*?<\/section>/i.test(html)) {
     html = html.replace(
       /<section\s+id=["']hero-current-meal["'][^>]*>[\s\S]*?<\/section>/i,
-      `<section id="hero-current-meal" class="hero-current-meal-section" aria-label="음식 상세">\n${ssrFoodCardHtml}\n      </section>`
+      `<section id="hero-current-meal" class="hero-current-meal-section" aria-label="${detailAriaLabel}">\n${ssrFoodCardHtml}\n      </section>`
     );
   } else if (/<section\s+id=["']recommendation-root["'][^>]*>[\s\S]*?<\/section>/i.test(html)) {
     html = html.replace(
@@ -1142,7 +1184,13 @@ export function renderWorldCupSeoHtml(baseHtml, slug = '', lang = 'ko', origin =
 
   const jsonLdScript = `<script type="application/ld+json">\n${JSON.stringify(jsonLdGraph, null, 2)}\n  </script>`;
 
-  const robotsMetaTag = '<meta name="robots" content="index, follow" />';
+  const shouldIndexWc = isIndexableLang(normLang);
+  const robotsMetaTag = shouldIndexWc
+    ? '<meta name="robots" content="index, follow" />'
+    : '<meta name="robots" content="noindex, follow" />';
+  if (!shouldIndexWc) {
+    html = stripAdSenseScript(html);
+  }
 
   const headElements = [
     `<title>${escapeHtml(titleText)}</title>`,
@@ -1168,6 +1216,7 @@ export function renderWorldCupSeoHtml(baseHtml, slug = '', lang = 'ko', origin =
   html = html.replace(/<html(\s+[^>]*?)?lang=["'][^"']*["']/i, `<html$1lang="${normLang}"`);
   html = html
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
+    .replace(/<meta\s+name=["']robots["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']description["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']keywords["'][^>]*>/gi, '')
     .replace(/<link\s+rel=["']canonical["'][^>]*>/gi, '')
@@ -1183,20 +1232,28 @@ export function renderWorldCupSeoHtml(baseHtml, slug = '', lang = 'ko', origin =
   }
 
   // Static SSR SEO fallback content for non-JS crawlers
+  const wcNavLinks = normLang === 'ko'
+    ? `            <li><a href="/worldcup/breakfast">오늘의 아침 고르기 이상형 월드컵</a></li>
+            <li><a href="/worldcup/lunch">오늘의 점심 고르기 이상형 월드컵</a></li>
+            <li><a href="/worldcup/snack">오늘의 간식 고르기 이상형 월드컵</a></li>
+            <li><a href="/worldcup/dinner">오늘의 저녁 고르기 이상형 월드컵</a></li>
+            <li><a href="/worldcup/night">오늘의 야식 고르기 이상형 월드컵</a></li>
+            <li><a href="/worldcup/worst">최악의 음식 뽑기 이상형 월드컵</a></li>`
+    : `            <li><a href="/worldcup/breakfast?lang=${normLang}">Breakfast Food World Cup</a></li>
+            <li><a href="/worldcup/lunch?lang=${normLang}">Lunch Food World Cup</a></li>
+            <li><a href="/worldcup/snack?lang=${normLang}">Snack &amp; Dessert World Cup</a></li>
+            <li><a href="/worldcup/dinner?lang=${normLang}">Dinner Food World Cup</a></li>
+            <li><a href="/worldcup/night?lang=${normLang}">Late-Night Food World Cup</a></li>
+            <li><a href="/worldcup/worst?lang=${normLang}">Worst Food World Cup</a></li>`;
   const ssrFallback = `<div id="worldcup-view" class="worldcup-view">
       <section class="wc-setup-card">
         <div class="wc-hero-header">
           <h2 class="wc-hero-title">${escapeHtml(titleText)}</h2>
           <p class="wc-hero-desc">${escapeHtml(descText)}</p>
         </div>
-        <nav aria-label="음식 이상형 월드컵 카테고리">
+        <nav aria-label="${normLang === 'ko' ? '음식 이상형 월드컵 카테고리' : 'Food World Cup categories'}">
           <ul>
-            <li><a href="/worldcup/breakfast">오늘의 아침 고르기 이상형 월드컵</a></li>
-            <li><a href="/worldcup/lunch">오늘의 점심 고르기 이상형 월드컵</a></li>
-            <li><a href="/worldcup/snack">오늘의 간식 고르기 이상형 월드컵</a></li>
-            <li><a href="/worldcup/dinner">오늘의 저녁 고르기 이상형 월드컵</a></li>
-            <li><a href="/worldcup/night">오늘의 야식 고르기 이상형 월드컵</a></li>
-            <li><a href="/worldcup/worst">최악의 음식 뽑기 이상형 월드컵</a></li>
+${wcNavLinks}
           </ul>
         </nav>
       </section>
@@ -1275,7 +1332,13 @@ export function renderGallerySeoHtml(baseHtml, lang = 'ko', origin = SITE_ORIGIN
 
   const jsonLdScript = `<script type="application/ld+json">\n${JSON.stringify(jsonLdGraph, null, 2)}\n  </script>`;
 
-  const robotsMetaTag = '<meta name="robots" content="index, follow" />';
+  const shouldIndexGallery = isIndexableLang(normLang);
+  const robotsMetaTag = shouldIndexGallery
+    ? '<meta name="robots" content="index, follow" />'
+    : '<meta name="robots" content="noindex, follow" />';
+  if (!shouldIndexGallery) {
+    html = stripAdSenseScript(html);
+  }
 
   const headElements = [
     `<title>${escapeHtml(titleText)}</title>`,
@@ -1343,7 +1406,8 @@ export function renderGallerySeoHtml(baseHtml, lang = 'ko', origin = SITE_ORIGIN
     const sampleCards = ALL_FOODS.slice(0, 24).map(f => {
       const code = f.code || formatFoodCode(f.index || 1);
       const displayName = normLang === 'ko' ? f.name : (f.englishName || f.name);
-      const cal = f.calories ? `🔥 ${escapeHtml(f.calories)}` : '';
+      const formattedCal = formatCaloriesForLang(f.calories, normLang);
+      const cal = formattedCal ? `🔥 ${escapeHtml(formattedCal)}` : '';
       return `<article class="gallery-food-card"><a href="/food/${code}${normLang !== 'ko' ? '?lang=' + normLang : ''}" style="text-decoration:none;color:inherit;display:block;"><div class="gallery-card-thumb-wrap"><img src="https://img.tellmyname.app/foods/${code}.png" alt="${escapeHtml(displayName)}" class="gallery-card-thumb" loading="lazy" width="320" height="240" /><span class="gallery-code-badge">#${code}</span></div><div class="gallery-card-info"><h3 class="gallery-card-title">${escapeHtml(displayName)}</h3><div class="gallery-card-meta"><span>${cal}</span></div></div></a></article>`;
     }).join('\n');
     html = html

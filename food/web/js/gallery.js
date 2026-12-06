@@ -12,6 +12,7 @@ import {
   SITE_NAME,
   MEAL_CATEGORIES,
   FOOD_ORIGIN_GROUPS,
+  getDeliveryCategoryLabel,
   formatFoodCode,
   getFoodImageUrl
 } from '../../src/lib/constants.js';
@@ -25,7 +26,8 @@ import {
   SUPPORTED_LANG_CODES,
   t,
   normalizeLang,
-  localizeFood
+  localizeFood,
+  formatCaloriesForLang
 } from '../../src/lib/i18n.js';
 
 import {
@@ -411,6 +413,9 @@ export class GalleryController {
         displayLabel = t(this.lang, 'meal_' + cat.mealKey);
       } else if (cat.group === 'origin' && cat.originKey) {
         displayLabel = t(this.lang, 'origin_' + cat.originKey);
+        if (!displayLabel || displayLabel.startsWith('origin_')) {
+          displayLabel = this.lang === 'ko' ? cat.label : (cat.enLabel || cat.label);
+        }
       } else if (this.lang !== 'ko' && cat.enLabel) {
         displayLabel = cat.enLabel;
       }
@@ -459,50 +464,52 @@ export class GalleryController {
       const food = localizeFood(rawFood, this.lang, this.dict);
       const code = food.code || formatFoodCode(food.index || 1);
       const origin = FOOD_ORIGIN_GROUPS[food.originGroup] || { badge: '🍲 추천 메뉴', color: '#FFA94D' };
-      const localizedOrigin = t(this.lang, 'origin_' + food.originGroup) || origin.badge;
+      const rawOriginLabel = t(this.lang, 'origin_' + food.originGroup);
+      const localizedOrigin = (rawOriginLabel && !rawOriginLabel.startsWith('origin_'))
+        ? rawOriginLabel
+        : (this.lang === 'ko' ? origin.badge : '🍽️ Curated Dish');
+      const formattedCal = formatCaloriesForLang(food.calories, this.lang);
+      const detailHref = buildFoodUrl(code, this.lang);
+      const ariaLabel = this.lang === 'ko' ? `${food.name} 상세보기` : `View details for ${food.name}`;
 
       const card = document.createElement('article');
       card.className = 'gallery-food-card';
-      card.setAttribute('role', 'button');
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('aria-label', `${food.name} 상세보기`);
 
       const pngUrl = `https://img.tellmyname.app/foods/${code}.png`;
       const webpUrl = `/images/${code}.png`;
 
       card.innerHTML = `
-        <div class="gallery-card-thumb-wrap">
-          <img
-            src="${pngUrl}"
-            alt="${food.name}"
-            class="gallery-card-thumb"
-            loading="lazy"
-            onerror="this.onerror=null;this.src='${webpUrl}';"
-          />
-          <span class="gallery-code-badge">#${code}</span>
-        </div>
-        <div class="gallery-card-info">
-          <div class="gallery-card-origin" style="color: ${origin.color || '#FFA94D'};">
-            ${localizedOrigin}
+        <a href="${detailHref}" class="gallery-card-link" aria-label="${ariaLabel.replace(/"/g, '&quot;')}" style="display:block;text-decoration:none;color:inherit;height:100%;">
+          <div class="gallery-card-thumb-wrap">
+            <img
+              src="${pngUrl}"
+              alt="${food.name.replace(/"/g, '&quot;')}"
+              class="gallery-card-thumb"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${webpUrl}';"
+            />
+            <span class="gallery-code-badge">#${code}</span>
           </div>
-          <h3 class="gallery-card-title">${food.name}</h3>
-          <div class="gallery-card-meta">
-            ${food.calories ? `<span class="gallery-meta-cal">🔥 ${food.calories}</span>` : ''}
+          <div class="gallery-card-info">
+            <div class="gallery-card-origin" style="color: ${origin.color || '#FFA94D'};">
+              ${localizedOrigin}
+            </div>
+            <h3 class="gallery-card-title">${food.name}</h3>
+            <div class="gallery-card-meta">
+              ${formattedCal ? `<span class="gallery-meta-cal">🔥 ${formattedCal}</span>` : ''}
+            </div>
           </div>
-        </div>
+        </a>
       `;
 
-      const selectFood = () => {
-        this.openDetail(food, { pushState: true });
-      };
-
-      card.addEventListener('click', selectFood);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+      const linkEl = card.querySelector('.gallery-card-link');
+      if (linkEl) {
+        linkEl.addEventListener('click', (e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
           e.preventDefault();
-          selectFood();
-        }
-      });
+          this.openDetail(food, { pushState: true });
+        });
+      }
 
       this.gridContainer.appendChild(card);
     }
@@ -589,16 +596,21 @@ export class GalleryController {
       subTitleEl.style.display = sub ? 'block' : 'none';
     }
 
+    const origin = FOOD_ORIGIN_GROUPS[this.currentFood.originGroup] || { badge: '🍲 추천 메뉴', color: '#FFA94D' };
+    const rawOriginLabel = t(this.lang, 'origin_' + this.currentFood.originGroup);
+    const localizedOrigin = (rawOriginLabel && !rawOriginLabel.startsWith('origin_'))
+      ? rawOriginLabel
+      : (this.lang === 'ko' ? origin.badge : '🍽️ Curated Dish');
+    const deliveryLabel = getDeliveryCategoryLabel(this.currentFood.deliveryCategory, this.lang);
+
     if (originBadgeEl) {
-      const origin = FOOD_ORIGIN_GROUPS[this.currentFood.originGroup] || { badge: '🍲 추천 메뉴', color: '#FFA94D' };
-      const localizedOrigin = t(this.lang, 'origin_' + this.currentFood.originGroup) || origin.badge;
       originBadgeEl.textContent = localizedOrigin;
       originBadgeEl.style.borderColor = origin.color || '#FFA94D';
     }
 
     if (deliveryBadgeEl) {
-      if (this.currentFood.deliveryCategory) {
-        deliveryBadgeEl.textContent = `📦 ${this.currentFood.deliveryCategory.replace(/_/g, ' ')}`;
+      if (deliveryLabel) {
+        deliveryBadgeEl.textContent = `📦 ${deliveryLabel}`;
         deliveryBadgeEl.style.display = 'inline-block';
       } else {
         deliveryBadgeEl.style.display = 'none';
@@ -606,21 +618,43 @@ export class GalleryController {
     }
 
     if (calEl) {
-      calEl.textContent = this.currentFood.calories ? `🔥 ${this.currentFood.calories}` : '밸런스 식단';
+      const formattedCal = formatCaloriesForLang(this.currentFood.calories, this.lang);
+      calEl.textContent = formattedCal ? `🔥 ${formattedCal}` : (this.lang === 'ko' ? '밸런스 식단' : 'Balanced Meal');
     }
 
     if (priceEl) {
       priceEl.textContent = this.currentFood.priceRange ? `💰 ${formatPriceForLang(this.currentFood.priceRange, this.lang)}` : t(this.lang, 'canvasGreatPrice');
     }
 
+    // Resolve tagline reliably (including SSR initial payload fallback when dict is still loading)
+    let resolvedTagline = this.currentFood.tagline || '';
+    if (!resolvedTagline && typeof window !== 'undefined' && window.__INITIAL_MUKBANG_DATA__?.food) {
+      const ssrFood = window.__INITIAL_MUKBANG_DATA__.food;
+      const ssrCode = ssrFood.code || formatFoodCode(ssrFood.index || 0);
+      if (ssrCode === code && ssrFood.tagline && (this.lang === 'ko' || !/[가-힣]/.test(ssrFood.tagline))) {
+        resolvedTagline = ssrFood.tagline;
+      }
+    }
+    if (!resolvedTagline && this.lang !== 'ko') {
+      const cleanOrigin = String(localizedOrigin).replace(/^[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\s]+/u, '').trim() || 'Curated';
+      const mealName = t(this.lang, 'meal_' + (this.currentFood.primaryMeal || 'lunch'));
+      resolvedTagline = `${cleanOrigin} ${deliveryLabel ? `· ${deliveryLabel} ` : ''}selection recommended for ${mealName}.`;
+    }
+
     if (taglineEl) {
-      taglineEl.textContent = this.currentFood.tagline ? `"${this.currentFood.tagline}"` : '';
-      taglineEl.style.display = this.currentFood.tagline ? 'block' : 'none';
+      taglineEl.textContent = resolvedTagline ? `"${resolvedTagline}"` : '';
+      taglineEl.style.display = resolvedTagline ? 'block' : 'none';
     }
 
     if (pairingEl) {
       if (this.lang === 'ko' && this.currentFood.pairingTip) {
         pairingEl.textContent = `💡 꿀조합 팁: ${this.currentFood.pairingTip}`;
+        pairingEl.style.display = 'block';
+      } else if (this.lang !== 'ko') {
+        const mealName = t(this.lang, 'meal_' + (this.currentFood.primaryMeal || 'lunch'));
+        const noteParts = [`Best for ${mealName}`];
+        if (deliveryLabel) noteParts.push(deliveryLabel);
+        pairingEl.textContent = `💡 ${noteParts.join(' · ')}`;
         pairingEl.style.display = 'block';
       } else {
         pairingEl.style.display = 'none';

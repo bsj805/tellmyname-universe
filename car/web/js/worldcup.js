@@ -519,7 +519,7 @@ function renderLobby(cfg, t, modeText) {
     <div class="wc-container ${cfg.themeClass}">
       <div class="wc-lobby-card">
         <div class="wc-lobby-badge">${escapeHtml(modeText.badge)}</div>
-        <h2 class="wc-lobby-title">${escapeHtml(modeText.title)}</h2>
+        <h1 class="wc-lobby-title">${escapeHtml(modeText.title)}</h1>
         <p class="wc-lobby-subtitle">${escapeHtml(modeText.subtitle)}</p>
 
         <div class="wc-round-selector">
@@ -675,7 +675,7 @@ function renderFinished(cfg, t, modeText) {
       <div class="wc-champion-card">
         <div class="wc-champion-header">
           <span class="wc-champion-badge">${wcState.roundSize}${escapeHtml(t.championBadgeSuffix)}</span>
-          <h2 class="wc-champion-title">${escapeHtml(modeText.championTitle)}</h2>
+          <h1 class="wc-champion-title">${escapeHtml(modeText.championTitle)}</h1>
         </div>
 
         <div class="wc-champion-media">

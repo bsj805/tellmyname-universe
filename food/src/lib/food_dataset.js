@@ -5847,7 +5847,7 @@ export const ALL_FOODS = [
     "originGroup": "GLOBAL_DINING",
     "originLabel": "세계 각국 레스토랑 미식",
     "originBadge": "🌍 세계 레스토랑 미식",
-    "deliveryCategory": "JAPANESE_DON",
+    "deliveryCategory": "GUKBAP_NOODLE",
     "emoji": "🍜",
     "candidateMeals": [
       "lunch",
@@ -18546,7 +18546,7 @@ export const FOODS_BY_ID = {
     "originGroup": "GLOBAL_DINING",
     "originLabel": "세계 각국 레스토랑 미식",
     "originBadge": "🌍 세계 레스토랑 미식",
-    "deliveryCategory": "JAPANESE_DON",
+    "deliveryCategory": "GUKBAP_NOODLE",
     "emoji": "🍜",
     "candidateMeals": [
       "lunch",
@@ -31245,7 +31245,7 @@ export const FOODS_BY_CODE = {
     "originGroup": "GLOBAL_DINING",
     "originLabel": "세계 각국 레스토랑 미식",
     "originBadge": "🌍 세계 레스토랑 미식",
-    "deliveryCategory": "JAPANESE_DON",
+    "deliveryCategory": "GUKBAP_NOODLE",
     "emoji": "🍜",
     "candidateMeals": [
       "lunch",
@@ -47426,7 +47426,7 @@ export const POOLS_BY_MEAL = {
       "originGroup": "GLOBAL_DINING",
       "originLabel": "세계 각국 레스토랑 미식",
       "originBadge": "🌍 세계 레스토랑 미식",
-      "deliveryCategory": "JAPANESE_DON",
+      "deliveryCategory": "GUKBAP_NOODLE",
       "emoji": "🍜",
       "candidateMeals": [
         "lunch",
@@ -60710,7 +60710,7 @@ export const POOLS_BY_MEAL = {
       "originGroup": "GLOBAL_DINING",
       "originLabel": "세계 각국 레스토랑 미식",
       "originBadge": "🌍 세계 레스토랑 미식",
-      "deliveryCategory": "JAPANESE_DON",
+      "deliveryCategory": "GUKBAP_NOODLE",
       "emoji": "🍜",
       "candidateMeals": [
         "lunch",
@@ -68816,7 +68816,7 @@ export const POOLS_BY_MEAL = {
       "originGroup": "GLOBAL_DINING",
       "originLabel": "세계 각국 레스토랑 미식",
       "originBadge": "🌍 세계 레스토랑 미식",
-      "deliveryCategory": "JAPANESE_DON",
+      "deliveryCategory": "GUKBAP_NOODLE",
       "emoji": "🍜",
       "candidateMeals": [
         "lunch",

@@ -2,7 +2,7 @@
 
 import { FAMILY_SITES } from './common/family_sites.js';
 
-export const SITE_ORIGIN = 'https://car.tellmyname.app';
+export const SITE_ORIGIN = 'https://tellmyname.app/car';
 export const SITE_NAME = '나에게 어울리는 자동차';
 export const BRAND_SUB = 'MyCar';
 export const MIN_LEVEL = 0;

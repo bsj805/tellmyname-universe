@@ -51,7 +51,7 @@
     <!-- Top Navigation Header -->
     <header class="app-header">
       <div class="header-inner container">
-        <a href="/" class="brand-link" id="brand-home-link" aria-label="오늘 뭐 먹지? 홈으로 이동">
+        <a href="/" class="brand-link" id="brand-home-link" aria-label="오늘 뭐 먹지? 홈으로 이동" data-i18n-aria="ariaBrandHome">
           <span class="brand-emoji" aria-hidden="true">🍱</span>
           <div class="brand-text-group">
             <h1 class="brand-title"><span data-i18n="brandTitle">오늘 뭐 먹지?</span> <span class="brand-badge" data-i18n="brandBadge">Mukbang</span></h1>
@@ -64,7 +64,7 @@
             <div class="lang-selector-wrap">
               <span class="lang-globe-icon" aria-hidden="true">🌐</span>
               <label for="lang-select" class="sr-only">언어 선택 (Language)</label>
-              <select id="lang-select" class="lang-select" aria-label="언어 선택">
+              <select id="lang-select" class="lang-select" aria-label="언어 선택" data-i18n-aria="ariaLangSelect">
                 <option value="ko" selected>한국어</option>
                 <option value="en">English</option>
                 <option value="hi">हिन्दी</option>
@@ -87,7 +87,7 @@
     </header>
 
     <!-- Main Navigation Tab Bar: [🍽 오늘의 식단] / [🖼 일러스트 도감] -->
-    <nav class="app-main-tabs" aria-label="메인 탭 네비게이션">
+    <nav class="app-main-tabs" aria-label="메인 탭 네비게이션" data-i18n-aria="ariaMainTabs">
       <div class="tabs-container">
         <button type="button" id="tab-nav-daily" class="main-tab-btn active" data-tab="daily">
           <span class="tab-emoji">🍽</span> <span data-i18n="dailyTab">오늘의 식단</span>
@@ -107,7 +107,7 @@
       <div id="daily-view" class="daily-view">
 
       <!-- Section 1: Name Input & Sample Chips -->
-      <section class="name-hero-section" aria-label="이름 입력 및 검색">
+      <section class="name-hero-section" aria-label="이름 입력 및 검색" data-i18n-aria="ariaNameSearch">
         <div class="name-search-box">
           <form id="name-form" class="name-form" onsubmit="return false;">
             <div class="name-input-wrap">
@@ -151,7 +151,7 @@
       </section>
 
       <!-- Section 2: Top Hero Spotlight Section (Current Timezone & Hour Active Meal) -->
-      <section id="hero-current-meal" class="hero-current-meal-section" aria-label="현재 시간 추천 끼니">
+      <section id="hero-current-meal" class="hero-current-meal-section" aria-label="현재 시간 추천 끼니" data-i18n-aria="ariaHeroCurrentMeal">
         <!-- Will be dynamically injected by web/js/app.js -->
         <div class="hero-loading-skeleton" id="hero-skeleton">
           <div class="skeleton-pill"></div>
@@ -162,7 +162,7 @@
       </section>
 
       <!-- 5-Meal Mini Chips Navigation (Tap to swap Hero meal) -->
-      <nav class="hero-meal-chips-nav" id="hero-meal-chips-nav" aria-label="끼니 바로가기 탭">
+      <nav class="hero-meal-chips-nav" id="hero-meal-chips-nav" aria-label="끼니 바로가기 탭" data-i18n-aria="ariaMealChips">
         <button type="button" class="hero-meal-chip" data-meal="breakfast" data-i18n="chip_breakfast">🌅 아침</button>
         <button type="button" class="hero-meal-chip active" data-meal="lunch" data-i18n="chip_lunch"></button>
         <button type="button" class="hero-meal-chip" data-meal="snack" data-i18n="chip_snack">🍰 간식</button>
@@ -171,7 +171,7 @@
       </nav>
 
       <!-- Section 3: Daily Retention Bar (One-Line Midnight Countdown) -->
-      <section class="retention-bar-section" aria-label="메뉴 카운트다운">
+      <section class="retention-bar-section" aria-label="메뉴 카운트다운" data-i18n-aria="ariaCountdown">
         <div class="midnight-countdown-bar" id="countdown-wrap" title="자정 리셋까지 남은 시간" data-i18n-title="countdownTooltip">
           <span class="countdown-icon" aria-hidden="true">⏳</span>
           <span class="countdown-label" data-i18n="nextMenuCountdown">다음 메뉴까지</span>
@@ -180,7 +180,7 @@
       </section>
 
       <!-- Section 4: Bottom 5-Meal Chronological Timeline (Breakfast -> Lunch -> Snack -> Dinner -> Night) -->
-      <section id="daily-timeline-section" class="daily-timeline-section" aria-label="하루 5끼 전체 식단표">
+      <section id="daily-timeline-section" class="daily-timeline-section" aria-label="하루 5끼 전체 식단표" data-i18n-aria="ariaTimeline">
         <div class="timeline-header-wrap">
           <div class="timeline-title-group">
             <div class="timeline-badge" data-i18n="timelineBadge">DAILY 5 MEALS</div>
@@ -225,7 +225,7 @@
       </section>
 
       <!-- Section 5: Fun Variety & Origin Spectrum Guide (Shown ONLY on initial root screen before name search) -->
-      <section class="origin-spectrum-section" id="initial-spectrum-section" aria-label="8대 음식 출처 스펙트럼 안내">
+      <section class="origin-spectrum-section" id="initial-spectrum-section" aria-label="8대 음식 출처 스펙트럼 안내" data-i18n-aria="ariaSpectrum">
         <div class="spectrum-card">
           <h3 class="spectrum-title" data-i18n="spectrumTitle">🌈 매일 만나는 극단의 미식 스펙트럼</h3>
           <p class="spectrum-desc" data-i18n="spectrumDesc">
@@ -244,8 +244,39 @@
         </div>
       </section>
 
+      <!-- Section 5b: Editorial Curation Guide (KO & EN localized) -->
+      <section class="editorial-intro-section" id="editorial-intro-section" aria-labelledby="editorial-intro-title">
+        <div class="editorial-card-shell">
+          <span class="editorial-badge" data-i18n="editorialBadge">CURATION GUIDE</span>
+          <h2 id="editorial-intro-title" class="editorial-title" data-i18n="editorialTitle">매일 새로운 한 끼를 고르는 기준</h2>
+          <p class="editorial-lead" data-i18n="editorialLead">
+            오늘 뭐 먹지?(Mukbang)는 한식 백반과 분식부터 일본·유럽·동남아 레스토랑 메뉴, 미쉐린 가이드 등재 요리, 추억의 급식과 자연식까지 401가지 음식을 하루 5끼 흐름에 맞춰 정리한 식단 큐레이션 서비스입니다.
+          </p>
+          <div class="editorial-grid">
+            <article class="editorial-item">
+              <h3 class="editorial-item-title" data-i18n="editorialH1">시간대와 끼니에 맞춘 5단계 구성</h3>
+              <p class="editorial-item-desc" data-i18n="editorialCard1">
+                아침(05~09시), 점심(10~13시), 간식(14~16시), 저녁(17~20시), 야식(21~04시)으로 나누어 접속한 지역의 현지 시각에 맞는 메뉴를 맨 위에 띄웁니다. 같은 이름이라도 날짜가 바뀌면 자정마다 새 식단이 열립니다.
+              </p>
+            </article>
+            <article class="editorial-item">
+              <h3 class="editorial-item-title" data-i18n="editorialH2">한국 로컬 미식과 세계 요리의 균형</h3>
+              <p class="editorial-item-desc" data-i18n="editorialCard2">
+                국밥, 제육볶음, 김치찌개처럼 익숙한 한식뿐 아니라 나고야식 마제소바, 트러플 크림 뇨끼, 편의점 도시락, 생과일·채소까지 폭넓게 담았습니다. 각 메뉴마다 예상 열량과 가격대, 어울리는 곁들임 팁을 함께 제공합니다.
+              </p>
+            </article>
+            <article class="editorial-item">
+              <h3 class="editorial-item-title" data-i18n="editorialH3">일러스트 도감과 메뉴 월드컵 탐색</h3>
+              <p class="editorial-item-desc" data-i18n="editorialCard3">
+                이름 기반 식단 외에도 401종 일러스트 도감에서 끼니·출처·배달 분류별로 메뉴를 검색하거나, 음식 이상형 월드컵으로 지금 가장 당기는 메뉴를 직접 골라볼 수 있습니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- Section 6: Timezone & Hour Simulator Details (Bottom <details>, Closed by Default) -->
-      <section class="tz-simulator-section" aria-label="타임존 및 시간대 시뮬레이터">
+      <section class="tz-simulator-section" aria-label="타임존 및 시간대 시뮬레이터" data-i18n-aria="ariaTzSim">
         <details class="tz-simulator-details" id="tz-simulator-details">
           <summary class="tz-simulator-summary">
             <span class="summary-left">
@@ -335,7 +366,7 @@
       </div><!-- /#daily-view -->
 
       <!-- Gallery Tab View (Feature #14) -->
-      <section id="gallery-view" class="gallery-section" style="display: none;" aria-label="일러스트 음식 도감">
+      <section id="gallery-view" class="gallery-section" style="display: none;" aria-label="일러스트 음식 도감" data-i18n-aria="ariaGalleryView">
         <div class="gallery-controls-header">
           <!-- Live Search & Random Recommendation Button -->
           <div class="gallery-search-row">
@@ -357,7 +388,7 @@
           </div>
 
           <!-- Category Filter Chips (Meals, Origins, Delivery Categories) -->
-          <div class="gallery-chips-bar" id="gallery-chips-container" role="toolbar" aria-label="음식 카테고리 필터">
+          <div class="gallery-chips-bar" id="gallery-chips-container" role="toolbar" aria-label="음식 카테고리 필터" data-i18n-aria="ariaGalleryFilter">
             <!-- Dynamically populated by web/js/gallery.js -->
           </div>
 
@@ -381,7 +412,7 @@
     </main>
 
     <!-- Sticky Bottom Floating Share Bar -->
-    <aside id="sticky-share-bar" class="sticky-share-bar" aria-label="공유 플로팅 액션 바">
+    <aside id="sticky-share-bar" class="sticky-share-bar" aria-label="공유 플로팅 액션 바" data-i18n-aria="ariaStickyBar">
       <div class="sticky-inner container">
         <div class="sticky-info-group">
           <span class="sticky-status-icon" aria-hidden="true">🍱</span>
@@ -492,7 +523,7 @@
             </button>
             <span class="modal-badge">FOOD SHOWCASE</span>
           </div>
-          <button type="button" id="detail-modal-close-btn" class="modal-close-btn" aria-label="상세보기 닫기">✕</button>
+          <button type="button" id="detail-modal-close-btn" class="modal-close-btn" aria-label="상세보기 닫기" data-i18n-aria="ariaDetailClose">✕</button>
         </div>
 
         <div class="detail-modal-body">
@@ -568,8 +599,6 @@
           <a href="/job">💼 MyJob</a>
           <span class="divider">·</span>
           <a href="/car">🚗 MyCar</a>
-          <span class="divider">·</span>
-          <a href="https://photodiary.tellmyname.app" data-i18n="footerPhotoDiaryLink">📷 포토 다이어리</a>
           <span class="divider">·</span>
           <a href="/about.html">소개 (About)</a>
           <span class="divider">·</span>

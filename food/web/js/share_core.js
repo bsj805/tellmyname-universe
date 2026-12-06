@@ -15,7 +15,9 @@ import {
 import {
   t,
   normalizeLang,
-  localizeFood
+  localizeFood,
+  formatPriceForLang as formatPriceForLangCore,
+  formatCaloriesForLang
 } from '../../src/lib/i18n.js';
 
 const WATERMARK_DOMAIN = 'tellmyname.app/food';
@@ -61,20 +63,10 @@ function resolveLocalizedFoodForCanvas(rawFood, currentLang, foodDict = null) {
 }
 
 export function formatPriceForLang(priceRange, lang = 'ko') {
-  if (!priceRange) return '';
-  const norm = normalizeLang(lang);
-  const str = String(priceRange).trim();
-  if (norm === 'ko') return str;
-  const noKoreanNotes = str
-    .replace(/\([^)]*[가-힣][^)]*\)/g, '')
-    .replace(/([0-9,]+)\s*원/g, '₩$1')
-    .replace(/원/g, '')
-    .replace(/[가-힣]+/g, '')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
-  if (!noKoreanNotes) return 'Est. Price';
-  return noKoreanNotes;
+  return formatPriceForLangCore(priceRange, lang);
 }
+
+export { formatCaloriesForLang };
 
 export function showToast(message, duration = 3000) {
   if (typeof document === 'undefined') return;

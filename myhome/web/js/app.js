@@ -247,7 +247,7 @@ export function renderCard(house, name = null, strokeInfo = null) {
   // Update document.title dynamically for active language & house (preserve brand title on root '/')
   if (typeof document !== 'undefined') {
     const isRootPath = typeof window !== 'undefined' && (window.location.pathname === '/' || window.location.pathname === '');
-    if (isRootPath && (!name || name === '김서윤')) {
+    if (isRootPath) {
       document.title = state.lang === 'ko'
         ? '나에게 어울리는 집 - 이름만 입력해서 찾는 재미로 보는 집 테스트'
         : `${dict.brandHeader || 'The House That Suits You'} (MyHome) — ${dict.brandSub || 'Fun Name-Based House Matching Test'}`;
@@ -255,9 +255,11 @@ export function renderCard(house, name = null, strokeInfo = null) {
       document.title = name
         ? `${name}님에게 어울리는 집 (Lv.${lv}) — ${localized.title} | 나에게 어울리는 집`
         : `Lv.${lv} ${localized.title} | 나에게 어울리는 집`;
-    } else {
-      const ownerPart = name && dict.ownerTitle ? dict.ownerTitle.replace('{name}', name) : (dict.brandHeader || 'MyHome');
+    } else if (name) {
+      const ownerPart = dict.ownerTitle ? dict.ownerTitle.replace('{name}', name) : `The House That Suits ${name}`;
       document.title = `${ownerPart}: ${localized.title} (Lv.${lv}) | ${dict.brandHeader || 'MyHome'}`;
+    } else {
+      document.title = `Lv.${lv} ${localized.title} | ${dict.brandHeader || 'MyHome'}`;
     }
   }
 
@@ -746,7 +748,7 @@ export async function navigateToName(name, pushState = true, animate = true) {
     if (nextActive) nextActive.classList.add('active-current-card');
   }
 
-  if (DOM.cardRoot) {
+  if (DOM.cardRoot && (pushState || animate)) {
     DOM.cardRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }

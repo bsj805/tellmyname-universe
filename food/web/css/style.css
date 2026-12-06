@@ -2075,9 +2075,127 @@ html, body {
   display: block !important;
 }
 .sample-chips-list {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
   -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
   mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  padding-right: 20px;
+  padding-right: 16px;
+}
+
+.sample-chips-list::-webkit-scrollbar {
+  display: none;
+}
+
+.name-hero-section,
+.name-search-box,
+.daily-view,
+.app-main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.name-search-box {
+  overflow: hidden;
+}
+
+.sample-names-bar {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tabs-container,
+.hero-meal-chips-nav {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs-container::-webkit-scrollbar,
+.hero-meal-chips-nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* Editorial Curation Guide Section */
+.editorial-intro-section {
+  margin: 24px 0 18px;
+}
+
+.editorial-card-shell {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 24px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.editorial-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-accent);
+  background: rgba(255, 169, 77, 0.12);
+  border: 1px solid rgba(255, 169, 77, 0.25);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 10px;
+}
+
+.editorial-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.editorial-lead {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.editorial-item {
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.editorial-item-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.editorial-item-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .editorial-grid {
+    grid-template-columns: 1fr;
+  }
+  .editorial-card-shell {
+    padding: 18px 16px;
+  }
 }
 
 

@@ -15,6 +15,13 @@ import {
 } from './src/lib/i18n.js';
 import { getSitemapNameForLevel } from './src/lib/level_name_map.js';
 import { renderCrossLevelSectionHtml } from './src/lib/cross_level_map.js';
+import {
+  EDITORIAL_GUIDES,
+  getGuideBySlug,
+  renderGuidesIndexHtml,
+  renderGuideDetailHtml,
+  renderGalleryHtml
+} from './src/data/guides_data.js';
 
 
 function createClean404Response(pathname = '') {
@@ -268,10 +275,47 @@ function localizeStaticShellHtml(html, selectedLang, dict) {
   for (const [koStr, enStr] of _enReplacements) {
     if (html.includes(koStr)) html = html.split(koStr).join(enStr);
   }
-  // Translate whitepaper article 4 if Korean remains in SSR
+  // Localize top editorial pills & featured guides & footer links for non-Korean SSR
+  const langQ = `?lang=${encodeURIComponent(selectedLang)}`;
+  html = html
+    .replace(/href="\/guides"/g, `href="/guides${langQ}"`)
+    .replace(/href="\/gallery"/g, `href="/gallery${langQ}"`)
+    .replace(/href="\/(food|job|car)"/g, `href="/$1${langQ}"`)
+    .replace(/href="\/(about|privacy|terms|contact)\.html"/g, `href="/$1.html${langQ}"`)
+    .replaceAll('📖 에디토리얼 가이드', '📖 Editorial Guides')
+    .replaceAll('🏛️ 건축 갤러리', '🏛️ Architecture Gallery')
+    .replaceAll('✨ TellMyName 홈', '✨ TellMyName Home')
+    .replaceAll('🍱 오늘 뭐 먹지?', '🍱 Daily Food')
+    .replaceAll('💼 내 직업 찾기', '💼 MyJob')
+    .replaceAll('🚗 내 자동차 찾기', '🚗 MyCar')
+    .replaceAll('소개 (About)', 'About')
+    .replaceAll('문의 (Contact)', 'Contact')
+    .replaceAll('개인정보처리방침 (Privacy Policy)', 'Privacy Policy')
+    .replaceAll('이용약관 (Terms of Service)', 'Terms of Service')
+    .replaceAll('개인정보설정 (Consent)', 'Privacy Settings');
+
+  // Localize Featured Editorial Guides section cleanly in English
   html = html.replace(
-    /<article[^>]*>[\s\S]*?4\.\s*내가 좋아하는 집은\?[\s\S]*?<\/article>/i,
-    '<article class="seo-article"><h3>4. Which House Would You Pick? Ideal Type World Cup</h3><p>Compare 1,000 houses head-to-head in two tournament modes: <strong>Best of the Worst</strong> (pick the most livable spot among Lv.0–499 extreme shelters) and <strong>Worst of the Best</strong> (eliminate the most overwhelming option among Lv.500–999 dream landmarks).</p></article>'
+    /<section class="featured-guides-section"[\s\S]*?<\/section>/i,
+    `<section class="featured-guides-section" id="featured-guides-section" aria-label="TellMyName Editorial Guides">
+          <div class="featured-guides-header">
+            <span class="editorial-tag">TELLMYNAME EDITORIAL STUDIO</span>
+            <h2 id="featured-guides-title">📖 Original Guides on Architecture, Food, Careers &amp; Mobility</h2>
+            <p id="featured-guides-subtitle">Read research-backed long-form guides written by the TellMyName Editorial Studio.</p>
+          </div>
+          <div class="featured-guides-grid">
+            ${EDITORIAL_GUIDES.map(g => `<a href="/guides/${g.slug}${langQ}" class="featured-guide-link"><strong>${escapeHtml(g.title.en)}</strong><span>${escapeHtml(g.summary.en)}</span></a>`).join('')}
+          </div>
+          <div class="featured-guides-cta">
+            <a href="/guides${langQ}" class="featured-guides-all-btn" id="featured-guides-all-btn">Browse All Editorial Guides →</a>
+          </div>
+        </section>`
+  );
+
+  // Translate ONLY section 4 (never match the outer <article class="editorial-whitepaper">!)
+  html = html.replace(
+    /<section class="editorial-article" id="wp-art4-section">[\s\S]*?<\/section>/i,
+    `<section class="editorial-article" id="wp-art4-section"><h3><span>🏆</span> 4. Which House Would You Pick? Ideal Type World Cup</h3><p>Compare 1,000 houses head-to-head in two tournament modes: <strong><a href="/worldcup/worst-to-best${langQ}">Best of the Worst</a></strong> (pick the most livable spot among Lv.0–499 extreme shelters) and <strong><a href="/worldcup/best-to-worst${langQ}">Worst of the Best</a></strong> (eliminate the most overwhelming option among Lv.500–999 dream landmarks).</p><p>Each tournament builds a fresh non-repeating bracket from 16 to 256 rounds so you can compare real-world landmarks and visionary concepts side by side.</p></section>`
   );
   // Translate any remaining Korean aria-labels or titles in static shell
   html = html.replace(/aria-label="[^"]*[가-힣][^"]*"/g, 'aria-label="Navigation"');
@@ -337,10 +381,10 @@ export function renderSeoHtml(baseHtml, house, nameQuery, origin = SITE_ORIGIN, 
 
   // Cache-busting query string for static CSS/JS assets so browsers always load latest localized bundles
   html = html
-    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261125"')
-    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261125"')
-    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261125"')
-    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261125"');
+    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261206"')
+    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261206"')
+    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261206"')
+    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261206"');
 
   // Title:
   // 한국어(기본값)일 때 기존 테스트 호환성을 100% 엄격 보장
@@ -378,13 +422,19 @@ export function renderSeoHtml(baseHtml, house, nameQuery, origin = SITE_ORIGIN, 
         ? `Lv.${levelNum}, ${house.title}, ${house.categoryLabel || ''}, 나에게 어울리는 집, MyHome`
         : `Lv.${levelNum}, ${displayHouse.title}, ${displayHouse.categoryLabel || ''}, MyHome`);
 
-  // 14개 언어 hreflang 태그 + x-default (baseCanonicalUrl 기준 상호 참조)
-  const hreflangTags = SUPPORTED_LANGUAGES.map(l =>
-    `<link rel="alternate" hreflang="${l.code}" href="${l.code === 'ko' ? baseCanonicalUrl : `${baseCanonicalUrl}?lang=${l.code}`}" />`
-  ).join('\n  ') + `\n  <link rel="alternate" hreflang="x-default" href="${baseCanonicalUrl}" />`;
+  // Restrict hreflang to fully supported KO & EN (prevents 12,000+ untranslated language-mismatch duplicates)
+  const hreflangTags = [
+    `<link rel="alternate" hreflang="ko" href="${baseCanonicalUrl}" />`,
+    `<link rel="alternate" hreflang="en" href="${baseCanonicalUrl}?lang=en" />`,
+    `<link rel="alternate" hreflang="x-default" href="${baseCanonicalUrl}" />`
+  ].join('\n  ');
 
-  // Google AdSense 태그 (자동 주입)
-  const adsenseTag = /<script[^>]*adsbygoogle\.js/i.test(baseHtml) ? '' : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>';
+  const isThinOrFallback = !isRoot || (selectedLang !== 'ko' && selectedLang !== 'en');
+
+  // Google AdSense 태그 (only on indexable hub pages, NEVER on thin /level/*, /name/*, or fallback ?lang= pages)
+  const adsenseTag = (!isThinOrFallback && !/<script[^>]*adsbygoogle\.js/i.test(baseHtml))
+    ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>'
+    : '';
 
   // Schema.org JSON-LD (@graph: WebPage, Residence, ImageObject, FAQPage)
   const imageObjectNode = {
@@ -473,7 +523,7 @@ export function renderSeoHtml(baseHtml, house, nameQuery, origin = SITE_ORIGIN, 
 
   const jsonLdScript = `<script type="application/ld+json">\n${JSON.stringify(jsonLdGraph, null, 2)}\n  </script>`;
 
-  const robotsMetaTag = isNameRoute
+  const robotsMetaTag = isThinOrFallback
     ? '<meta name="robots" content="noindex, follow" />'
     : '<meta name="robots" content="index, follow" />';
 
@@ -637,8 +687,8 @@ export function renderSeoHtml(baseHtml, house, nameQuery, origin = SITE_ORIGIN, 
   }
 
 
-  // Edge AdSense Policy Safety Gate: never serve AdSense script on sensitive/disaster/gambling pages
-  if (/(?:보팔|굴라그|후쿠시마|체르노빌|아오키가하라|사형수|처형|도살장|살인 현장|베이루트|카지노|고문실|참수대|강제 수용소|Bhopal|Gulag|Fukushima|Chernobyl|Aokigahara|Death Row|Execution|Slaughterhouse|Beirut|Casino|Torture)/i.test(html)) {
+  // Edge AdSense Policy Safety Gate: never serve AdSense script on thin /level/*, /name/*, fallback ?lang=, or sensitive pages
+  if (isThinOrFallback || /(?:보팔|굴라그|후쿠시마|체르노빌|아오키가하라|사형수|처형|도살장|살인 현장|베이루트|카지노|고문실|참수대|강제 수용소|세미팔라틴스크|아그보그블로시|해골|뼈 무덤|식인|마약|Bhopal|Gulag|Fukushima|Chernobyl|Aokigahara|Death Row|Execution|Slaughterhouse|Beirut|Casino|Torture|Semipalatinsk|Catacomb|Shackle|drug syndicate)/i.test(html)) {
     html = html.replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, '');
   }
 
@@ -719,15 +769,29 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
         ? wcT.bestToWorst.subtitle
         : wcT.worstToBest.subtitle);
 
-  const hreflangTags = SUPPORTED_LANGUAGES.map(l =>
-    `<link rel="alternate" hreflang="${l.code}" href="${l.code === 'ko' ? baseCanonicalUrl : `${baseCanonicalUrl}?lang=${l.code}`}" />`
-  ).join('\n  ') + `\n  <link rel="alternate" hreflang="x-default" href="${baseCanonicalUrl}" />`;
+  const hreflangTags = [
+    `<link rel="alternate" hreflang="ko" href="${baseCanonicalUrl}" />`,
+    `<link rel="alternate" hreflang="en" href="${baseCanonicalUrl}?lang=en" />`,
+    `<link rel="alternate" hreflang="x-default" href="${baseCanonicalUrl}" />`
+  ].join('\n  ');
+
+  // Interactive tournament lobbies should never be indexed as thin editorial pages or monetized with Auto Ads
+  const wcRobotsTag = '<meta name="robots" content="noindex, follow" />';
 
   html = html
-    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261125"')
-    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261125"')
-    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261125"')
-    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261125"');
+    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261206"')
+    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261206"')
+    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261206"')
+    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261206"');
+
+  const localizedFaqQ = isKorean
+    ? cfg.faqQ
+    : (mode === 'best-to-worst'
+        ? 'How does the Worst of the Best House World Cup work?'
+        : 'How does the House Ideal Type World Cup work?');
+  const localizedFaqA = isKorean
+    ? cfg.faqA
+    : 'Choose a 16, 32, 64, 128, or 256-round bracket to compare real-world architectural landmarks and imaginative living spaces head-to-head. Best of the Worst challenges you to pick the most livable option among Lv.0–499 extreme spaces, while Worst of the Best asks you to eliminate the most impractical dream property among Lv.500–999.';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -736,19 +800,19 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
         '@type': 'WebPage',
         '@id': `${canonicalUrl}#webpage`,
         'url': canonicalUrl,
-        'name': cfg.title,
-        'description': cfg.desc,
-        'inLanguage': 'ko-KR'
+        'name': localizedTitle,
+        'description': localizedDesc,
+        'inLanguage': isKorean ? 'ko-KR' : 'en-US'
       },
       {
         '@type': 'FAQPage',
         'mainEntity': [
           {
             '@type': 'Question',
-            'name': cfg.faqQ,
+            'name': localizedFaqQ,
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': cfg.faqA
+              'text': localizedFaqA
             }
           }
         ]
@@ -756,10 +820,42 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
     ]
   };
 
+  // Inject substantive SSR editorial tournament guide into <section id="worldcup-root"> so <main> is never 0 words
+  const langQ = isKorean ? '' : `?lang=${encodeURIComponent(selectedLang)}`;
+  const wcSsrHtml = isKorean
+    ? `<article class="wc-ssr-guide" style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px 20px;margin:12px 0;line-height:1.75;color:#1e293b;">
+        <h2 style="margin:0 0 10px;font-size:1.3rem;color:#0f172a;">${escapeHtml(cfg.headline)}</h2>
+        <p style="margin:0 0 12px;">${escapeHtml(cfg.desc)}</p>
+        <h3 style="margin:16px 0 8px;font-size:1.05rem;">토너먼트 진행 방식과 두 가지 모드</h3>
+        <ul style="margin:0 0 14px;padding-left:20px;">
+          <li><strong>최악 중 최선 월드컵 (Lv.0~499)</strong>: 극한의 환경과 기상천외한 조건을 가진 500개 공간 중, 실제 거주한다면 그나마 견딜 수 있는 최선의 선택지를 가려냅니다.</li>
+          <li><strong>최선 중 최악 월드컵 (Lv.500~999)</strong>: 세계적 랜드마크와 미래형 초호화 건축물 500개 중 유지 관리나 생활 편의 면에서 오히려 가장 피하고 싶은 공간을 선택합니다.</li>
+          <li><strong>16강~256강 자유 선택</strong>: 짧은 휴식 시간에는 16강·32강으로, 깊이 비교하고 싶을 때는 128강·256강 토너먼트로 진행할 수 있습니다.</li>
+        </ul>
+        <p style="margin:0;">실존 건축물의 구조 공학과 주거 문화가 궁금하다면 <a href="/guides">에디토리얼 가이드</a>와 <a href="/gallery">건축 갤러리</a>에서 심층 리포트를 함께 읽어보세요.</p>
+      </article>`
+    : `<article class="wc-ssr-guide" style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px 20px;margin:12px 0;line-height:1.75;color:#1e293b;">
+        <h2 style="margin:0 0 10px;font-size:1.3rem;color:#0f172a;">${escapeHtml(localizedTitle)}</h2>
+        <p style="margin:0 0 12px;">${escapeHtml(localizedDesc)}</p>
+        <h3 style="margin:16px 0 8px;font-size:1.05rem;">How the Architectural Tournament Works</h3>
+        <ul style="margin:0 0 14px;padding-left:20px;">
+          <li><strong>Best of the Worst (Lv.0–499)</strong>: Compare unusual, cramped, or extreme habitats head-to-head and decide which space you could realistically survive in.</li>
+          <li><strong>Worst of the Best (Lv.500–999)</strong>: Evaluate iconic landmarks and futuristic residences to see which luxury property would be the hardest to maintain in daily life.</li>
+          <li><strong>Flexible Brackets (16 to 256 Rounds)</strong>: Every bracket is generated fresh without duplicates, pairing real-world architecture (even levels) with imaginative concepts (odd levels).</li>
+        </ul>
+        <p style="margin:0;">Want real-world architectural context? Explore our <a href="/guides${langQ}">Editorial Guides</a> and <a href="/gallery${langQ}">Curated Architecture Gallery</a>.</p>
+      </article>`;
+
+  html = html.replace(
+    /<section id="worldcup-root"[^>]*>[\s\S]*?<\/section>/i,
+    `<section id="worldcup-root" class="worldcup-root" aria-live="polite">${wcSsrHtml}</section>`
+  );
+
   const headMetadata = [
     `<title>${escapeHtml(localizedTitle)}</title>`,
+    wcRobotsTag,
     `<meta name="description" content="${escapeHtml(localizedDesc)}" />`,
-    `<meta name="keywords" content="${escapeHtml(cfg.keywords)}" />`,
+    `<meta name="keywords" content="${escapeHtml(isKorean ? cfg.keywords : 'House World Cup, architecture tournament, MyHome, TellMyName')}" />`,
     `<meta name="naver-site-verification" content="500b75986dd93e8da7fcbbb280dae50e9f195b04" />`,
     `<meta name="yandex-verification" content="05d40864cd87eefe" />`,
     `<meta name="msvalidate.01" content="2ACD105E72F63152A701D20FEC1AD467" />`,
@@ -782,6 +878,7 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
 
   html = html
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
+    .replace(/<meta\s+name=["']robots["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']naver-site-verification["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']yandex-verification["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']msvalidate\.01["'][^>]*>/gi, '')
@@ -791,6 +888,9 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
     .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, '')
     .replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/gi, '');
+
+  // Never load AdSense on interactive World Cup lobby screens
+  html = html.replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, '');
 
   if (/<\/head>/i.test(html)) {
     html = html.replace(/<\/head>/i, `  ${headMetadata}\n</head>`);
@@ -832,11 +932,85 @@ export default {
     }
 
     // ----------------------------------------------------
+    // Route 0a: Original Editorial Guides (/guides, /guides/:slug) & Curated Gallery (/gallery)
+    // ----------------------------------------------------
+    if (pathname === '/guides' || pathname === '/guides/') {
+      const guideLang = lang === 'en' ? 'en' : 'ko';
+      const html = renderGuidesIndexHtml(origin, guideLang);
+      return new Response(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=300, s-maxage=60',
+          'X-Content-Type-Options': 'nosniff',
+          'X-Frame-Options': 'DENY',
+          'Referrer-Policy': 'strict-origin-when-cross-origin'
+        }
+      });
+    }
+
+    if (pathname.startsWith('/guides/')) {
+      const slug = pathname.slice('/guides/'.length).replace(/\/$/, '');
+      const guide = getGuideBySlug(slug);
+      if (!guide) return createClean404Response(pathname);
+      const guideLang = lang === 'en' ? 'en' : 'ko';
+      const html = renderGuideDetailHtml(guide, origin, guideLang);
+      return new Response(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=300, s-maxage=60',
+          'X-Content-Type-Options': 'nosniff',
+          'X-Frame-Options': 'DENY',
+          'Referrer-Policy': 'strict-origin-when-cross-origin'
+        }
+      });
+    }
+
+    if (pathname === '/gallery' || pathname === '/gallery/') {
+      const galLang = lang === 'en' ? 'en' : 'ko';
+      const safeHighlightLevels = [
+        512, 520, 530, 540, 550, 560, 580, 600,
+        620, 650, 680, 700, 720, 740, 760, 780,
+        800, 820, 850, 888, 900, 920, 950, 980
+      ];
+      const curatedHouses = safeHighlightLevels.map(lv => {
+        const raw = getHouseConceptByLevel(lv);
+        return galLang === 'ko' ? raw : localizeHouse(raw, 'en');
+      });
+      const html = renderGalleryHtml(curatedHouses, origin, galLang);
+      return new Response(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=300, s-maxage=60',
+          'X-Content-Type-Options': 'nosniff',
+          'X-Frame-Options': 'DENY',
+          'Referrer-Policy': 'strict-origin-when-cross-origin'
+        }
+      });
+    }
+
+    // ----------------------------------------------------
     // Route 0: Unified tellmyname.app Internal Path Router
     // ----------------------------------------------------
     if (pathname === '/myhome' || pathname.startsWith('/myhome/')) {
       const targetPath = pathname.slice('/myhome'.length) || '/';
       return Response.redirect(`${url.origin}${targetPath}${url.search}`, 301);
+    }
+
+    // Consolidate sub-app stub legal pages & missing galleries to unified root pages
+    const subLegalMatch = pathname.match(/^\/(?:food|job|car)\/(about|privacy|terms|contact)\.html$/i);
+    if (subLegalMatch) {
+      return Response.redirect(`${url.origin}/${subLegalMatch[1].toLowerCase()}.html${url.search}`, 301);
+    }
+    if (pathname === '/job/gallery' || pathname === '/job/gallery/' || pathname === '/car/gallery' || pathname === '/car/gallery/') {
+      return Response.redirect(`${url.origin}/gallery${url.search}`, 301);
+    }
+    // Canonicalize double-prefixed /food/food/:id -> /food/:id
+    const doubleFoodMatch = pathname.match(/^\/food\/food\/(\d{1,5})\/?$/);
+    if (doubleFoodMatch) {
+      return Response.redirect(`${url.origin}/food/${doubleFoodMatch[1]}${url.search}`, 301);
     }
 
     if (pathname.startsWith('/r2/jobs/') && env && env.JOB_SVC) {
@@ -857,7 +1031,11 @@ export default {
     for (const mount of subAppMounts) {
       if (mount.svc && (pathname === mount.prefix || pathname.startsWith(mount.prefix + '/'))) {
         const subPath = pathname.slice(mount.prefix.length) || '/';
-        const subUrl = new URL(subPath + url.search, url.origin);
+        // FOOD_SVC expects /food/:code for dish detail routes (e.g. /food/00185)
+        const upstreamPath = (mount.prefix === '/food' && /^\/\d{1,5}\/?$/.test(subPath))
+          ? `/food${subPath}`
+          : subPath;
+        const subUrl = new URL(upstreamPath + url.search, url.origin);
         const subReq = new Request(subUrl.toString(), {
           method: request.method,
           headers: request.headers
@@ -871,6 +1049,8 @@ export default {
             .replace(/(href|src)=["']\/(css|js|src|samples)\//g, `$1="${p}/$2/`)
             .replace(/href=["']\/favicon([^"']*)["']/g, `href="${p}/favicon$1"`)
             .replace(/(<a[^>]*class=["'][^"']*brand[^"']*["'][^>]*href=["'])\/(["'])/g, `$1${p}/$2`)
+            .replace(/(<a[^>]*href=["'])\/(["'][^>]*class=["'][^"']*brand[^"']*["'])/g, `$1${p}/$2`)
+            .replace(/(<a[^>]*href=["'])\/(["'][^>]*aria-label=["'][^"']*홈[^"']*["'])/g, `$1${p}/$2`)
             .replace(/href=["']\/(level|name|worldcup|gallery)(\/[^"']*)?["']/g, `href="${p}/$1$2"`)
             // Keep food Static Assets images on tellmyname.app/food/images/ (0 Worker hits), unify page/canonical URLs to tellmyname.app
             .replace(/https:\/\/food\.tellmyname\.app\/r2\/foods\//g, 'https://tellmyname.app/r2/foods/')
@@ -883,11 +1063,23 @@ export default {
             .replace(/https:\/\/car\.tellmyname\.app\//g, 'https://tellmyname.app/car/')
             .replace(/https:\/\/car\.tellmyname\.app(?=["'<,\s?])/g, 'https://tellmyname.app/car')
             .replace(/https:\/\/myhome\.tellmyname\.app\//g, 'https://tellmyname.app/')
-            .replace(/https:\/\/myhome\.tellmyname\.app(?=["'<,\s?])/g, 'https://tellmyname.app');
-          if (p === '/food') {
-            html = html.replace(/href=["']\/food\/(\d+)/g, `href="/food/food/$1`);
+            .replace(/https:\/\/myhome\.tellmyname\.app(?=["'<,\s?])/g, 'https://tellmyname.app')
+            .replace(/\/food\/food\/(\d+)/g, '/food/$1');
+
+          // Defense-in-depth AdSense & Indexing Gate for thin sub-app detail/name/worldcup/fallback pages
+          const isThinSubRoute = /^\/(?:level|name|worldcup)(?:\/|$)/i.test(subPath)
+            || (p === '/food' && /^\/(?:\d{1,5}|food\/\d{1,5}|name\/)/i.test(subPath))
+            || (lang !== 'ko' && lang !== 'en');
+          if (isThinSubRoute) {
+            html = html.replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, '');
+            if (/<meta\s+name=["']robots["'][^>]*>/i.test(html)) {
+              html = html.replace(/<meta\s+name=["']robots["'][^>]*>/gi, '<meta name="robots" content="noindex, follow" />');
+            } else if (/<\/head>/i.test(html)) {
+              html = html.replace(/<\/head>/i, '  <meta name="robots" content="noindex, follow" />\n</head>');
+            }
           }
-          const prefixShim = `<script>(function(){var P="${p}";window.__TMN_PREFIX__=P;["pushState","replaceState"].forEach(function(m){var orig=history[m];if(!orig)return;history[m]=function(s,t,u){if(typeof u==="string"&&u.charAt(0)==="/"&&u.indexOf(P+"/")!==0&&u!==P&&u.indexOf("/job/")!==0&&u.indexOf("/car/")!==0&&u.indexOf("/food/")!==0){u=P+(u==="/"?"/":u);}return orig.call(this,s,t,u);};});})();</script>`;
+
+          const prefixShim = `<script>(function(){var P="${p}";window.__TMN_PREFIX__=P;["pushState","replaceState"].forEach(function(m){var orig=history[m];if(!orig)return;history[m]=function(s,t,u){if(typeof u==="string"&&u.charAt(0)==="/"&&u.indexOf(P+"/")!==0&&u!==P&&u.indexOf("/job/")!==0&&u.indexOf("/car/")!==0&&u.indexOf("/food/")!==0&&u.indexOf("/guides")!==0&&u.indexOf("/gallery")!==0){u=P+(u==="/"?"/":u);}return orig.call(this,s,t,u);};});})();</script>`;
           html = html.replace('<head>', `<head>\n  ${prefixShim}`);
           const headers = new Headers(upstreamRes.headers);
           headers.delete('content-length');
@@ -1103,7 +1295,7 @@ export default {
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-          'Cache-Control': 'public, max-age=3600, s-maxage=60',
+          'Cache-Control': 'public, max-age=60, s-maxage=60',
           'Access-Control-Allow-Origin': '*'
         }
       });
@@ -1129,7 +1321,7 @@ export default {
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-          'Cache-Control': 'public, max-age=86400, s-maxage=60',
+          'Cache-Control': 'public, max-age=60, s-maxage=60',
           'Access-Control-Allow-Origin': '*'
         }
       });
@@ -1151,7 +1343,7 @@ export default {
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 
           'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-          'Cache-Control': 'public, max-age=3600, s-maxage=60',
+          'Cache-Control': 'public, max-age=60, s-maxage=60',
           'Access-Control-Allow-Origin': '*'
         }
       });

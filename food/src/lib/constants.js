@@ -153,6 +153,39 @@ export const FOOD_ORIGIN_GROUPS = {
 };
 
 /**
+ * 배달·음식 카테고리 다국어 표시 라벨 (원시 Enum 노출 방지)
+ */
+export const DELIVERY_CATEGORY_LABELS = {
+  PIZZA_BURGER: { ko: '피자·버거', en: 'Pizza & Burger' },
+  KOREAN_MEAL: { ko: '한식·백반', en: 'Korean Meal' },
+  JAPANESE_DON: { ko: '일식·덮밥', en: 'Japanese Bowl & Donburi' },
+  SOUP_STEW: { ko: '찌개·탕', en: 'Soup & Stew' },
+  BUNSIK: { ko: '분식', en: 'Korean Street Food' },
+  SALAD_HEALTH: { ko: '샐러드·건강식', en: 'Salad & Healthy' },
+  MEAT_BBQ: { ko: '고기·구이', en: 'Meat & BBQ' },
+  CHINESE: { ko: '중식', en: 'Chinese' },
+  CAFE_DESSERT: { ko: '카페·디저트', en: 'Cafe & Dessert' },
+  GUKBAP_NOODLE: { ko: '국밥·면요리', en: 'Noodles & Soup Bowls' },
+  PORK_FEET_BOSSAM: { ko: '족발·보쌈', en: 'Pork & Bossam' },
+  ASIAN_WORLD: { ko: '아시안·세계요리', en: 'Asian & World Cuisine' },
+  CHICKEN: { ko: '치킨', en: 'Fried Chicken' },
+  CINEMA_SPECIAL: { ko: '영화관·스페셜', en: 'Cinema & Special' },
+  FAST_CONVENIENCE: { ko: '간편식·편의점', en: 'Convenience & Quick Bites' }
+};
+
+export function getDeliveryCategoryLabel(category, lang = 'ko') {
+  if (!category) return '';
+  const entry = DELIVERY_CATEGORY_LABELS[category];
+  if (entry) {
+    return lang === 'ko' ? entry.ko : entry.en;
+  }
+  return String(category)
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, c => c.toUpperCase());
+}
+
+/**
  * 카테고리별 최대 음식 개수 제한 (Cap) 설정
  * - null 또는 0 이하이면 수집된 해당 카테고리 음식을 제한 없이 100% 모두 사용합니다.
  * - 숫자를 지정하면(예: 40) 각 카테고리별로 출처 그룹 균형을 맞춰 최대 해당 개수까지만 활성화합니다.

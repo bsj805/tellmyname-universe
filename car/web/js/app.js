@@ -512,7 +512,8 @@ export function renderCard(car, name = null, strokeInfo = null) {
 
   // Update document.title dynamically
   if (typeof document !== 'undefined') {
-    const isRootPath = typeof window !== 'undefined' && (window.location.pathname === '/' || window.location.pathname === '');
+    const cleanPath = (typeof window !== 'undefined' ? (window.location.pathname || '') : '').replace(/^\/car(?=\/|$)/, '') || '/';
+    const isRootPath = cleanPath === '/' || cleanPath === '/index.html';
     if (isRootPath && (!name || name === '김서윤')) {
       document.title = state.lang === 'ko'
         ? '나에게 어울리는 자동차 - 이름으로 찾는 재미로 보는 탈것 테스트'
@@ -537,8 +538,9 @@ export function renderCard(car, name = null, strokeInfo = null) {
   const shareBtnLabel = dict.openShareModalBtn || '인스타 스토리 / 카톡 공유 카드 만들기';
   const copyBtnLabel = dict.copyUrlBtn || '결과 링크 복사';
 
+  const cleanRootPath = (typeof window !== 'undefined' ? (window.location.pathname || '') : '').replace(/^\/car(?=\/|$)/, '') || '/';
   const isRootHomepage = typeof window !== 'undefined' &&
-    (window.location.pathname === '/' || window.location.pathname === '' || window.location.pathname === '/index.html') &&
+    (cleanRootPath === '/' || cleanRootPath === '/index.html') &&
     !new URLSearchParams(window.location.search || '').has('name') &&
     !new URLSearchParams(window.location.search || '').has('level');
 
@@ -605,7 +607,7 @@ export function renderCard(car, name = null, strokeInfo = null) {
 
       <!-- Vehicle Main Title -->
       <div class="house-title-container">
-        <h2 class="house-title">${escapeHtml(localized.title)}</h2>
+        <h1 class="house-title">${escapeHtml(localized.title)}</h1>
       </div>
 
       <!-- Vehicle Visual Media (1:1) -->
@@ -936,7 +938,7 @@ export async function navigateToName(name, pushState = true, animate = true) {
   updateExplorerDock(analyzed.level);
   updateReturnBanner();
 
-  if (DOM.cardRoot && typeof window !== 'undefined' && window.scrollY > 180) {
+  if (pushState && DOM.cardRoot && typeof window !== 'undefined' && window.scrollY > 180) {
     DOM.cardRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
@@ -1049,6 +1051,23 @@ function updateLocalizedStaticTexts() {
     setElText('guide-rule-badge', dict.guide.ruleBadge);
     setElText('guide-rule-title', dict.guide.ruleTitle);
     setElHtml('guide-rule-desc', dict.guide.ruleDesc);
+  }
+
+  if (dict.whitepaper) {
+    setElText('wp-tag', dict.whitepaper.tag);
+    setElText('wp-main-title', dict.whitepaper.mainTitle);
+    setElText('wp-art1-title', dict.whitepaper.art1Title);
+    setElText('wp-art1-p1', dict.whitepaper.art1P1);
+    setElText('wp-art1-p2', dict.whitepaper.art1P2);
+    setElText('wp-art2-title', dict.whitepaper.art2Title);
+    setElText('wp-art2-p1', dict.whitepaper.art2P1);
+    setElText('wp-art2-p2', dict.whitepaper.art2P2);
+    setElText('wp-art3-title', dict.whitepaper.art3Title);
+    setElText('wp-art3-p1', dict.whitepaper.art3P1);
+    setElText('wp-art3-p2', dict.whitepaper.art3P2);
+    if (dict.whitepaper.art4Title) setElText('wp-art4-title', dict.whitepaper.art4Title);
+    if (dict.whitepaper.art4P1) setElText('wp-art4-p1', dict.whitepaper.art4P1);
+    if (dict.whitepaper.art4P2) setElText('wp-art4-p2', dict.whitepaper.art4P2);
   }
 }
 
@@ -1283,7 +1302,7 @@ export async function handleInitialRoute() {
 
   setLanguage(initialLang, false);
 
-  const curPath = (typeof window !== 'undefined' && window.location && window.location.pathname) || '';
+  const curPath = ((typeof window !== 'undefined' && window.location && window.location.pathname) || '').replace(/^\/car(?=\/|$)/, '') || '/';
   if (curPath.startsWith('/worldcup')) {
     const qp = new URLSearchParams(window.location.search || '');
     let wcMode = curPath.includes('best-to-worst')
@@ -1470,10 +1489,10 @@ export function switchModeTab(mode, pushState = true, wcOptions = {}) {
 
   if (pushState && typeof window !== 'undefined' && window.history && window.history.pushState) {
     const langParam = (state.lang && state.lang !== 'ko') ? `?lang=${state.lang}` : '';
-    const targetUrl = isFinder
-      ? `/${langParam}`
-      : `/worldcup/${normalizedMode}${langParam}`;
-    if (window.location.pathname !== (isFinder ? '/' : `/worldcup/${normalizedMode}`)) {
+    const targetPath = isFinder ? '/' : `/worldcup/${normalizedMode}`;
+    const targetUrl = `${targetPath}${langParam}`;
+    const currentStripped = (window.location.pathname || '').replace(/^\/car(?=\/|$)/, '') || '/';
+    if (currentStripped !== targetPath) {
       try {
         window.history.pushState({ tab: normalizedMode, lang: state.lang }, '', targetUrl);
       } catch (_) {}

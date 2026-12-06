@@ -2004,11 +2004,14 @@ export function localizeJob(job, lang = 'ko', nameQuery = null) {
   const masterJob = MASTER_JOBS?.[lv];
   const masterEn = job.en || masterJob?.en;
 
-  const title = masterEn?.title || (/[가-힣]/.test(String(job.title || '')) ? `Level ${lv} Special Occupation` : job.title);
+  const rawTitle = masterEn?.title || (/[가-힣]/.test(String(job.title || '')) ? `Level ${lv} Special Occupation` : job.title);
+  const title = String(rawTitle || '').replace(/\s*[—-]\s*Tier\s*#\d+/gi, '').replace(/\s*\(Tier\s*#\d+\)/gi, '').trim();
   let era = masterEn?.era || masterEn?.builtYear || (/[가-힣]/.test(String(job.era || job.builtYear || '')) ? 'Contemporary & Multiverse' : (job.era || job.builtYear));
   let estimatedSalary = masterEn?.estimatedSalary || masterEn?.estimatedValue || (/[가-힣]/.test(String(job.estimatedSalary || job.estimatedValue || '')) ? '$50,000 / year' : (job.estimatedSalary || job.estimatedValue));
-  const specialDuty = masterEn?.specialDuty || masterEn?.specialFeature || (/[가-힣]/.test(String(job.specialDuty || job.specialFeature || '')) ? 'Performs unique tasks across the multiverse.' : (job.specialDuty || job.specialFeature));
-  const aiVerdict = masterEn?.aiVerdict || (/[가-힣]/.test(String(job.aiVerdict || '')) ? 'An iconic career certified by the Multiverse Career Registry.' : job.aiVerdict);
+  const rawDuty = masterEn?.specialDuty || masterEn?.specialFeature || (/[가-힣]/.test(String(job.specialDuty || job.specialFeature || '')) ? 'Performs unique tasks across the multiverse.' : (job.specialDuty || job.specialFeature));
+  const specialDuty = String(rawDuty || '').replace(/\s*[—-]\s*Tier\s*#\d+/gi, '').trim();
+  const rawVerdict = masterEn?.aiVerdict || (/[가-힣]/.test(String(job.aiVerdict || '')) ? 'An iconic career certified by the Multiverse Career Registry.' : job.aiVerdict);
+  const aiVerdict = String(rawVerdict || '').replace(/\s*[—-]\s*Tier\s*#\d+/gi, '').trim();
 
   return {
     ...job,

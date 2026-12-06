@@ -59,8 +59,12 @@
     
     <!-- Top Sticky Header -->
     <header class="app-header">
-      <!-- Top Utilities Bar (Family Services, Photodiary & Language Selector) -->
+      <!-- Top Utilities Bar (Editorial Guides, Gallery & Language Selector) -->
       <div class="top-util-bar">
+        <nav class="top-editorial-links" aria-label="Editorial navigation">
+          <a href="/guides" id="top-link-guides" class="top-editorial-pill">📖 에디토리얼 가이드</a>
+          <a href="/gallery" id="top-link-gallery" class="top-editorial-pill">🏛️ 건축 갤러리</a>
+        </nav>
         <div class="lang-compact-wrapper" id="lang-wrapper" title="Change Language">
           <span class="lang-icon" aria-hidden="true">🌐</span>
           <select id="lang-select" class="lang-select-compact" aria-label="언어 변경">
@@ -84,7 +88,7 @@
 
       <div class="header-inner">
         <a href="/" class="brand-link" id="brand-home-link">
-          <div class="brand-title" id="header-brand-title">🏠 <span id="header-brand-text">나에게 어울리는 집</span> <span class="brand-sub">MyHome</span></div>
+          <h1 class="brand-title" id="header-brand-title">🏠 <span id="header-brand-text">나에게 어울리는 집</span> <span class="brand-sub">MyHome</span></h1>
         </a>
 
         <!-- Global Mode Navigation Tabs -->
@@ -258,27 +262,73 @@
               <p id="wp-art3-p2">집마다 적혀 있는 건축 연도, 추산 가치, 특별한 기능, AI 감정 총평은 모두 유쾌한 웃음과 상상력을 위해 꾸며낸 재미로 보는 엔터테인먼트 콘텐츠입니다. 결과 카드를 이미지로 저장해 인스타그램 스토리나 카카오톡으로 친구들에게 내 집을 자랑해 보세요!</p>
             </section>
 
-            <section class="editorial-article">
+            <section class="editorial-article" id="wp-art4-section">
               <h3 id="wp-art4-title"><span>🏆</span> 4. 내가 좋아하는 집은? 좋은 집 · 나쁜 집 이상형 월드컵</h3>
               <p id="wp-art4-p1">내가 진짜 좋아하는 집은 어떤 모습일까요? MyHome의 <strong>집 이상형 월드컵</strong>에서는 16강·32강·64강·128강·256강 중 원하는 토너먼트를 골라 두 가지 테마로 대결을 즐길 수 있습니다. <strong><a href="/worldcup/worst-to-best">나쁜 집 이상형 월드컵 (최악 중 최선)</a></strong>에서는 0~499단계 폭망 하우스 중 그나마 살 만한 최선의 집을 뽑고, <strong><a href="/worldcup/best-to-worst">좋은 집 이상형 월드컵 (최선 중 최악)</a></strong>에서는 500~999단계 초호화 대박 하우스 중 의외로 제일 피하고 싶은 집을 가려냅니다.</p>
               <p id="wp-art4-p2">매 판마다 500개의 실제·허구 건축물 중 중복 없이 무작위로 대진표가 생성되며, 모바일에서도 위아래로 편하게 스크롤하며 두 집의 사진과 스펙을 비교한 뒤 선택할 수 있습니다.</p>
             </section>
           </div>
         </article>
+
+        <!-- Featured Original Editorial Magazine Guides -->
+        <section class="featured-guides-section" id="featured-guides-section" aria-label="TellMyName Editorial Guides">
+          <div class="featured-guides-header">
+            <span class="editorial-tag">TELLMYNAME EDITORIAL STUDIO</span>
+            <h2 id="featured-guides-title">📖 건축 · 식문화 · 직업 · 모빌리티 심층 가이드</h2>
+            <p id="featured-guides-subtitle">공공 통계와 공학 문헌을 바탕으로 TellMyName 편집팀이 직접 정리한 오리지널 장문 아티클을 읽어보세요.</p>
+          </div>
+          <div class="featured-guides-grid">
+            <a href="/guides/world-architecture-styles" class="featured-guide-link">
+              <strong>세계 대표 건축 양식 비교 가이드</strong>
+              <span>한옥·고딕·모더니즘·하이테크의 구조 공학과 기후 해법</span>
+            </a>
+            <a href="/guides/extreme-habitat-engineering" class="featured-guide-link">
+              <strong>극한 환경의 인간 주거 공학</strong>
+              <span>남극 기지·국제우주정거장·해저 연구실 설계 원리</span>
+            </a>
+            <a href="/guides/korean-housing-evolution" class="featured-guide-link">
+              <strong>한국 주거 문화의 변천사</strong>
+              <span>도시형 한옥에서 온수 온돌 아파트·스마트홈까지</span>
+            </a>
+            <a href="/guides/korean-soul-food-culture" class="featured-guide-link">
+              <strong>한국인의 소울푸드와 식문화 가이드</strong>
+              <span>국밥·찌개·분식의 기원과 나트륨·영양 균형 전략</span>
+            </a>
+            <a href="/guides/global-street-food-guide" class="featured-guide-link">
+              <strong>세계 길거리 음식과 미식 탐구</strong>
+              <span>방콕·오사카·멕시코시티·나폴리·하노이 대표 음식</span>
+            </a>
+            <a href="/guides/ai-era-career-landscape" class="featured-guide-link">
+              <strong>AI 시대 직업 지형도의 변화</strong>
+              <span>자동화되는 과업과 새로 주목받는 4대 전문 직군</span>
+            </a>
+            <a href="/guides/mobility-engineering-history" class="featured-guide-link">
+              <strong>이동 수단의 공학사</strong>
+              <span>내연기관·전기차·자율주행(SAE)·UAM 기술 비교</span>
+            </a>
+            <a href="/guides/deterministic-hash-privacy" class="featured-guide-link">
+              <strong>결정론적 해시와 무저장 웹 아키텍처</strong>
+              <span>FNV-1a 알고리즘과 개인정보 보호 설계의 원리</span>
+            </a>
+          </div>
+          <div class="featured-guides-cta">
+            <a href="/guides" class="featured-guides-all-btn" id="featured-guides-all-btn">전체 에디토리얼 가이드 보기 →</a>
+          </div>
+        </section>
       </div>
     </section>
 
     <!-- Footer -->
-    <!-- Always-Visible Bottom PhotoDiary Animated Showcase Card (14-Language Adaptive) -->
-<footer class="app-footer">
+    <footer class="app-footer">
       <div class="footer-inner">
         <p class="footer-brand"><strong id="footer-brand-text">나에게 어울리는 집 (MyHome)</strong></p>
         <p class="footer-links">
-          <a href="/" id="footer-link-hub">✨ TellMyName 허브</a> · 
+          <a href="/" id="footer-link-hub">✨ TellMyName 홈</a> · 
+          <a href="/guides" id="footer-link-guides">📖 에디토리얼 가이드</a> · 
+          <a href="/gallery" id="footer-link-gallery">🏛️ 건축 갤러리</a> · 
           <a href="/food" id="footer-link-food">🍱 오늘 뭐 먹지?</a> · 
           <a href="/job" id="footer-link-job">💼 내 직업 찾기</a> · 
           <a href="/car" id="footer-link-car">🚗 내 자동차 찾기</a> · 
-          <a href="https://photodiary.tellmyname.app/" id="footer-link-photodiary">📸 포토 다이어리</a> · 
           <a href="/about.html" id="footer-link-about">소개 (About)</a> · 
           <a href="/contact.html" id="footer-link-contact">문의 (Contact)</a> · 
           <a href="/privacy.html" id="footer-link-privacy">개인정보처리방침 (Privacy Policy)</a> · 

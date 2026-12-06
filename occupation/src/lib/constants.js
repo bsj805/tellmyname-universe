@@ -1,6 +1,6 @@
 // src/lib/constants.js — Shared constants, 0~1000 Level Mapping & R2 same-domain contract for MyJob (job.tellmyname.app)
 
-export const SITE_ORIGIN = 'https://job.tellmyname.app';
+export const SITE_ORIGIN = 'https://tellmyname.app/job';
 export const SITE_NAME = '나에게 어울리는 직업';
 export const BRAND_SUB = 'MyJob';
 export const MIN_LEVEL = 0;

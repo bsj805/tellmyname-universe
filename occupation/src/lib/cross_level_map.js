@@ -71,10 +71,10 @@ export const CROSS_I18N = {
     "goLv_myhome": "🏠 Inspect Lv.{lv} on MyHome →",
     "goLv_occupation": "💼 Inspect Lv.{lv} on MyJob →",
     "goLv_car": "🚗 Inspect Lv.{lv} on MyCar →",
-    "searchName_myhome": "🔍 Find '{name}'s Matching Home",
-    "searchName_occupation": "🔍 Find '{name}'s Matching Job",
-    "searchName_car": "🔍 Find '{name}'s Matching Car",
-    "searchFood": "🍱 Get '{name}'s 5 Daily Meal Recommendations →",
+    "searchName_myhome": "🔍 Find {name}'s Matching Home",
+    "searchName_occupation": "🔍 Find {name}'s Matching Job",
+    "searchName_car": "🔍 Find {name}'s Matching Car",
+    "searchFood": "🍱 Get {name}'s 5 Daily Meal Recommendations →",
     "exploreFood": "🍱 Explore 401 Daily Meal Recommendations on Mukbang →"
   },
   "ja": {
@@ -508,7 +508,7 @@ export function renderCrossLevelSectionHtml(level, activeName = '', lang = 'ko',
   const foodBadge = useEnData ? slot.en : slot.ko;
   const foodLocalImg = `https://img.tellmyname.app/foods/${food.c}.png`;
   const foodProdImg = `/images/web/${food.c}.webp`;
-  const foodDetailHref = `/food/food/${food.c}${langQuery}`;
+  const foodDetailHref = `/food/${food.c}${langQuery}`;
   const foodNameHref = cleanName
     ? `/food/name/${encodedName}${langQuery}`
     : `/food${langQuery}`;

@@ -165,22 +165,16 @@ export async function buildStaticSite() {
     console.warn('⚠ web/i18n directory not found; run scripts/build_i18n_bundles.mjs first');
   }
 
-  // 6. 모든 XML 사이트맵 파일 생성 (이름별 URL 사이트맵 제외, 음식별 1개씩 연결)
-  console.log('\n[6/7] Generating XML Sitemaps (Index, Pages, 401 Foods, Images - 0 Name Doorway URLs)...');
+  // 6. XML 사이트맵 파일 생성 (허브 페이지 전용: 중복/dead 도메인 및 401개 thin /food/* 상세 페이지 제외)
+  console.log('\n[6/7] Generating XML Sitemaps (Index & Hub Pages only — excluding thin /food/00001..00401)...');
   const sitemapIndexXml = generateSitemapIndex(SITE_ORIGIN);
   const sitemapPagesXml = generateSitemapPages(SITE_ORIGIN);
-  const sitemapFoodsXml = generateSitemapFoods(SITE_ORIGIN);
-  const sitemapImagesXml = generateSitemapImages(SITE_ORIGIN);
 
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapIndexXml, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap-pages.xml'), sitemapPagesXml, 'utf8');
-  fs.writeFileSync(path.join(DIST_DIR, 'sitemap-foods.xml'), sitemapFoodsXml, 'utf8');
-  fs.writeFileSync(path.join(DIST_DIR, 'sitemap-images.xml'), sitemapImagesXml, 'utf8');
 
   console.log(`✔ Generated dist/sitemap.xml (Index)`);
   console.log(`✔ Generated dist/sitemap-pages.xml`);
-  console.log(`✔ Generated dist/sitemap-foods.xml (401 canonical food URLs)`);
-  console.log(`✔ Generated dist/sitemap-images.xml (401 Google Image URLs)`);
 
   // 7. robots.txt, IndexNow 키 파일, .nojekyll, ads.txt 생성
   console.log('\n[7/7] Generating robots.txt, IndexNow key, .nojekyll & ads.txt...');

@@ -88,6 +88,16 @@ function escapeHtml(str) {
 }
 
 /**
+ * Edge AdSense Policy Safety Gate: never serve AdSense script on sensitive/disaster/violent/gambling pages
+ */
+function applyAdSenseSafetyGate(html) {
+  if (/(?:보팔|굴라그|후쿠시마|체르노빌|아오키가하라|사형수|처형|도살장|살인 현장|베이루트|카지노|고문실|참수대|강제 수용소|자살|테러|마약|도박|Bhopal|Gulag|Fukushima|Chernobyl|Aokigahara|Death Row|Execution|Slaughterhouse|Beirut|Casino|Torture|Suicide|Terrorism|Narcotics|Gambling)/i.test(html)) {
+    return html.replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, '');
+  }
+  return html;
+}
+
+/**
  * 기본 Fallback HTML 템플릿 (env.ASSETS 미제공 또는 로컬 테스트 시 사용)
  */
 function getFallbackHtmlTemplate(lang = 'ko') {
@@ -361,10 +371,10 @@ export function renderSeoHtml(baseHtml, job, nameQuery, origin = SITE_ORIGIN, la
 
   // Cache-busting query string
   html = html
-    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261125"')
-    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261125"')
-    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261125"')
-    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261125"');
+    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261206"')
+    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261206"')
+    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261206"')
+    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261206"');
 
   // Title:
   const titleText = isRoot
@@ -410,8 +420,15 @@ export function renderSeoHtml(baseHtml, job, nameQuery, origin = SITE_ORIGIN, la
     `<link rel="alternate" hreflang="${l.code}" href="${l.code === 'ko' ? baseCanonicalUrl : `${baseCanonicalUrl}?lang=${l.code}`}" />`
   ).join('\n  ') + `\n  <link rel="alternate" hreflang="x-default" href="${baseCanonicalUrl}" />`;
 
-  // Google AdSense
-  const adsenseTag = /<script[^>]*adsbygoogle\.js/i.test(baseHtml) ? '' : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>';
+  // Google AdSense & Robots Hygiene: noindex + strip AdSense on /name/*, /level/*, and non-KO/EN fallback routes
+  const isIndexableLang = selectedLang === 'ko' || selectedLang === 'en';
+  const shouldNoindex = !isRoot || !isIndexableLang;
+  const robotsMetaTag = shouldNoindex
+    ? '<meta name="robots" content="noindex, follow" />'
+    : '<meta name="robots" content="index, follow" />';
+  const adsenseTag = shouldNoindex
+    ? ''
+    : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>';
 
   // Schema.org JSON-LD
   const imageObjectNode = {
@@ -482,6 +499,7 @@ export function renderSeoHtml(baseHtml, job, nameQuery, origin = SITE_ORIGIN, la
 
   const headMetadata = [
     `<title>${escapeHtml(titleText)}</title>`,
+    robotsMetaTag,
     `<meta name="description" content="${escapeHtml(descText)}" />`,
     `<meta name="keywords" content="${escapeHtml(keywordsText)}" />`,
     `<meta name="naver-site-verification" content="500b75986dd93e8da7fcbbb280dae50e9f195b04" />`,
@@ -489,12 +507,12 @@ export function renderSeoHtml(baseHtml, job, nameQuery, origin = SITE_ORIGIN, la
     `<meta name="msvalidate.01" content="2ACD105E72F63152A701D20FEC1AD467" />`,
     `<link rel="canonical" href="${canonicalUrl}" />`,
     `<link rel="sitemap" type="application/xml" title="MyJob Sitemap" href="${SITE_ORIGIN}/sitemap.xml" />`,
-    '<link rel="sitemap" type="application/xml" title="Photodiary Sitemap" href="https://photodiary.tellmyname.app/sitemap.xml" />',
     '<link rel="sitemap" type="application/xml" title="MyHome Sitemap" href="https://tellmyname.app/sitemap.xml" />',
     '<link rel="sitemap" type="application/xml" title="Food Sitemap" href="https://tellmyname.app/food/sitemap.xml" />',
+    '<link rel="sitemap" type="application/xml" title="MyCar Sitemap" href="https://tellmyname.app/car/sitemap.xml" />',
     hreflangTags,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="나에게 어울리는 직업 (MyJob)" />`,
+    `<meta property="og:site_name" content="${isKorean ? '나에게 어울리는 직업 (MyJob)' : 'The Job That Suits You (MyJob)'}" />`,
     `<meta property="og:title" content="${escapeHtml(titleText)}" />`,
     `<meta property="og:description" content="${escapeHtml(descText)}" />`,
     `<meta property="og:image" content="${ogImageUrl}" />`,
@@ -509,11 +527,12 @@ export function renderSeoHtml(baseHtml, job, nameQuery, origin = SITE_ORIGIN, la
     `<meta name="twitter:image" content="${ogImageUrl}" />`,
     adsenseTag,
     `<script type="application/ld+json">${JSON.stringify(jsonLdGraph)}</script>`
-  ].join('\n  ');
+  ].filter(Boolean).join('\n  ');
 
   // Clean existing head metadata tags in baseHtml
   html = html
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
+    .replace(/<meta\s+name=["']robots["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']naver-site-verification["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']yandex-verification["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']msvalidate\.01["'][^>]*>/gi, '')
@@ -523,6 +542,7 @@ export function renderSeoHtml(baseHtml, job, nameQuery, origin = SITE_ORIGIN, la
     .replace(/<link\s+rel=["']sitemap["'][^>]*>/gi, '')
     .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, '')
+    .replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, '')
     .replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/gi, '');
 
   if (/<\/head>/i.test(html)) {
@@ -602,6 +622,7 @@ export function renderSeoHtml(baseHtml, job, nameQuery, origin = SITE_ORIGIN, la
     html += scriptTag;
   }
 
+  html = applyAdSenseSafetyGate(html);
   return html;
 }
 
@@ -707,10 +728,26 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
   }).join('\n  ') + `\n  <link rel="alternate" hreflang="x-default" href="${baseCanonicalUrl}" />`;
 
   html = html
-    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261125"')
-    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261125"')
-    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261125"')
-    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261125"');
+    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261206"')
+    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261206"')
+    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261206"')
+    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261206"');
+
+  const localizedKeywords = isKorean
+    ? cfg.keywords
+    : 'Ideal Career World Cup, Best of the Worst Jobs, Worst of the Best Jobs, Career Tournament, MyJob, TellMyName';
+
+  const localizedFaqQ = isKorean
+    ? cfg.faqQ
+    : (mode === 'best-to-worst'
+        ? 'How does the Worst of the Best Career World Cup work?'
+        : 'How does the Best of the Worst Career World Cup work?');
+
+  const localizedFaqA = isKorean
+    ? cfg.faqA
+    : (mode === 'best-to-worst'
+        ? 'Compare dream careers from Levels 500 to 1,000 across 16 to 256-round brackets and eliminate the high-paying role you would least want to take.'
+        : 'Compare extreme disaster jobs from Levels 0 to 499 across 16 to 256-round brackets and pick the one job you could actually survive.');
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -728,10 +765,10 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
         'mainEntity': [
           {
             '@type': 'Question',
-            'name': cfg.faqQ,
+            'name': localizedFaqQ,
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': cfg.faqA
+              'text': localizedFaqA
             }
           }
         ]
@@ -739,23 +776,32 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
     ]
   };
 
-  const adsenseTag = /<script[^>]*adsbygoogle\.js/i.test(baseHtml) ? '' : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>';
+  const isIndexableLang = selectedLang === 'ko' || selectedLang === 'en';
+  const shouldNoindex = !isIndexableLang;
+  const robotsMetaTag = shouldNoindex
+    ? '<meta name="robots" content="noindex, follow" />'
+    : '<meta name="robots" content="index, follow" />';
+  const adsenseTag = shouldNoindex
+    ? ''
+    : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>';
 
   const headMetadata = [
     `<title>${escapeHtml(localizedTitle)}</title>`,
+    robotsMetaTag,
     `<meta name="description" content="${escapeHtml(localizedDesc)}" />`,
-    `<meta name="keywords" content="${escapeHtml(cfg.keywords)}" />`,
+    `<meta name="keywords" content="${escapeHtml(localizedKeywords)}" />`,
     adsenseTag,
     `<meta name="naver-site-verification" content="500b75986dd93e8da7fcbbb280dae50e9f195b04" />`,
     `<meta name="yandex-verification" content="05d40864cd87eefe" />`,
     `<meta name="msvalidate.01" content="2ACD105E72F63152A701D20FEC1AD467" />`,
     `<link rel="canonical" href="${canonicalUrl}" />`,
     `<link rel="sitemap" type="application/xml" title="MyJob Sitemap" href="${SITE_ORIGIN}/sitemap.xml" />`,
-    '<link rel="sitemap" type="application/xml" title="Photodiary Sitemap" href="https://photodiary.tellmyname.app/sitemap.xml" />',
     '<link rel="sitemap" type="application/xml" title="MyHome Sitemap" href="https://tellmyname.app/sitemap.xml" />',
     '<link rel="sitemap" type="application/xml" title="Food Sitemap" href="https://tellmyname.app/food/sitemap.xml" />',
+    '<link rel="sitemap" type="application/xml" title="MyCar Sitemap" href="https://tellmyname.app/car/sitemap.xml" />',
     hreflangTags,
     `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="${isKorean ? '나에게 어울리는 직업 (MyJob)' : 'The Job That Suits You (MyJob)'}" />`,
     `<meta property="og:title" content="${escapeHtml(localizedTitle)}" />`,
     `<meta property="og:description" content="${escapeHtml(localizedDesc)}" />`,
     `<meta property="og:image" content="${cfg.ogImg}" />`,
@@ -768,10 +814,11 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
     `<meta name="twitter:description" content="${escapeHtml(localizedDesc)}" />`,
     `<meta name="twitter:image" content="${cfg.ogImg}" />`,
     `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
-  ].join('\n  ');
+  ].filter(Boolean).join('\n  ');
 
   html = html
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
+    .replace(/<meta\s+name=["']robots["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']naver-site-verification["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']yandex-verification["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']msvalidate\.01["'][^>]*>/gi, '')
@@ -781,12 +828,43 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
     .replace(/<link\s+rel=["']sitemap["'][^>]*>/gi, '')
     .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, '')
+    .replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, '')
     .replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/gi, '');
 
   if (/<\/head>/i.test(html)) {
     html = html.replace(/<\/head>/i, `  ${headMetadata}\n</head>`);
   }
 
+  // Inject substantive localized SSR World Cup guide & semantic <h1> into <section id="worldcup-root">
+  const ssrHeadline = isKorean
+    ? cfg.headline
+    : (mode === 'best-to-worst'
+        ? (wcT.bestToWorst?.title || '🌟 Worst of the Best Career World Cup')
+        : (mode === 'worst-to-best'
+            ? (wcT.worstToBest?.title || '💀 Best of the Worst Career World Cup')
+            : '🏆 Career Ideal Type World Cup — MyJob Tournament'));
+  const ssrGuideBody = isKorean
+    ? '16강·32강·64강·128강·256강 토너먼트 중 원하는 라운드를 골라 두 직업을 비교하고 하나씩 선택해 최종 우승 직업을 가려보세요. 같은 시드 주소(?round=32&seed=...)를 친구에게 보내 똑같은 대진표로 결과를 비교할 수 있습니다.'
+    : 'Choose a 16, 32, 64, 128, or 256-round bracket to compare two careers head-to-head by era, estimated salary, and special duties. Share the exact tournament seed URL with friends so everyone plays the same bracket and compares final picks.';
+  const ssrLangQ = isKorean ? '' : `?lang=${encodeURIComponent(selectedLang)}`;
+  const ssrWorldCupHtml = `
+      <article class="appraisal-card seo-job-ssr worldcup-seo-ssr" data-worldcup-mode="${escapeHtml(mode)}">
+        <h1 class="wc-lobby-title">${escapeHtml(ssrHeadline)}</h1>
+        <p>${escapeHtml(localizedDesc)}</p>
+        <p>${escapeHtml(ssrGuideBody)}</p>
+        <p style="margin-top:12px;">
+          <a href="/job/worldcup/worst-to-best${ssrLangQ}">${escapeHtml(isKorean ? '💀 최악 중 최선 월드컵' : '💀 Best of the Worst')}</a> ·
+          <a href="/job/worldcup/best-to-worst${ssrLangQ}">${escapeHtml(isKorean ? '🌟 최선 중 최악 월드컵' : '🌟 Worst of the Best')}</a> ·
+          <a href="/job/${ssrLangQ}">${escapeHtml(isKorean ? '💼 이름으로 내 직업 찾기' : '💼 Find My Job by Name')}</a>
+        </p>
+      </article>`;
+  const wcRootRegex = /<section\s+id=["']worldcup-root["'][^>]*>([\s\S]*?)<\/section>/i;
+  if (wcRootRegex.test(html)) {
+    html = html.replace(wcRootRegex, `<section id="worldcup-root" class="worldcup-root" aria-live="polite">${ssrWorldCupHtml}</section>`);
+  }
+  html = html.replace(/<section\s+id=["']card-root["'][^>]*><\/section>/i, '<section id="card-root" class="hidden"></section>');
+
+  html = applyAdSenseSafetyGate(html);
   return html;
 }
 
@@ -1166,12 +1244,9 @@ export default {
         '# Sitemaps & Feeds',
         `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
         `Sitemap: ${SITE_ORIGIN}/sitemap-main.xml`,
-        `Sitemap: ${SITE_ORIGIN}/sitemap-images.xml`,
-        `Sitemap: ${SITE_ORIGIN}/sitemap-names-1.xml`,
-        `Sitemap: ${SITE_ORIGIN}/sitemap-names-2.xml`,
-        'Sitemap: https://photodiary.tellmyname.app/sitemap.xml',
         'Sitemap: https://tellmyname.app/sitemap.xml',
         'Sitemap: https://tellmyname.app/food/sitemap.xml',
+        'Sitemap: https://tellmyname.app/car/sitemap.xml',
         `Sitemap: ${SITE_ORIGIN}/rss.xml`,
         ''
       ].join('\n');
@@ -1199,27 +1274,15 @@ export default {
         `    <lastmod>${today}</lastmod>`,
         '  </sitemap>',
         '  <sitemap>',
-        `    <loc>${SITE_ORIGIN}/sitemap-images.xml</loc>`,
-        `    <lastmod>${today}</lastmod>`,
-        '  </sitemap>',
-        '  <sitemap>',
-        `    <loc>${SITE_ORIGIN}/sitemap-names-1.xml</loc>`,
-        `    <lastmod>${today}</lastmod>`,
-        '  </sitemap>',
-        '  <sitemap>',
-        `    <loc>${SITE_ORIGIN}/sitemap-names-2.xml</loc>`,
-        `    <lastmod>${today}</lastmod>`,
-        '  </sitemap>',
-        '  <sitemap>',
-        '    <loc>https://photodiary.tellmyname.app/sitemap.xml</loc>',
-        `    <lastmod>${today}</lastmod>`,
-        '  </sitemap>',
-        '  <sitemap>',
         '    <loc>https://tellmyname.app/sitemap.xml</loc>',
         `    <lastmod>${today}</lastmod>`,
         '  </sitemap>',
         '  <sitemap>',
         '    <loc>https://tellmyname.app/food/sitemap.xml</loc>',
+        `    <lastmod>${today}</lastmod>`,
+        '  </sitemap>',
+        '  <sitemap>',
+        '    <loc>https://tellmyname.app/car/sitemap.xml</loc>',
         `    <lastmod>${today}</lastmod>`,
         '  </sitemap>',
         '</sitemapindex>'

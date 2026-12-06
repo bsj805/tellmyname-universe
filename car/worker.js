@@ -182,6 +182,16 @@ function escapeHtml(str) {
 }
 
 /**
+ * Edge AdSense Policy Safety Gate: never serve AdSense script on sensitive/disaster/violent/gambling pages
+ */
+function applyAdSenseSafetyGate(html) {
+  if (/(?:보팔|굴라그|후쿠시마|체르노빌|아오키가하라|사형수|처형|도살장|살인 현장|베이루트|카지노|고문실|참수대|강제 수용소|자살|테러|마약|도박|Bhopal|Gulag|Fukushima|Chernobyl|Aokigahara|Death Row|Execution|Slaughterhouse|Beirut|Casino|Torture|Suicide|Terrorism|Narcotics|Gambling)/i.test(html)) {
+    return html.replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, '');
+  }
+  return html;
+}
+
+/**
  * 5개 패밀리 사이트맵 <link rel="sitemap"> 태그 문자열 생성
  */
 function buildFamilySitemapLinks() {
@@ -438,6 +448,7 @@ function localizeStaticShellHtml(html, selectedLang, dict) {
 function stripExistingHeadSeoTags(html) {
   return html
     .replace(/<title>[\s\S]*?<\/title>/gi, '')
+    .replace(/<meta\s+name=["']robots["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']naver-site-verification["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']yandex-verification["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']msvalidate\.01["'][^>]*>/gi, '')
@@ -449,6 +460,7 @@ function stripExistingHeadSeoTags(html) {
     .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, '')
     .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, '')
     .replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/gi, '')
+    .replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, '')
     .replace(/<script[^>]*ca-pub-8793936135959956[^>]*><\/script>/gi, '');
 }
 
@@ -503,10 +515,10 @@ export function renderSeoHtml(baseHtml, car, nameQuery, origin = SITE_ORIGIN, la
 
   // Cache-busting query string
   html = html
-    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261125"')
-    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261125"')
-    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261125"')
-    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261125"');
+    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261206"')
+    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261206"')
+    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261206"')
+    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261206"');
 
   // Strict SEO Title (Root Korean <= 40 chars: 36 chars)
   const titleText = isRoot
@@ -552,8 +564,15 @@ export function renderSeoHtml(baseHtml, car, nameQuery, origin = SITE_ORIGIN, la
     `<link rel="alternate" hreflang="${l.code}" href="${l.code === 'ko' ? baseCanonicalUrl : `${baseCanonicalUrl}?lang=${l.code}`}" />`
   ).join('\n  ') + `\n  <link rel="alternate" hreflang="x-default" href="${baseCanonicalUrl}" />`;
 
-  // Google AdSense
-  const adsenseTag = /<script[^>]*adsbygoogle\.js/i.test(baseHtml) ? '' : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>';
+  // Google AdSense & Robots Hygiene: noindex + strip AdSense on /name/*, /level/*, and non-KO/EN fallback routes
+  const isIndexableLang = selectedLang === 'ko' || selectedLang === 'en';
+  const shouldNoindex = !isRoot || !isIndexableLang;
+  const robotsMetaTag = shouldNoindex
+    ? '<meta name="robots" content="noindex, follow" />'
+    : '<meta name="robots" content="index, follow" />';
+  const adsenseTag = shouldNoindex
+    ? ''
+    : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>';
 
   // Schema.org JSON-LD (WebApplication, WebPage, Article, ImageObject, FAQPage + Family Sites)
   const imageObjectNode = {
@@ -638,6 +657,7 @@ export function renderSeoHtml(baseHtml, car, nameQuery, origin = SITE_ORIGIN, la
 
   const headMetadata = [
     `<title>${escapeHtml(titleText)}</title>`,
+    robotsMetaTag,
     `<meta name="description" content="${escapeHtml(descText)}" />`,
     `<meta name="keywords" content="${escapeHtml(keywordsText)}" />`,
     `<meta name="naver-site-verification" content="500b75986dd93e8da7fcbbb280dae50e9f195b04" />`,
@@ -647,7 +667,7 @@ export function renderSeoHtml(baseHtml, car, nameQuery, origin = SITE_ORIGIN, la
     buildFamilySitemapLinks(),
     hreflangTags,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="나에게 어울리는 자동차 (MyCar)" />`,
+    `<meta property="og:site_name" content="${isKorean ? '나에게 어울리는 자동차 (MyCar)' : 'The Car That Suits You (MyCar)'}" />`,
     `<meta property="og:title" content="${escapeHtml(titleText)}" />`,
     `<meta property="og:description" content="${escapeHtml(descText)}" />`,
     `<meta property="og:image" content="${escapeHtml(ogImageUrl)}" />`,
@@ -662,7 +682,7 @@ export function renderSeoHtml(baseHtml, car, nameQuery, origin = SITE_ORIGIN, la
     `<meta name="twitter:image" content="${escapeHtml(ogImageUrl)}" />`,
     adsenseTag,
     `<script type="application/ld+json">${JSON.stringify(jsonLdGraph)}</script>`
-  ].join('\n  ');
+  ].filter(Boolean).join('\n  ');
 
   html = stripExistingHeadSeoTags(html);
 
@@ -755,9 +775,6 @@ export function renderSeoHtml(baseHtml, car, nameQuery, origin = SITE_ORIGIN, la
   }
 
 
-  if (!/<script[^>]*adsbygoogle\.js/i.test(html)) {
-    html = html.replace('</head>', '  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>\n</head>');
-  }
   if (selectedLang !== 'ko') {
     html = html
       .replace(/나의 자동차 고르기 이상형 월드컵/g, 'Ideal Vehicle World Cup')
@@ -765,6 +782,7 @@ export function renderSeoHtml(baseHtml, car, nameQuery, origin = SITE_ORIGIN, la
       .replace(/탈것 이상형 월드컵 \(최선 중 최악\)/g, 'Vehicle World Cup (Worst of the Best)');
   }
 
+  html = applyAdSenseSafetyGate(html);
   return html;
 }
 
@@ -872,10 +890,26 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
   }).join('\n  ') + `\n  <link rel="alternate" hreflang="x-default" href="${baseCanonicalUrl}" />`;
 
   html = html
-    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261125"')
-    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261125"')
-    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261125"')
-    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261125"');
+    .replace(/href="\/css\/style\.css(\?[^"]*)?"/g, 'href="/css/style.css?v=20261206"')
+    .replace(/href="\/css\/share\.css(\?[^"]*)?"/g, 'href="/css/share.css?v=20261206"')
+    .replace(/src="\/js\/consent\.js(\?[^"]*)?"/g, 'src="/js/consent.js?v=20261206"')
+    .replace(/src="\/js\/app\.js(\?[^"]*)?"/g, 'src="/js/app.js?v=20261206"');
+
+  const localizedKeywords = isKorean
+    ? cfg.keywords
+    : 'Ideal Vehicle World Cup, Best of the Worst Rides, Worst of the Best Cars, Vehicle Tournament, MyCar, TellMyName';
+
+  const localizedFaqQ = isKorean
+    ? cfg.faqQ
+    : (mode === 'best-to-worst'
+        ? 'How does the Worst of the Best Vehicle World Cup work?'
+        : 'How does the Best of the Worst Vehicle World Cup work?');
+
+  const localizedFaqA = isKorean
+    ? cfg.faqA
+    : (mode === 'best-to-worst'
+        ? 'Compare dream supercars, broomsticks, and sci-fi rides from Levels 500 to 1,000 across 16 to 256-round brackets and eliminate the one you would least want to drive.'
+        : 'Compare extreme disaster rides from Levels 0 to 499 across 16 to 256-round brackets and pick the one ride you could actually commute in.');
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -913,10 +947,10 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
         'mainEntity': [
           {
             '@type': 'Question',
-            'name': cfg.faqQ,
+            'name': localizedFaqQ,
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': cfg.faqA
+              'text': localizedFaqA
             }
           }
         ]
@@ -924,12 +958,20 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
     ]
   };
 
-  const adsenseTag = /<script[^>]*adsbygoogle\.js/i.test(baseHtml) ? '' : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>';
+  const isIndexableLang = selectedLang === 'ko' || selectedLang === 'en';
+  const shouldNoindex = !isIndexableLang;
+  const robotsMetaTag = shouldNoindex
+    ? '<meta name="robots" content="noindex, follow" />'
+    : '<meta name="robots" content="index, follow" />';
+  const adsenseTag = shouldNoindex
+    ? ''
+    : '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8793936135959956" crossorigin="anonymous"></script>';
 
   const headMetadata = [
     `<title>${escapeHtml(localizedTitle)}</title>`,
+    robotsMetaTag,
     `<meta name="description" content="${escapeHtml(localizedDesc)}" />`,
-    `<meta name="keywords" content="${escapeHtml(cfg.keywords)}" />`,
+    `<meta name="keywords" content="${escapeHtml(localizedKeywords)}" />`,
     adsenseTag,
     `<meta name="naver-site-verification" content="500b75986dd93e8da7fcbbb280dae50e9f195b04" />`,
     `<meta name="yandex-verification" content="05d40864cd87eefe" />`,
@@ -938,7 +980,7 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
     buildFamilySitemapLinks(),
     hreflangTags,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="나에게 어울리는 자동차 (MyCar)" />`,
+    `<meta property="og:site_name" content="${isKorean ? '나에게 어울리는 자동차 (MyCar)' : 'The Car That Suits You (MyCar)'}" />`,
     `<meta property="og:title" content="${escapeHtml(localizedTitle)}" />`,
     `<meta property="og:description" content="${escapeHtml(localizedDesc)}" />`,
     `<meta property="og:image" content="${escapeHtml(cfg.ogImg)}" />`,
@@ -951,7 +993,7 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
     `<meta name="twitter:description" content="${escapeHtml(localizedDesc)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(cfg.ogImg)}" />`,
     `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
-  ].join('\n  ');
+  ].filter(Boolean).join('\n  ');
 
   html = stripExistingHeadSeoTags(html);
 
@@ -959,18 +1001,36 @@ export function renderWorldCupSeoHtml(baseHtml, mode = 'worst-to-best', origin =
     html = html.replace(/<\/head>/i, `  ${headMetadata}\n</head>`);
   }
 
-  // Inject SSR semantic Worldcup preview into <section id="worldcup-root">
+  // Inject substantive localized SSR World Cup guide & semantic <h1> into <section id="worldcup-root">
+  const ssrHeadline = isKorean
+    ? cfg.headline
+    : (mode === 'best-to-worst'
+        ? (wcT.bestToWorst?.title || '🌟 Worst of the Best Vehicle World Cup')
+        : (mode === 'worst-to-best'
+            ? (wcT.worstToBest?.title || '💀 Best of the Worst Vehicle World Cup')
+            : '🏆 Vehicle Ideal Type World Cup — MyCar Tournament'));
+  const ssrGuideBody = isKorean
+    ? '16강·32강·64강·128강·256강 토너먼트 중 원하는 라운드를 골라 두 탈것의 시대, 추산 가격, 주행 성능을 비교하고 터치 한 번으로 우승 탈것을 뽑아보세요. 동일 시드 주소(?round=32&seed=...)로 친구와 같은 대진표를 즐길 수 있습니다.'
+    : 'Choose a 16, 32, 64, 128, or 256-round bracket to compare two rides head-to-head by era, estimated price, and special performance. Share the exact tournament seed URL (?round=32&seed=...) with friends to play the exact same bracket.';
+  const ssrLangQ = isKorean ? '' : `?lang=${encodeURIComponent(selectedLang)}`;
   const ssrWorldCupHtml = `
       <article class="appraisal-card seo-car-ssr seo-job-ssr worldcup-seo-ssr" data-worldcup-mode="${escapeHtml(mode)}">
-        <h2>${escapeHtml(cfg.headline)}</h2>
+        <h1 class="wc-lobby-title">${escapeHtml(ssrHeadline)}</h1>
         <p>${escapeHtml(localizedDesc)}</p>
-        <p class="seo-worldcup-keywords">나의 자동차 고르기 이상형 월드컵 · 나에게 어울리는 자동차 · 자동차 이상형 월드컵 · 탈것 이상형 월드컵</p>
+        <p>${escapeHtml(ssrGuideBody)}</p>
+        <p style="margin-top:12px;">
+          <a href="/car/worldcup/worst-to-best${ssrLangQ}">${escapeHtml(isKorean ? '💀 최악 중 최선 월드컵' : '💀 Best of the Worst')}</a> ·
+          <a href="/car/worldcup/best-to-worst${ssrLangQ}">${escapeHtml(isKorean ? '🌟 최선 중 최악 월드컵' : '🌟 Worst of the Best')}</a> ·
+          <a href="/car/${ssrLangQ}">${escapeHtml(isKorean ? '🚗 이름으로 내 자동차 찾기' : '🚗 Find My Car by Name')}</a>
+        </p>
       </article>`;
   const wcRootRegex = /<section\s+id=["']worldcup-root["'][^>]*>([\s\S]*?)<\/section>/i;
   if (wcRootRegex.test(html)) {
     html = html.replace(wcRootRegex, `<section id="worldcup-root" class="worldcup-root" aria-live="polite">${ssrWorldCupHtml}</section>`);
   }
+  html = html.replace(/<section\s+id=["']card-root["'][^>]*><\/section>/i, '<section id="card-root" class="hidden"></section>');
 
+  html = applyAdSenseSafetyGate(html);
   return html;
 }
 
@@ -1388,9 +1448,6 @@ export default {
         '# Sitemaps & Feeds',
         `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
         `Sitemap: ${SITE_ORIGIN}/sitemap-main.xml`,
-        `Sitemap: ${SITE_ORIGIN}/sitemap-images.xml`,
-        `Sitemap: ${SITE_ORIGIN}/sitemap-names-1.xml`,
-        `Sitemap: ${SITE_ORIGIN}/sitemap-names-2.xml`,
         ...familyRobotSitemaps,
         `Sitemap: ${SITE_ORIGIN}/rss.xml`,
         ''
@@ -1412,10 +1469,7 @@ export default {
       }
       const today = new Date().toISOString().slice(0, 10);
       const localSitemaps = [
-        `${SITE_ORIGIN}/sitemap-main.xml`,
-        `${SITE_ORIGIN}/sitemap-images.xml`,
-        `${SITE_ORIGIN}/sitemap-names-1.xml`,
-        `${SITE_ORIGIN}/sitemap-names-2.xml`
+        `${SITE_ORIGIN}/sitemap-main.xml`
       ];
       const externalFamilySitemaps = FAMILY_SITES
         .filter(s => s.id !== 'car')

@@ -2894,19 +2894,45 @@ html, body {
 }
 .top-util-bar {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
-  padding: 0.3rem 0.75rem 0;
-  min-height: 32px;
+  gap: 8px;
+  padding: 0.35rem 0.75rem 0.15rem;
+  min-height: 34px;
+}
+.top-editorial-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.top-editorial-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top-editorial-pill:hover {
+  background: #dbeafe;
+  text-decoration: none;
+}
+h1.brand-title {
+  margin: 0;
 }
 .mode-tabs {
-  flex-wrap: nowrap !important;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  justify-content: flex-start;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
   max-width: 100%;
   padding-bottom: 2px;
+  gap: 0.35rem !important;
 }
 .mode-tabs::-webkit-scrollbar { display: none; }
 .mode-tab-btn {
@@ -2914,15 +2940,98 @@ html, body {
   flex-shrink: 0 !important;
   border-radius: 999px !important;
 }
-@media (min-width: 640px) {
-  .mode-tabs { justify-content: center; }
+.sample-chips-container {
+  flex-wrap: wrap !important;
+  overflow: visible !important;
 }
 .sample-chips {
-  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  padding-right: 20px;
+  display: flex;
+  flex-wrap: wrap !important;
+  gap: 6px;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  padding-right: 0 !important;
+  overflow: visible !important;
 }
-
+.inline-step-nav-bar {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.step-nav-btn {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+.featured-guides-section {
+  margin-top: 28px;
+  padding: 24px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+.featured-guides-header h2 {
+  margin: 8px 0 6px;
+  font-size: 1.25rem;
+  color: #0f172a;
+}
+.featured-guides-header p {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: #475569;
+}
+.featured-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.featured-guide-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 15px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #0f172a;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.featured-guide-link:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  text-decoration: none;
+}
+.featured-guide-link strong {
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #0f172a;
+}
+.featured-guide-link span {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #475569;
+}
+.featured-guides-cta {
+  margin-top: 16px;
+  text-align: center;
+}
+.featured-guides-all-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.featured-guides-all-btn:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+  text-decoration: none;
+}
 
 /* Prevent button orphan character wrap & tighten mobile mode tabs */
 .btn-share-primary,
@@ -2932,13 +3041,17 @@ html, body {
   white-space: nowrap !important;
 }
 @media (max-width: 480px) {
+  .top-editorial-pill {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+  }
   .mode-tabs {
     gap: 0.3rem !important;
     padding: 0.25rem 0.25rem !important;
   }
   .mode-tab-btn {
-    font-size: 0.70rem !important;
-    padding: 0.35rem 0.45rem !important;
+    font-size: 0.72rem !important;
+    padding: 0.35rem 0.55rem !important;
     gap: 0.25rem !important;
   }
 }

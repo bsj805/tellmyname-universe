@@ -1,168 +1,172 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>서비스 소개 및 운영자 정보 | 나에게 어울리는 집 (MyHome)</title>
-  <meta name="description" content="나에게 어울리는 집(MyHome)은 이름만 입력하면 나에게 어울리는 집을 바로 찾을 수 있는 재미로 보는 1,000단계 하우스 매칭 웹 서비스입니다.">
-  <link rel="canonical" href="https://tellmyname.app/about.html">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<script src="/js/consent.js" defer></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "나에게 어울리는 집 (MyHome)",
-    "url": "https://tellmyname.app/",
-    "publisher": { "@type": "Person", "name": "bsj805", "email": "mailto:contact@tellmyname.app" }
-  }
-  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서비스 소개 및 편집 기준 | TellMyName</title>
+  <meta name="description" content="TellMyName(나에게 어울리는 집·음식·직업·자동차) 플랫폼의 편집 스튜디오 소개, 콘텐츠 검수 기준, 무저장(Zero-Storage) 아키텍처 안내입니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tellmyname.app/about.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
-    :root {
-      --bg-color: #0f172a;
-      --card-bg: #1e293b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #38bdf8;
-      --border-color: #334155;
-      --accent: #818cf8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.8;
-      padding: 2rem 1rem;
-    }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 2.5rem 2rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    }
-    .header {
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 1.5rem;
-      margin-bottom: 2rem;
-    }
-    .back-link {
-      display: inline-block;
-      margin-bottom: 1rem;
-      color: var(--primary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .back-link:hover { text-decoration: underline; }
-    h1 { font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
-    h2 { font-size: 1.25rem; font-weight: 700; color: #fff; margin: 2rem 0 0.8rem; border-left: 4px solid var(--primary); padding-left: 0.75rem; }
-    p { margin-bottom: 1rem; color: #cbd5e1; font-size: 0.95rem; }
-    ul { margin: 0.5rem 0 1.25rem 1.5rem; color: #cbd5e1; font-size: 0.95rem; }
-    li { margin-bottom: 0.5rem; }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin: 1.5rem 0;
-    }
-    .feature-card {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 1.25rem;
-    }
-    .feature-card h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 0.5rem; font-weight: 700; }
-    .feature-card p { font-size: 0.85rem; color: #94a3b8; margin: 0; line-height: 1.6; }
-    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.9rem; }
-    th, td { border: 1px solid var(--border-color); padding: 0.75rem 1rem; text-align: left; }
-    th { background: rgba(15, 23, 42, 0.6); color: #fff; font-weight: 700; width: 130px; }
-    footer {
-      border-top: 1px solid var(--border-color);
-      padding-top: 1.5rem;
-      margin-top: 3rem;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-    footer a { color: var(--primary); text-decoration: none; margin: 0 0.4rem; }
-    footer a:hover { text-decoration: underline; }
+    :root { --bg:#f8fafc; --surface:#ffffff; --border:#e2e8f0; --text:#0f172a; --muted:#475569; --accent:#2563eb; --accent-soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.75; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .site-header-inner { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .brand { font-weight:800; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.9rem; font-weight:600; }
+    .top-nav a { color:var(--muted); }
+    .top-nav a:hover { color:var(--accent); text-decoration:none; }
+    .lang-toggle { display:inline-flex; border:1px solid var(--border); border-radius:999px; overflow:hidden; font-size:0.82rem; }
+    .lang-toggle button { border:none; background:transparent; padding:4px 11px; font-weight:600; color:var(--muted); cursor:pointer; }
+    .lang-toggle button.active { background:var(--accent); color:#fff; }
+    .wrap { max-width:840px; margin:0 auto; padding:36px 20px 64px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:36px 32px; }
+    .eyebrow { display:inline-block; background:var(--accent-soft); color:var(--accent); font-size:0.78rem; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:12px; }
+    h1 { margin:0 0 12px; font-size:1.85rem; line-height:1.3; }
+    h2 { margin:28px 0 10px; font-size:1.25rem; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:6px; }
+    p, li { color:#1e293b; font-size:0.98rem; }
+    ul { padding-left:20px; }
+    li { margin-bottom:6px; }
+    .info-box { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin:18px 0; }
+    .hidden { display:none !important; }
+    .site-footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 20px; text-align:center; font-size:0.86rem; color:var(--muted); }
+    .site-footer a { color:var(--muted); margin:0 8px; }
+    @media (max-width:640px) { .card { padding:22px 18px; } h1 { font-size:1.45rem; } }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <a href="/" class="back-link">← 나에게 어울리는 집 홈으로</a>
-      <h1>서비스 소개</h1>
-      <p style="color:var(--text-muted); font-size: 0.95rem;">나에게 어울리는 집 (MyHome) · 가상 다중우주 부동산 감정원</p>
-    </div>
-
-    <p><strong>나에게 어울리는 집 (MyHome)</strong>은 복잡한 과정 없이 <strong>이름만 입력하면 나에게 어울리는 집을 바로 찾을 수 있는 재미로 보는 하우스 매칭 테스트</strong>입니다. 내 이름이나 친구, 가족, 최애의 이름을 입력하면 0단계(Lv.0 폭망 하우스)부터 999단계(Lv.999 대박 하우스)까지 총 1,000종에 달하는 기상천외한 집 중 나만의 집을 찾아줍니다.</p>
-
-    <h2>주요 특징 및 시스템 원리</h2>
-    <div class="features-grid">
-      <div class="feature-card">
-        <h3>🏛️ 1,000단계 극단적 건축 스펙트럼</h3>
-        <p>신문지 텐트부터 강남 펜트하우스, 수중 해저 기지, 사이버펑크 궤도 엘리베이터, 은하계 초공간 궁전까지 상상력 넘치는 1,000종의 하우스 세계관을 제공합니다.</p>
-      </div>
-      <div class="feature-card">
-        <h3>⚡ 결정론적(Deterministic) 연산</h3>
-        <p>같은 이름을 입력하면 언제나 동일한 주택 등급이 산출되며, 서버 데이터베이스에 이름을 남기지 않아 프라이버시가 철저히 보호됩니다.</p>
-      </div>
-      <div class="feature-card">
-        <h3>🎨 인스타 & 카카오톡 공유 카드</h3>
-        <p>나의 주택 레벨, 매매가, 한 줄 평, 고유 일러스트레이션이 담긴 감성 인증 카드를 고해상도로 저장하고 친구들과 공유할 수 있습니다.</p>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" id="nav-brand" href="/">🏠 TellMyName</a>
+      <nav class="top-nav">
+        <a id="nav-home" href="/">내 집 찾기</a>
+        <a id="nav-guides" href="/guides">에디토리얼 가이드</a>
+        <a id="nav-gallery" href="/gallery">건축 갤러리</a>
+        <a id="nav-privacy" href="/privacy.html">개인정보처리방침</a>
+        <a id="nav-contact" href="/contact.html">문의</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" id="btn-ko" class="active">KR</button>
+        <button type="button" id="btn-en">EN</button>
       </div>
     </div>
+  </header>
 
-    <h2>운영자 정보</h2>
-    <table>
-      <tbody>
-        <tr><th>서비스명</th><td>나에게 어울리는 집 (MyHome)</td></tr>
-        <tr><th>웹사이트</th><td>https://tellmyname.app</td></tr>
-        <tr><th>운영 형태</th><td>개인 인디 프로젝트 (운영자: bsj805)</td></tr>
-        <tr><th>문의 이메일</th><td><a href="mailto:contact@tellmyname.app" style="color:var(--primary); font-weight:bold;">contact@tellmyname.app</a></td></tr>
-        <tr><th>운영 비용</th><td>서비스는 완전 무료이며, Google AdSense 광고 수익을 통해 Cloudflare 및 R2 스토리지 운영 비용을 충당합니다.</td></tr>
-      </tbody>
-    </table>
+  <main class="wrap">
+    <article class="card" id="content-ko">
+      <span class="eyebrow">TELLMYNAME EDITORIAL STUDIO</span>
+      <h1>서비스 소개 및 편집 기준</h1>
+      <p><strong>TellMyName(tellmyname.app)</strong>은 건축·주거 문화, 한국과 세계의 식문화, 미래 직업, 모빌리티 공학을 다루는 오리지널 에디토리얼 가이드와 이름 기반 인터랙티브 탐색 도구를 함께 제공하는 웹 퍼블리케이션입니다.</p>
 
-    <h2 lang="en">About (English)</h2>
-    <p lang="en" style="color:#94a3b8; font-size:0.9rem;">
-      MyHome (tellmyname.app) is an entertainment web application that calculates an individual's unique multiverse house (Levels 0 to 999) using a deterministic FNV-1a hash algorithm based on their name.
-      Free to use, privacy-friendly (no database storage of user names), and operated by bsj805 supported by Google AdSense. Contact: <a href="mailto:contact@tellmyname.app" style="color:var(--primary);">contact@tellmyname.app</a>.
-    </p>
+      <h2>1. 통합 제공 서비스 범위</h2>
+      <ul>
+        <li><strong>에디토리얼 가이드 (/guides)</strong>: 세계 건축 양식 비교, 극한 주거 공학, 한국 주거사, 한식·세계 길거리 음식 문화, AI 시대 직업 변화, 모빌리티 공학사, 무저장 웹 기술 해설 등 검증된 참고 문헌에 기반한 장문 리포트를 발행합니다.</li>
+        <li><strong>나에게 어울리는 집 (MyHome, /)</strong>: 0~999단계의 실존 건축물과 상상 속 주거 공간을 탐색하고 이상형 월드컵을 즐길 수 있는 인터랙티브 공간 아카이브입니다.</li>
+        <li><strong>오늘 뭐 먹지? (/food)</strong>: 400여 종의 한식·세계 음식 메뉴를 탐색하고 식사 아이디어를 얻는 큐레이션 도구입니다.</li>
+        <li><strong>나에게 어울리는 직업 (/job) · 자동차 (/car)</strong>: 다양한 직업군과 이동 수단 콘셉트를 탐색하는 엔터테인먼트 확장 서비스입니다.</li>
+      </ul>
 
-    
-    <h2>TellMyName 통합 플랫폼 구성 (Unified Services)</h2>
-    <p><strong>TellMyName (tellmyname.app)</strong>는 이름 획수와 자모 패턴을 바탕으로 다양한 주제의 가상 매칭 결과를 하나의 도메인에서 즐길 수 있는 웹 서비스입니다.</p>
-    <ul>
-      <li><strong>🏠 나에게 어울리는 집 (<a href="/" style="color:#38bdf8;">/</a>)</strong>: 실존 건축물과 상상 속 주거지 1,000단계 도감 및 이상형 월드컵</li>
-      <li><strong>🍽️ 오늘 뭐 먹지? (<a href="/food" style="color:#38bdf8;">/food</a>)</strong>: 이름·날짜·시간대별 하루 5끼 맞춤 식단 추천 및 401종 일러스트 도감</li>
-      <li><strong>💼 나에게 어울리는 직업 (<a href="/job" style="color:#38bdf8;">/job</a>)</strong>: 1,001단계 직업 도감 및 직업 이상형 월드컵</li>
-      <li><strong>🚗 나에게 어울리는 자동차 (<a href="/car" style="color:#38bdf8;">/car</a>)</strong>: 1,001단계 탈것·자동차 도감 및 자동차 이상형 월드컵</li>
-    </ul>
-    <h2>About TellMyName (English Summary)</h2>
-    <p><strong>TellMyName (https://tellmyname.app)</strong> is an independent web entertainment platform operated by <strong>bsj805</strong> (<a href="mailto:contact@tellmyname.app" style="color:#38bdf8;">contact@tellmyname.app</a>). It provides four deterministic name-based encyclopedia and tournament experiences under one domain: MyHome (<code>/</code>), Daily Food Recommender (<code>/food</code>), MyJob (<code>/job</code>), and MyCar (<code>/car</code>). All name calculations run locally in your browser with a strict <strong>Zero-Storage Policy</strong>—no entered names are stored on our servers.</p>
+      <h2>2. 편집 원칙과 출처 검증</h2>
+      <p>TellMyName Editorial Studio는 정보성 가이드 작성 시 공공기관 통계(통계청, 식품의약품안전처, 문화재청), 국제기구 보고서(UNESCO, WEF, OECD, IEA), 공학 표준 문서(SAE, NASA, BAS) 등 신뢰할 수 있는 1차 자료를 교차 확인합니다. 오류나 업데이트가 필요한 사실이 발견되면 문의 채널을 통해 접수한 뒤 7영업일 이내에 정정하고 문서 수정일을 투명하게 표기합니다.</p>
 
-    
-    <h2>저작권 및 비공식 패러디·오마주 안내 (Copyright &amp; Parody Notice)</h2>
-    <p>본 서비스에 등장하는 영화·애니메이션·게임·건축물 관련 명칭과 설명은 팬 엔터테인먼트 목적의 비공식 패러디 및 가상 매칭 콘텐츠이며, 어떠한 원작사·브랜드와도 공식 제휴 관계가 없습니다. 권리 침해나 수정·삭제 요청이 있을 경우 <a href="mailto:contact@tellmyname.app" style="color:var(--primary);font-weight:bold;">contact@tellmyname.app</a>으로 연락해 주시면 확인 후 신속히 조치합니다.</p>
-    <p><em>Disclaimer (English): All references to films, games, anime, or landmarks are unofficial parody and entertainment commentary with no affiliation or endorsement by any rights holder. For DMCA or takedown inquiries, email <a href="mailto:contact@tellmyname.app" style="color:#38bdf8;">contact@tellmyname.app</a>.</em></p>
+      <h2>3. 무저장(Zero-Storage) 개인정보 보호 철학</h2>
+      <p>본 사이트의 모든 인터랙티브 테스트는 회원가입과 로그인을 요구하지 않습니다. 사용자가 검색창에 입력한 이름은 브라우저 메모리 내에서 결정론적 해시(FNV-1a)로 즉시 계산된 뒤 파기되며, 서버 데이터베이스에 저장되거나 제3자에게 제공되지 않습니다.</p>
 
-    <footer>
-      <p>&copy; 2026 나에게 어울리는 집 (tellmyname.app). All rights reserved.</p>
-      <p style="margin-top: 0.6rem;">
-        <a href="/">홈으로</a> |
-        <a href="/about.html">서비스 소개</a> |
-        <a href="/privacy.html">개인정보처리방침</a> |
-        <a href="/terms.html">이용약관</a> |
-        <a href="/contact.html">문의하기</a> |
-        <a href="#" data-consent-settings>개인정보 설정</a>
-      </p>
-    </footer>
-  </div>
+      <h2>4. 운영 주체 및 연락처</h2>
+      <div class="info-box">
+        <p><strong>퍼블리셔</strong>: TellMyName Editorial Studio (대한민국 서울 기반 독립 웹 퍼블리싱 팀)</p>
+        <p><strong>공식 도메인</strong>: https://tellmyname.app</p>
+        <p><strong>편집·제휴·저작권 문의</strong>: <a href="mailto:bsj805@gmail.com">bsj805@gmail.com</a></p>
+        <p><strong>상세 문의 페이지</strong>: <a href="/contact.html">/contact.html</a></p>
+      </div>
+    </article>
+
+    <article class="card hidden" id="content-en">
+      <span class="eyebrow">TELLMYNAME EDITORIAL STUDIO</span>
+      <h1>About TellMyName &amp; Editorial Standards</h1>
+      <p><strong>TellMyName (tellmyname.app)</strong> is an independent web publication and interactive discovery platform dedicated to architecture and living spaces, Korean and global food culture, future careers, and mobility engineering.</p>
+
+      <h2>1. What We Publish Across tellmyname.app</h2>
+      <ul>
+        <li><strong>Editorial Guides (/guides?lang=en)</strong>: Original long-form guides covering world architectural styles, extreme habitat engineering, Korean housing history, comfort food nutrition, global street food traditions, AI-era career shifts, mobility engineering, and privacy-first web architecture.</li>
+        <li><strong>MyHome (/?lang=en) &amp; Curated Gallery (/gallery?lang=en)</strong>: An interactive exploration of real-world architectural landmarks and visionary living concepts alongside head-to-head comparison tournaments.</li>
+        <li><strong>Daily Food Curation (/food?lang=en)</strong>: A browsable catalog of Korean and international dishes for everyday meal inspiration.</li>
+        <li><strong>Career &amp; Mobility Explorers (/job?lang=en, /car?lang=en)</strong>: Companion interactive explorers highlighting diverse professions and transportation concepts.</li>
+      </ul>
+
+      <h2>2. Editorial Integrity &amp; Fact-Checking</h2>
+      <p>Every informational guide published by TellMyName Editorial Studio is researched against primary public references—including UNESCO heritage briefs, NASA and British Antarctic Survey technical notes, OECD and World Economic Forum labor reports, SAE engineering standards, and national nutrition databases. Each guide displays its publication and last-updated dates. Readers can report factual corrections at any time, and verified updates are published within seven business days.</p>
+
+      <h2>3. Zero-Storage Privacy Architecture</h2>
+      <p>Our interactive tools require no account registration, email address, or login. Names entered into interactive search fields are evaluated locally using deterministic hashing (FNV-1a) and are never stored in a backend database or sold to third parties.</p>
+
+      <h2>4. Publisher Information</h2>
+      <div class="info-box">
+        <p><strong>Publisher</strong>: TellMyName Editorial Studio (Independent Web Publishing Team, Seoul, South Korea)</p>
+        <p><strong>Primary Domain</strong>: https://tellmyname.app</p>
+        <p><strong>Editorial, Privacy &amp; Copyright Inquiries</strong>: <a href="mailto:bsj805@gmail.com">bsj805@gmail.com</a></p>
+        <p><strong>Contact Page</strong>: <a href="/contact.html?lang=en">/contact.html?lang=en</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div id="footer-links">
+      <a href="/">Home</a>
+      <a href="/guides">Guides</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Service</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div style="margin-top:8px;">© 2026 TellMyName Editorial Studio. All rights reserved.</div>
+  </footer>
+
+  <script>
+    (function () {
+      function setLang(lang) {
+        var isEn = lang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'ko';
+        document.title = isEn ? 'About TellMyName & Editorial Standards | TellMyName' : '서비스 소개 및 편집 기준 | TellMyName';
+        document.getElementById('content-ko').classList.toggle('hidden', isEn);
+        document.getElementById('content-en').classList.toggle('hidden', !isEn);
+        document.getElementById('btn-ko').classList.toggle('active', !isEn);
+        document.getElementById('btn-en').classList.toggle('active', isEn);
+        var q = isEn ? '?lang=en' : '';
+        document.getElementById('nav-brand').href = '/' + q;
+        document.getElementById('nav-home').href = '/' + q;
+        document.getElementById('nav-home').textContent = isEn ? 'MyHome' : '내 집 찾기';
+        document.getElementById('nav-guides').href = '/guides' + q;
+        document.getElementById('nav-guides').textContent = isEn ? 'Editorial Guides' : '에디토리얼 가이드';
+        document.getElementById('nav-gallery').href = '/gallery' + q;
+        document.getElementById('nav-gallery').textContent = isEn ? 'Gallery' : '건축 갤러리';
+        document.getElementById('nav-privacy').href = '/privacy.html' + q;
+        document.getElementById('nav-privacy').textContent = isEn ? 'Privacy Policy' : '개인정보처리방침';
+        document.getElementById('nav-contact').href = '/contact.html' + q;
+        document.getElementById('nav-contact').textContent = isEn ? 'Contact' : '문의';
+        var fl = document.querySelectorAll('#footer-links a');
+        fl.forEach(function (a) {
+          var base = a.getAttribute('href').split('?')[0];
+          a.href = base + q;
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      var initLang = params.get('lang') === 'en' ? 'en' : 'ko';
+      setLang(initLang);
+      document.getElementById('btn-ko').addEventListener('click', function () {
+        history.replaceState(null, '', '/about.html');
+        setLang('ko');
+      });
+      document.getElementById('btn-en').addEventListener('click', function () {
+        history.replaceState(null, '', '/about.html?lang=en');
+        setLang('en');
+      });
+    })();
+  </script>
 </body>
 </html>

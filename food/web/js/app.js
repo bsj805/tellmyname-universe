@@ -40,7 +40,8 @@ import {
   normalizeLang,
   detectLanguage,
   t,
-  localizeFood
+  localizeFood,
+  formatCaloriesForLang
 } from '../../src/lib/i18n.js';
 
 import {
@@ -665,6 +666,7 @@ export const foodDictCache = new Map();
 
 /**
  * Lazy Fetch Food Translations for Target Language
+ * Handles both standalone origin (/i18n/foods/...) and /food subpath mount (/food/i18n/foods/...)
  */
 export async function loadFoodDict(lang) {
   const norm = normalizeLang(lang);
@@ -674,15 +676,28 @@ export async function loadFoodDict(lang) {
   if (foodDictCache.has(norm)) {
     return foodDictCache.get(norm);
   }
-  try {
-    const res = await fetch(`/i18n/foods/${norm}.json`);
-    if (res.ok) {
-      const data = await res.json();
-      foodDictCache.set(norm, data);
-      return data;
+  const pathname = (typeof window !== 'undefined' && window.location) ? window.location.pathname : '';
+  const isFoodMount = pathname === '/food' || pathname.startsWith('/food/');
+  const candidateUrls = isFoodMount
+    ? [`/food/i18n/foods/${norm}.json`, `/i18n/foods/${norm}.json`]
+    : [`/i18n/foods/${norm}.json`, `/food/i18n/foods/${norm}.json`];
+
+  for (const url of candidateUrls) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('html')) continue;
+        const data = await res.json();
+        if (data && typeof data === 'object' && Object.keys(data).length > 0) {
+          foodDictCache.set(norm, data);
+          if (typeof window !== 'undefined') window.__MUKBANG_FOOD_DICT__ = data;
+          return data;
+        }
+      }
+    } catch (err) {
+      console.warn(`[i18n] Failed to fetch food bundle from ${url}:`, err);
     }
-  } catch (err) {
-    console.warn(`[i18n] Failed to fetch food bundle for ${norm}:`, err);
   }
   return null;
 }
@@ -984,7 +999,7 @@ export function renderHeroMeal() {
         ${(food.englishName && appState.currentLang !== 'en') ? `<div class="hero-food-en-title">${food.englishName}</div>` : ''}
 
         <div class="hero-meta-badges">
-          ${food.calories ? `<span class="meta-chip calorie">🔥 ${food.calories}</span>` : ''}
+          ${food.calories ? `<span class="meta-chip calorie">🔥 ${formatCaloriesForLang(food.calories, appState.currentLang)}</span>` : ''}
           ${food.priceRange ? `<span class="meta-chip price">💰 ${formatPriceForLang(food.priceRange, appState.currentLang)}</span>` : ''}
         </div>
 
@@ -1172,7 +1187,7 @@ export function renderTimeline() {
           ${food.tagline ? `<p class="card-tagline">"${food.tagline}"</p>` : ''}
 
           <div class="card-specs-row">
-            ${food.calories ? `<span>🔥 ${food.calories}</span>` : ''}
+            ${food.calories ? `<span>🔥 ${formatCaloriesForLang(food.calories, appState.currentLang)}</span>` : ''}
             ${food.priceRange ? `<span>💰 ${formatPriceForLang(food.priceRange, appState.currentLang)}</span>` : ''}
             ${(food.pairingTip && isKo) ? `<span>💡 꿀조합: ${food.pairingTip}</span>` : ''}
           </div>
@@ -1469,12 +1484,42 @@ export function initApp() {
   applyUiStrings();
   renderSampleChips();
 
-  // Lazy load translations if non-ko
+  // Seed initial food dictionary from SSR payload (prevents empty description before fetch completes)
+  if (appState.currentLang !== 'ko' && window.__INITIAL_MUKBANG_DATA__?.lang === appState.currentLang) {
+    const ssrSeed = {};
+    const initFood = window.__INITIAL_MUKBANG_DATA__.food;
+    if (initFood && (initFood.code || initFood.index)) {
+      const c = formatFoodCode(initFood.code || initFood.index);
+      ssrSeed[c] = { name: initFood.name || '', tagline: initFood.tagline || '' };
+    }
+    if (Array.isArray(window.__INITIAL_MUKBANG_DATA__.orderedMeals)) {
+      for (const slot of window.__INITIAL_MUKBANG_DATA__.orderedMeals) {
+        const sf = slot?.food;
+        if (sf && (sf.code || sf.index)) {
+          const c = formatFoodCode(sf.code || sf.index);
+          ssrSeed[c] = { name: sf.name || '', tagline: sf.tagline || '' };
+        }
+      }
+    }
+    if (Object.keys(ssrSeed).length > 0) {
+      appState.foodDict = ssrSeed;
+    }
+  }
+
+  // Lazy load full translations if non-ko
   if (appState.currentLang !== 'ko') {
     loadFoodDict(appState.currentLang).then(dict => {
-      appState.foodDict = dict;
-      renderHeroMeal();
-      renderTimeline();
+      if (dict) {
+        appState.foodDict = dict;
+        renderHeroMeal();
+        renderTimeline();
+        if (galleryController) {
+          galleryController.setLang(appState.currentLang, dict);
+        }
+        if (worldCupController) {
+          worldCupController.setLanguage(appState.currentLang, dict);
+        }
+      }
     });
   }
 

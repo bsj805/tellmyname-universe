@@ -182,12 +182,12 @@ export async function buildStaticSite() {
 
   const today = new Date().toISOString().slice(0, 10);
 
-  // 5-a. dist/sitemap-main.xml (Main routes + 14-language xhtml:link hreflang + 1,001 job levels)
-  const SUPPORTED_LANG_CODES = ['ko', 'en', 'hi', 'vi', 'fr', 'pt', 'es', 'id', 'ru', 'de', 'it', 'ja', 'zh', 'ms'];
-  const rootHreflangXml = SUPPORTED_LANG_CODES.map(code =>
-    `    <xhtml:link rel="alternate" hreflang="${code}" href="${code === 'ko' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}/?lang=${code}`}" />`
+  // 5-a. dist/sitemap-main.xml (High-value canonical pages with ko/en hreflang; no thin /level/* or legacy subdomains)
+  const INDEXABLE_LANG_CODES = ['ko', 'en'];
+  const buildHreflangXml = (basePath) => INDEXABLE_LANG_CODES.map(code =>
+    `    <xhtml:link rel="alternate" hreflang="${code}" href="${code === 'ko' ? `${SITE_ORIGIN}${basePath}` : `${SITE_ORIGIN}${basePath}?lang=${code}`}" />`
   ).concat([
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/" />`
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${basePath}" />`
   ]);
 
   const xmlMain = [
@@ -196,40 +196,31 @@ export async function buildStaticSite() {
     '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     '  <url>',
     `    <loc>${SITE_ORIGIN}/</loc>`,
-    ...rootHreflangXml,
+    ...buildHreflangXml('/'),
     `    <lastmod>${today}</lastmod>`,
     '    <changefreq>daily</changefreq>',
     '    <priority>1.0</priority>',
     '  </url>',
     '  <url>',
     `    <loc>${SITE_ORIGIN}/worldcup</loc>`,
+    ...buildHreflangXml('/worldcup'),
     `    <lastmod>${today}</lastmod>`,
     '    <changefreq>weekly</changefreq>',
     '    <priority>0.9</priority>',
     '  </url>',
     '  <url>',
     `    <loc>${SITE_ORIGIN}/worldcup/worst-to-best</loc>`,
+    ...buildHreflangXml('/worldcup/worst-to-best'),
     `    <lastmod>${today}</lastmod>`,
     '    <changefreq>weekly</changefreq>',
     '    <priority>0.9</priority>',
     '  </url>',
     '  <url>',
     `    <loc>${SITE_ORIGIN}/worldcup/best-to-worst</loc>`,
+    ...buildHreflangXml('/worldcup/best-to-worst'),
     `    <lastmod>${today}</lastmod>`,
     '    <changefreq>weekly</changefreq>',
     '    <priority>0.9</priority>',
-    '  </url>',
-    '  <url>',
-    `    <loc>${SITE_ORIGIN}/privacy.html</loc>`,
-    `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>yearly</changefreq>',
-    '    <priority>0.3</priority>',
-    '  </url>',
-    '  <url>',
-    `    <loc>${SITE_ORIGIN}/terms.html</loc>`,
-    `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>yearly</changefreq>',
-    '    <priority>0.3</priority>',
     '  </url>',
     '  <url>',
     `    <loc>${SITE_ORIGIN}/about.html</loc>`,
@@ -244,70 +235,22 @@ export async function buildStaticSite() {
     '    <priority>0.5</priority>',
     '  </url>',
     '  <url>',
-    '    <loc>https://photodiary.tellmyname.app/</loc>',
+    `    <loc>${SITE_ORIGIN}/privacy.html</loc>`,
     `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>daily</changefreq>',
-    '    <priority>0.8</priority>',
+    '    <changefreq>yearly</changefreq>',
+    '    <priority>0.3</priority>',
     '  </url>',
     '  <url>',
-    '    <loc>https://myhome.tellmyname.app/</loc>',
+    `    <loc>${SITE_ORIGIN}/terms.html</loc>`,
     `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>daily</changefreq>',
-    '    <priority>0.8</priority>',
+    '    <changefreq>yearly</changefreq>',
+    '    <priority>0.3</priority>',
     '  </url>',
-    '  <url>',
-    '    <loc>https://food.tellmyname.app/</loc>',
-    `    <lastmod>${today}</lastmod>`,
-    '    <changefreq>daily</changefreq>',
-    '    <priority>0.8</priority>',
-    '  </url>'
+    '</urlset>'
   ];
-
-  // All 1,001 levels from Lv.0 to Lv.1000
-  for (let lv = MIN_LEVEL; lv <= MAX_LEVEL; lv++) {
-    xmlMain.push(
-      '  <url>',
-      `    <loc>${SITE_ORIGIN}/level/${lv}</loc>`,
-      '    <changefreq>weekly</changefreq>',
-      '    <priority>0.7</priority>',
-      '  </url>'
-    );
-  }
-  xmlMain.push('</urlset>');
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap-main.xml'), xmlMain.join('\n'), 'utf8');
 
-  // 5-d. dist/sitemap-images.xml (Google Image Sitemap for 1,001 levels)
-  console.log('\n[5-d] Generating sitemap-images.xml with Google Image Sitemap schema...');
-  const xmlImages = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-    '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
-  ];
-
-  for (let lv = MIN_LEVEL; lv <= MAX_LEVEL; lv++) {
-    const job = getJobConceptByLevel(lv);
-    const koName = getSitemapNameForLevel(lv, 'ko');
-    const enName = getSitemapNameForLevel(lv, 'en');
-    const padded = String(lv).padStart(5, '0');
-    const imageUrl = `${SITE_ORIGIN}/r2/jobs/${padded}.webp`;
-    const pageUrl = `${SITE_ORIGIN}/level/${lv}`;
-
-    xmlImages.push(
-      '  <url>',
-      `    <loc>${pageUrl}</loc>`,
-      '    <image:image>',
-      `      <image:loc>${imageUrl}</image:loc>`,
-      `      <image:title>${escapeXml(enName)} job recommendation - ${escapeXml(job.title)} (${escapeXml(enName)} job image)</image:title>`,
-      `      <image:caption>${escapeXml(koName)}님에게 어울리는 직업 (Lv.${lv} ${escapeXml(job.title)}): ${escapeXml(job.specialDuty || job.specialFeature || '')} - ${escapeXml(enName)} job recommendation &amp; job image</image:caption>`,
-      '    </image:image>',
-      '  </url>'
-    );
-  }
-  xmlImages.push('</urlset>');
-  fs.writeFileSync(path.join(DIST_DIR, 'sitemap-images.xml'), xmlImages.join('\n'), 'utf8');
-  console.log('✔ Generated dist/sitemap-images.xml (1,001 job image URLs)');
-
-  // 5-e. dist/sitemap.xml (Sitemap Index)
+  // 5-e. dist/sitemap.xml (Clean Sitemap Index — single-domain tellmyname.app only)
   const xmlIndex = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -315,36 +258,10 @@ export async function buildStaticSite() {
     `    <loc>${SITE_ORIGIN}/sitemap-main.xml</loc>`,
     `    <lastmod>${today}</lastmod>`,
     '  </sitemap>',
-    '  <sitemap>',
-    `    <loc>${SITE_ORIGIN}/sitemap-images.xml</loc>`,
-    `    <lastmod>${today}</lastmod>`,
-    '  </sitemap>',
-    
-    
-    '  <sitemap>',
-    '    <loc>https://tellmyname.app/sitemap.xml</loc>',
-    `    <lastmod>${today}</lastmod>`,
-    '  </sitemap>',
-    '  <sitemap>',
-    '    <loc>https://myhome.tellmyname.app/sitemap.xml</loc>',
-    `    <lastmod>${today}</lastmod>`,
-    '  </sitemap>',
-    '  <sitemap>',
-    '    <loc>https://food.tellmyname.app/sitemap.xml</loc>',
-    `    <lastmod>${today}</lastmod>`,
-    '  </sitemap>',
-    '  <sitemap>',
-    '    <loc>https://car.tellmyname.app/sitemap.xml</loc>',
-    `    <lastmod>${today}</lastmod>`,
-    '  </sitemap>',
-    '  <sitemap>',
-    '    <loc>https://photodiary.tellmyname.app/sitemap.xml</loc>',
-    `    <lastmod>${today}</lastmod>`,
-    '  </sitemap>',
     '</sitemapindex>'
   ];
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), xmlIndex.join('\n'), 'utf8');
-  console.log('✔ Generated sitemap.xml, sitemap-main.xml, sitemap-images.xml');
+  console.log('✔ Generated clean sitemap.xml and sitemap-main.xml (no thin /level/* or legacy subdomains)');
 
   // 6. dist/robots.txt 생성
   console.log('\n[6/8] Generating robots.txt with search crawler & scraper permissions...');
@@ -504,7 +421,6 @@ export async function buildStaticSite() {
     '# Sitemaps & Feeds',
     `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
     `Sitemap: ${SITE_ORIGIN}/sitemap-main.xml`,
-    `Sitemap: ${SITE_ORIGIN}/sitemap-images.xml`,
     `Sitemap: ${SITE_ORIGIN}/rss.xml`,
     ''
   ].join('\n');

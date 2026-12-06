@@ -250,7 +250,8 @@ export function renderCard(job, name = null, strokeInfo = null) {
 
   // Update document.title dynamically for active language & job
   if (typeof document !== 'undefined') {
-    const isRootPath = typeof window !== 'undefined' && (window.location.pathname === '/' || window.location.pathname === '');
+    const cleanPath = (typeof window !== 'undefined' ? (window.location.pathname || '') : '').replace(/^\/job(?=\/|$)/, '') || '/';
+    const isRootPath = cleanPath === '/' || cleanPath === '/index.html';
     if (isRootPath && (!name || name === '김서윤')) {
       document.title = state.lang === 'ko'
         ? '나에게 어울리는 직업 - 이름만 입력해서 찾는 재미로 보는 직업 테스트'
@@ -276,8 +277,9 @@ export function renderCard(job, name = null, strokeInfo = null) {
   const shareBtnLabel = dict.openShareModalBtn || dict.storyPhotoHint || '인스타 스토리 / 카톡 공유 카드 만들기';
   const copyBtnLabel = dict.copyUrlBtn || '결과 링크 복사';
 
+  const cleanRootPath = (typeof window !== 'undefined' ? (window.location.pathname || '') : '').replace(/^\/job(?=\/|$)/, '') || '/';
   const isRootHomepage = typeof window !== 'undefined' &&
-    (window.location.pathname === '/' || window.location.pathname === '' || window.location.pathname === '/index.html') &&
+    (cleanRootPath === '/' || cleanRootPath === '/index.html') &&
     !new URLSearchParams(window.location.search || '').has('name') &&
     !new URLSearchParams(window.location.search || '').has('level');
 
@@ -336,7 +338,7 @@ export function renderCard(job, name = null, strokeInfo = null) {
 
       <!-- Job Main Title -->
       <div class="house-title-container">
-        <h3 class="house-title">${escapeHtml(localized.title)}</h3>
+        <h1 class="house-title">${escapeHtml(localized.title)}</h1>
       </div>
 
       <!-- Job Visual Media -->
@@ -710,7 +712,7 @@ export async function navigateToName(name, pushState = true, animate = true) {
     if (nextActive) nextActive.classList.add('active-current-card');
   }
 
-  if (DOM.cardRoot) {
+  if (pushState && DOM.cardRoot && typeof window !== 'undefined' && window.scrollY > 200) {
     DOM.cardRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
@@ -1243,7 +1245,7 @@ export async function handleInitialRoute() {
 
   setLanguage(initialLang, false);
 
-  const curPath = (typeof window !== 'undefined' && window.location && window.location.pathname) || '';
+  const curPath = ((typeof window !== 'undefined' && window.location && window.location.pathname) || '').replace(/^\/job(?=\/|$)/, '') || '/';
   if (curPath.startsWith('/worldcup')) {
     const qp = new URLSearchParams(window.location.search || '');
     let wcMode = curPath.includes('best-to-worst')
@@ -1523,11 +1525,12 @@ export function switchModeTab(mode, pushState = true, wcOptions = {}) {
   }
 
   if (pushState && typeof window !== 'undefined' && window.history && window.history.pushState) {
-    const targetUrl = state.activeTab === 'search'
-      ? '/'
-      : `/worldcup/${state.activeTab}`;
-    if (window.location.pathname !== targetUrl) {
-      window.history.pushState({ tab: state.activeTab }, '', targetUrl);
+    const langParam = (state.lang && state.lang !== 'ko') ? `?lang=${state.lang}` : '';
+    const targetPath = state.activeTab === 'search' ? '/' : `/worldcup/${state.activeTab}`;
+    const targetUrl = `${targetPath}${langParam}`;
+    const currentStripped = (window.location.pathname || '').replace(/^\/job(?=\/|$)/, '') || '/';
+    if (currentStripped !== targetPath) {
+      window.history.pushState({ tab: state.activeTab, lang: state.lang }, '', targetUrl);
     }
   }
 

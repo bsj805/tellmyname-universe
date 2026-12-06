@@ -2424,8 +2424,45 @@ input {
 
 /* === TellMyName Unified Clean Header & Mobile Zero-Overflow Polish === */
 html, body {
+  width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+img, svg, canvas, video {
+  max-width: 100%;
+}
+.app-layout,
+.app-header,
+.header-inner,
+.main-content,
+#card-root,
+#worldcup-root,
+.appraisal-card,
+.service-guide-section,
+.editorial-whitepaper,
+.app-footer {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.app-layout {
+  max-width: var(--max-content-width);
+  overflow-x: clip;
+}
+.artwork-container {
+  max-width: 260px;
+  width: 100%;
+  margin: 0 auto 12px;
+}
+.artwork-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
 }
 .top-util-bar {
   display: flex;
@@ -2433,47 +2470,74 @@ html, body {
   align-items: center;
   padding: 0.3rem 0.75rem 0;
   min-height: 32px;
+  width: 100%;
+  max-width: 100%;
 }
 .mode-tabs {
-  flex-wrap: nowrap !important;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  justify-content: flex-start;
+  display: flex;
+  flex-wrap: wrap !important;
+  justify-content: center;
   max-width: 100%;
-  padding-bottom: 2px;
+  width: 100%;
+  gap: 6px;
+  padding: 4px;
 }
-.mode-tabs::-webkit-scrollbar { display: none; }
 .mode-tab-btn {
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
+  white-space: nowrap;
   border-radius: 999px !important;
+  max-width: 100%;
 }
-@media (min-width: 640px) {
-  .mode-tabs { justify-content: center; }
+/* Trending / Sample Chips: wrap cleanly with zero clipping on Desktop & Mobile */
+.sample-chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow-x: visible;
+  max-width: 100%;
+  padding-bottom: 4px;
 }
 .sample-chips {
-  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  padding-right: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  -webkit-mask-image: none;
+  mask-image: none;
+  padding-right: 0;
+  max-width: 100%;
 }
-
-
-/* Prevent button orphan character wrap & tighten mobile mode tabs */
+.sample-chip {
+  max-width: 100%;
+}
+/* Prevent action buttons from overflowing narrow viewports */
 .btn-share-primary,
 .share-btn-primary,
 #btn-open-share-modal,
-.card-action-btn {
-  white-space: nowrap !important;
+.card-action-btn,
+.btn-action {
+  white-space: normal !important;
+  word-break: keep-all;
+  max-width: 100%;
+  min-width: 0;
 }
 @media (max-width: 480px) {
+  .app-layout {
+    padding: 0 12px;
+  }
   .mode-tabs {
-    gap: 0.3rem !important;
-    padding: 0.25rem 0.25rem !important;
+    gap: 5px !important;
+    padding: 4px 2px !important;
   }
   .mode-tab-btn {
-    font-size: 0.70rem !important;
-    padding: 0.35rem 0.45rem !important;
-    gap: 0.25rem !important;
+    font-size: 0.74rem !important;
+    padding: 6px 10px !important;
+    gap: 4px !important;
+  }
+  .card-action-bar,
+  .inline-insta-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

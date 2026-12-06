@@ -434,7 +434,30 @@ export const UI_STRINGS = {
     "calLabel": "열량",
     "priceLabel": "예상 가격",
     "shareFoodCta": "지금 도감에서 401가지 맛있는 일러스트 메뉴를 확인해보세요!",
-    "galleryBadge": "일러스트 도감"
+    "galleryBadge": "일러스트 도감",
+    "ariaBrandHome": "오늘 뭐 먹지? 홈으로 이동",
+    "ariaLangSelect": "언어 선택",
+    "ariaMainTabs": "메인 탭 네비게이션",
+    "ariaNameSearch": "이름 입력 및 검색",
+    "ariaHeroCurrentMeal": "현재 시간 추천 끼니",
+    "ariaMealChips": "끼니 바로가기 탭",
+    "ariaCountdown": "메뉴 카운트다운",
+    "ariaTimeline": "하루 5끼 전체 식단표",
+    "ariaSpectrum": "8대 음식 출처 스펙트럼 안내",
+    "ariaTzSim": "타임존 및 시간대 시뮬레이터",
+    "ariaGalleryView": "일러스트 음식 도감",
+    "ariaGalleryFilter": "음식 카테고리 필터",
+    "ariaStickyBar": "공유 플로팅 액션 바",
+    "ariaDetailClose": "상세보기 닫기",
+    "editorialBadge": "CURATION GUIDE",
+    "editorialTitle": "매일 새로운 한 끼를 고르는 기준",
+    "editorialLead": "오늘 뭐 먹지?(Mukbang)는 한식 백반과 분식부터 일본·유럽·동남아 레스토랑 메뉴, 미쉐린 가이드 등재 요리, 추억의 급식과 자연식까지 401가지 음식을 하루 5끼 흐름에 맞춰 정리한 식단 큐레이션 서비스입니다.",
+    "editorialH1": "시간대와 끼니에 맞춘 5단계 구성",
+    "editorialCard1": "아침(05~09시), 점심(10~13시), 간식(14~16시), 저녁(17~20시), 야식(21~04시)으로 나누어 접속한 지역의 현지 시각에 맞는 메뉴를 맨 위에 띄웁니다. 같은 이름이라도 날짜가 바뀌면 자정마다 새 식단이 열립니다.",
+    "editorialH2": "한국 로컬 미식과 세계 요리의 균형",
+    "editorialCard2": "국밥, 제육볶음, 김치찌개처럼 익숙한 한식뿐 아니라 나고야식 마제소바, 트러플 크림 뇨끼, 편의점 도시락, 생과일·채소까지 폭넓게 담았습니다. 각 메뉴마다 예상 열량과 가격대, 어울리는 곁들임 팁을 함께 제공합니다.",
+    "editorialH3": "일러스트 도감과 메뉴 월드컵 탐색",
+    "editorialCard3": "이름 기반 식단 외에도 401종 일러스트 도감에서 끼니·출처·배달 분류별로 메뉴를 검색하거나, 음식 이상형 월드컵으로 지금 가장 당기는 메뉴를 직접 골라볼 수 있습니다."
   },
   "en": {
     "brandTitle": "What to Eat Today?",
@@ -649,7 +672,30 @@ export const UI_STRINGS = {
     "calLabel": "Calories",
     "priceLabel": "Estimated Price",
     "shareFoodCta": "Explore 401 delicious illustrated dishes now on Mukbang!",
-    "galleryBadge": "FOOD SHOWCASE"
+    "galleryBadge": "FOOD SHOWCASE",
+    "ariaBrandHome": "Go to TellMyName Food home",
+    "ariaLangSelect": "Select language",
+    "ariaMainTabs": "Main navigation tabs",
+    "ariaNameSearch": "Name input and meal search",
+    "ariaHeroCurrentMeal": "Recommended meal for current time",
+    "ariaMealChips": "Quick meal slot navigation",
+    "ariaCountdown": "Next menu countdown",
+    "ariaTimeline": "Full 5-meal daily plan",
+    "ariaSpectrum": "Culinary spectrum guide",
+    "ariaTzSim": "Timezone and hour simulator",
+    "ariaGalleryView": "Food illustration gallery",
+    "ariaGalleryFilter": "Food category filters",
+    "ariaStickyBar": "Floating share action bar",
+    "ariaDetailClose": "Close dish details",
+    "editorialBadge": "CURATION GUIDE",
+    "editorialTitle": "How We Curate Korean & Global Daily Meals",
+    "editorialLead": "TellMyName Food (Mukbang) brings together 401 curated dishes spanning Korean comfort food, street snacks, Michelin-recognized dining, nostalgic cafeteria classics, and global restaurant favorites across five daily meal windows.",
+    "editorialH1": "Timezone-Aware 5-Meal Rhythm",
+    "editorialCard1": "Menus are organized into Breakfast (05:00–09:59), Lunch (10:00–13:59), Snack (14:00–16:59), Dinner (17:00–20:59), and Late-Night (21:00–04:59) based on your local clock, refreshing automatically every midnight.",
+    "editorialH2": "Korean Favorites & World Cuisine",
+    "editorialCard2": "From kimchi stew and spicy pork bento boxes to Nagoya mazesoba, truffle gnocchi, and crisp raw produce, every entry pairs hand-illustrated artwork with estimated calories, localized pricing, and flavor notes.",
+    "editorialH3": "Browse the 401-Dish Gallery & World Cup",
+    "editorialCard3": "Beyond daily name-based picks, explore the full 401-dish gallery by meal time, dining tier, or cuisine category, or run a head-to-head Food World Cup bracket when you cannot decide what to eat."
   },
   "hi": {
     "brandTitle": "आज क्या खाएं?",
@@ -3326,7 +3372,7 @@ export function t(lang, key, vars = {}) {
   const norm = normalizeLang(lang);
   let str = UI_STRINGS[norm]?.[key];
   if (typeof str !== 'string' || !str) {
-    str = UI_STRINGS['ko']?.[key];
+    str = norm !== 'ko' ? (UI_STRINGS['en']?.[key] || UI_STRINGS['ko']?.[key]) : UI_STRINGS['ko']?.[key];
   }
   if (typeof str !== 'string') {
     return String(key);
@@ -3334,6 +3380,71 @@ export function t(lang, key, vars = {}) {
   return str.replace(/\{(\w+)\}/g, (match, param) => {
     return (vars && vars[param] !== undefined) ? String(vars[param]) : match;
   });
+}
+
+/**
+ * Format calories string for target language (removes Korean unit leaks like "(3개)", "(3개 기준)").
+ */
+export function formatCaloriesForLang(calories, lang = 'ko') {
+  if (!calories) return '';
+  const norm = normalizeLang(lang);
+  const str = String(calories).trim();
+  if (norm === 'ko') return str;
+  const cleaned = str
+    .replace(/\((\d+)\s*개\s*기준\)/g, (_, n) => (n === '1' ? '(per 1 pc)' : `(per ${n} pcs)`))
+    .replace(/\((\d+)\s*개\)/g, (_, n) => (n === '1' ? '(1 pc)' : `(${n} pcs)`))
+    .replace(/(\d+)\s*개\s*기준/g, (_, n) => (n === '1' ? 'per 1 pc' : `per ${n} pcs`))
+    .replace(/(\d+)\s*개/g, (_, n) => (n === '1' ? '1 pc' : `${n} pcs`))
+    .replace(/기준/g, '')
+    .replace(/[가-힣]+/g, '')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  return cleaned || 'Balanced';
+}
+
+/**
+ * Format KRW price string for target language (converts Korean Won to clean USD estimate on non-KO).
+ */
+export function formatPriceForLang(priceRange, lang = 'ko') {
+  if (!priceRange) return '';
+  const norm = normalizeLang(lang);
+  const str = String(priceRange).trim();
+  if (norm === 'ko') return str;
+
+  const stripped = str.replace(/\([^)]*[가-힣][^)]*\)/g, '').trim();
+  const krwToUsd = (numStr) => {
+    const val = parseInt(String(numStr).replace(/,/g, ''), 10);
+    if (!Number.isFinite(val) || val <= 0) return null;
+    if (val < 1350) return '$1';
+    return `~$${Math.max(1, Math.round(val / 1350))}`;
+  };
+
+  // Range format: e.g. "8,000~12,000원" or "8,000원 ~ 12,000원"
+  const rangeMatch = stripped.match(/([0-9,]+)\s*원?\s*[~-]\s*([0-9,]+)\s*원/);
+  if (rangeMatch) {
+    const low = krwToUsd(rangeMatch[1]);
+    const high = krwToUsd(rangeMatch[2]);
+    if (low && high) {
+      return low === high ? low : `${low}–${high.replace(/^~/, '')}`;
+    }
+  }
+
+  // Single KRW amount: e.g. "5,500원" -> "~$4 (KRW 5,500)"
+  const singleMatch = stripped.match(/([0-9,]+)\s*원/);
+  if (singleMatch) {
+    const usd = krwToUsd(singleMatch[1]);
+    if (usd) return `${usd} (KRW ${singleMatch[1]})`;
+  }
+
+  const fallback = stripped
+    .replace(/([0-9,]+)\s*원/g, 'KRW $1')
+    .replace(/₩\s*([0-9,]+)/g, 'KRW $1')
+    .replace(/원/g, '')
+    .replace(/[가-힣]+/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  return fallback || 'Est. Price';
 }
 
 /**
@@ -3403,6 +3514,7 @@ export function localizeFood(food, lang = 'ko', dict = null) {
     ...food,
     name,
     tagline,
+    calories: formatCaloriesForLang(food.calories, norm),
     originBadge,
     isLocalized
   };
