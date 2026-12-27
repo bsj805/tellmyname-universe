@@ -467,10 +467,10 @@ export class GalleryController {
       const rawOriginLabel = t(this.lang, 'origin_' + food.originGroup);
       const localizedOrigin = (rawOriginLabel && !rawOriginLabel.startsWith('origin_'))
         ? rawOriginLabel
-        : (this.lang === 'ko' ? origin.badge : '🍽️ Curated Dish');
+        : (this.lang === 'ko' ? origin.badge : t(this.lang, 'galleryCuratedDish'));
       const formattedCal = formatCaloriesForLang(food.calories, this.lang);
       const detailHref = buildFoodUrl(code, this.lang);
-      const ariaLabel = this.lang === 'ko' ? `${food.name} 상세보기` : `View details for ${food.name}`;
+      const ariaLabel = t(this.lang, 'galleryViewDetails', { name: food.name });
 
       const card = document.createElement('article');
       card.className = 'gallery-food-card';
@@ -587,10 +587,8 @@ export class GalleryController {
 
     if (subTitleEl) {
       let sub = '';
-      if (this.lang !== 'en' && this.currentFood.englishName) {
+      if (this.lang === 'ko' && this.currentFood.englishName) {
         sub = this.currentFood.englishName;
-      } else if (this.lang !== 'ko' && this.currentFood.rawName) {
-        sub = this.currentFood.rawName;
       }
       subTitleEl.textContent = sub;
       subTitleEl.style.display = sub ? 'block' : 'none';
@@ -600,7 +598,7 @@ export class GalleryController {
     const rawOriginLabel = t(this.lang, 'origin_' + this.currentFood.originGroup);
     const localizedOrigin = (rawOriginLabel && !rawOriginLabel.startsWith('origin_'))
       ? rawOriginLabel
-      : (this.lang === 'ko' ? origin.badge : '🍽️ Curated Dish');
+      : (this.lang === 'ko' ? origin.badge : t(this.lang, 'galleryCuratedDish'));
     const deliveryLabel = getDeliveryCategoryLabel(this.currentFood.deliveryCategory, this.lang);
 
     if (originBadgeEl) {
@@ -619,7 +617,7 @@ export class GalleryController {
 
     if (calEl) {
       const formattedCal = formatCaloriesForLang(this.currentFood.calories, this.lang);
-      calEl.textContent = formattedCal ? `🔥 ${formattedCal}` : (this.lang === 'ko' ? '밸런스 식단' : 'Balanced Meal');
+      calEl.textContent = formattedCal ? `🔥 ${formattedCal}` : t(this.lang, 'galleryBalancedMeal');
     }
 
     if (priceEl) {
@@ -652,7 +650,7 @@ export class GalleryController {
         pairingEl.style.display = 'block';
       } else if (this.lang !== 'ko') {
         const mealName = t(this.lang, 'meal_' + (this.currentFood.primaryMeal || 'lunch'));
-        const noteParts = [`Best for ${mealName}`];
+        const noteParts = [mealName];
         if (deliveryLabel) noteParts.push(deliveryLabel);
         pairingEl.textContent = `💡 ${noteParts.join(' · ')}`;
         pairingEl.style.display = 'block';
@@ -665,7 +663,7 @@ export class GalleryController {
     this.detailModal.setAttribute('aria-hidden', 'false');
 
     if (typeof document !== 'undefined') {
-      const brand = (this.lang === 'ko' ? '오늘 뭐 먹지?' : 'TellMyName Food');
+      const brand = t(this.lang, 'galleryBrandTitle');
       document.title = `${this.currentFood.name} | ${brand}`;
     }
 

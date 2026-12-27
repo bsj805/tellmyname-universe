@@ -50,7 +50,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 '{name}' 이름으로 어울리는 직업 찾기",
     "searchName_car": "🔍 '{name}' 이름으로 어울리는 자동차 찾기",
     "searchFood": "🍱 '{name}' 이름으로 오늘의 5끼 식단 추천받기 →",
-    "exploreFood": "🍱 오늘 뭐 먹지? 401종 하루 5끼 식단 도감 보러가기 →"
+    "exploreFood": "🍱 오늘 뭐 먹지? 401종 하루 5끼 식단 도감 보러가기 →",
+    "slotBreakfast": "🌅 지금 시각 추천 아침 메뉴",
+    "slotLunch": "☀️ 지금 시각 추천 점심 메뉴",
+    "slotSnack": "🍩 지금 시각 추천 오후 간식",
+    "slotDinner": "🌆 지금 시각 추천 저녁 메뉴",
+    "slotLateNight": "🌙 지금 시각 추천 야식 메뉴",
+    "lblCalPrice": "칼로리 · 가격대",
+    "wcBadge": "🏆 바로 실행 · 이상형 월드컵 토너먼트",
+    "wcTitle": "16강 ~ 256강 반전 이상형 월드컵 바로 도전하기",
+    "wcDesc": "0~499단계 폭망 리스트 중 그나마 나은 최선 뽑기, 또는 500~1,000단계 대박 리스트 중 제일 피하고 싶은 최악 뽑기를 지금 바로 시작해 보세요.",
+    "wcBtnWorst": "💀 최악 중 최선 월드컵 시작 →",
+    "wcBtnBest": "🌟 최선 중 최악 월드컵 시작 →"
   },
   "en": {
     "prevBtn": "◀ Prev Level (Lv.{prev})",
@@ -71,11 +82,22 @@ export const CROSS_I18N = {
     "goLv_myhome": "🏠 Inspect Lv.{lv} on MyHome →",
     "goLv_occupation": "💼 Inspect Lv.{lv} on MyJob →",
     "goLv_car": "🚗 Inspect Lv.{lv} on MyCar →",
-    "searchName_myhome": "🔍 Find '{name}'s Matching Home",
-    "searchName_occupation": "🔍 Find '{name}'s Matching Job",
-    "searchName_car": "🔍 Find '{name}'s Matching Car",
-    "searchFood": "🍱 Get '{name}'s 5 Daily Meal Recommendations →",
-    "exploreFood": "🍱 Explore 401 Daily Meal Recommendations on Mukbang →"
+    "searchName_myhome": "🔍 Find {name}'s Matching Home",
+    "searchName_occupation": "🔍 Find {name}'s Matching Job",
+    "searchName_car": "🔍 Find {name}'s Matching Car",
+    "searchFood": "🍱 Get {name}'s 5 Daily Meal Recommendations →",
+    "exploreFood": "🍱 Explore 401 Daily Meal Recommendations on Mukbang →",
+    "slotBreakfast": "🌅 Recommended Breakfast Right Now",
+    "slotLunch": "☀️ Recommended Lunch Right Now",
+    "slotSnack": "🍩 Recommended Afternoon Snack",
+    "slotDinner": "🌆 Recommended Dinner Right Now",
+    "slotLateNight": "🌙 Recommended Late-Night Bite",
+    "lblCalPrice": "Calories · Price Range",
+    "wcBadge": "🏆 Quick Play · Bracket Tournament",
+    "wcTitle": "Jump Into a 16- to 256-Contender Twist Tournament",
+    "wcDesc": "Pick the best of the worst from tiers 0–499, or pick the one you'd most avoid from the dream tiers 500–1,000 right now.",
+    "wcBtnWorst": "💀 Start Best of the Worst →",
+    "wcBtnBest": "🌟 Start Worst of the Best →"
   },
   "ja": {
     "prevBtn": "◀ 前のレベル (Lv.{prev})",
@@ -100,7 +122,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 「{name}」の名前で似合う職業を探す",
     "searchName_car": "🔍 「{name}」の名前で似合う車を探す",
     "searchFood": "🍱 「{name}」の名前で今日の5食メニューを診断 →",
-    "exploreFood": "🍱 今日何食べる？401種の食事メニュー図鑑を見る →"
+    "exploreFood": "🍱 今日何食べる？401種の食事メニュー図鑑を見る →",
+    "slotBreakfast": "🌅 今の時間におすすめの朝食",
+    "slotLunch": "☀️ 今の時間におすすめのランチ",
+    "slotSnack": "🍩 今の時間におすすめのおやつ",
+    "slotDinner": "🌆 今の時間におすすめの夕食",
+    "slotLateNight": "🌙 今の時間におすすめの夜食",
+    "lblCalPrice": "カロリー・価格帯",
+    "wcBadge": "🏆 すぐ遊べる・トーナメント対戦",
+    "wcTitle": "16強〜256強の逆転トーナメントに今すぐ挑戦",
+    "wcDesc": "0〜499段階のハズレ一覧からマシな最善を選ぶか、500〜1,000段階の当たり一覧から一番避けたい最悪を今すぐ選んでみてください。",
+    "wcBtnWorst": "💀 最悪の中の最善を開始 →",
+    "wcBtnBest": "🌟 最善の中の最悪を開始 →"
   },
   "zh": {
     "prevBtn": "◀ 上一等级 (Lv.{prev})",
@@ -125,7 +158,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 用「{name}」测试适合的职业",
     "searchName_car": "🔍 用「{name}」测试适合的座驾",
     "searchFood": "🍱 用「{name}」推荐今日五餐美食 →",
-    "exploreFood": "🍱 今天吃什么？探索 401 种每日美食图鉴 →"
+    "exploreFood": "🍱 今天吃什么？探索 401 种每日美食图鉴 →",
+    "slotBreakfast": "🌅 此刻推荐早餐",
+    "slotLunch": "☀️ 此刻推荐午餐",
+    "slotSnack": "🍩 此刻推荐下午茶",
+    "slotDinner": "🌆 此刻推荐晚餐",
+    "slotLateNight": "🌙 此刻推荐夜宵",
+    "lblCalPrice": "热量 · 价格区间",
+    "wcBadge": "🏆 立即开玩 · 淘汰赛锦标赛",
+    "wcTitle": "立即挑战 16 强至 256 强反转锦标赛",
+    "wcDesc": "从 0~499 级翻车清单中选出相对最好的一款，或从 500~1,000 级梦中清单中选出最想避开的一款，现在就开始吧。",
+    "wcBtnWorst": "💀 开始矮子里拔将军 →",
+    "wcBtnBest": "🌟 开始优中选最不想去 →"
   },
   "es": {
     "prevBtn": "◀ Nivel Ant. (Lv.{prev})",
@@ -150,7 +194,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 Buscar profesión para '{name}'",
     "searchName_car": "🔍 Buscar coche para '{name}'",
     "searchFood": "🍱 Ver las 5 comidas de hoy para '{name}' →",
-    "exploreFood": "🍱 ¿Qué comer hoy? Explorar 401 platos →"
+    "exploreFood": "🍱 ¿Qué comer hoy? Explorar 401 platos →",
+    "slotBreakfast": "🌅 Desayuno recomendado ahora",
+    "slotLunch": "☀️ Almuerzo recomendado ahora",
+    "slotSnack": "🍩 Merienda recomendada ahora",
+    "slotDinner": "🌆 Cena recomendada ahora",
+    "slotLateNight": "🌙 Antojo nocturno recomendado",
+    "lblCalPrice": "Calorías · Rango de precio",
+    "wcBadge": "🏆 Juego rápido · Torneo eliminatorio",
+    "wcTitle": "Acepta el reto del torneo inverso de 16 a 256 opciones",
+    "wcDesc": "Elige la menos mala entre las opciones 0–499 o la que más evitarías entre las joyas 500–1.000 ahora mismo.",
+    "wcBtnWorst": "💀 Empezar lo mejor de lo peor →",
+    "wcBtnBest": "🌟 Empezar lo peor de lo mejor →"
   },
   "fr": {
     "prevBtn": "◀ Niveau Préc. (Lv.{prev})",
@@ -175,7 +230,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 Trouver le métier pour « {name} »",
     "searchName_car": "🔍 Trouver la voiture pour « {name} »",
     "searchFood": "🍱 Découvrir les 5 repas du jour pour « {name} » →",
-    "exploreFood": "🍱 Que manger aujourd'hui ? Explorer 401 plats →"
+    "exploreFood": "🍱 Que manger aujourd'hui ? Explorer 401 plats →",
+    "slotBreakfast": "🌅 Petit-déjeuner recommandé",
+    "slotLunch": "☀️ Déjeuner recommandé",
+    "slotSnack": "🍩 Goûter recommandé",
+    "slotDinner": "🌆 Dîner recommandé",
+    "slotLateNight": "🌙 En-cas de nuit recommandé",
+    "lblCalPrice": "Calories · Gamme de prix",
+    "wcBadge": "🏆 Accès rapide · Tournoi à élimination",
+    "wcTitle": "Lancez un tournoi inversé de 16 à 256 participants",
+    "wcDesc": "Choisissez le moins pire entre les niveaux 0–499 ou celui que vous éviteriez le plus entre les niveaux 500–1 000 dès maintenant.",
+    "wcBtnWorst": "💀 Lancer le meilleur du pire →",
+    "wcBtnBest": "🌟 Lancer le pire du meilleur →"
   },
   "de": {
     "prevBtn": "◀ Vorh. Stufe (Lv.{prev})",
@@ -200,7 +266,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 Passenden Beruf für ‚{name}‘ finden",
     "searchName_car": "🔍 Passendes Auto für ‚{name}‘ finden",
     "searchFood": "🍱 5 Tagesmahlzeiten für ‚{name}‘ entdecken →",
-    "exploreFood": "🍱 Was essen wir heute? 401 Gerichte entdecken →"
+    "exploreFood": "🍱 Was essen wir heute? 401 Gerichte entdecken →",
+    "slotBreakfast": "🌅 Jetzt empfohlenes Frühstück",
+    "slotLunch": "☀️ Jetzt empfohlenes Mittagessen",
+    "slotSnack": "🍩 Empfohlener Nachmittagssnack",
+    "slotDinner": "🌆 Jetzt empfohlenes Abendessen",
+    "slotLateNight": "🌙 Empfohlener Mitternachtssnack",
+    "lblCalPrice": "Kalorien · Preisklasse",
+    "wcBadge": "🏆 Sofort starten · K.-o.-Turnier",
+    "wcTitle": "Starte jetzt ein Wendungs-Turnier mit 16 bis 256 Kandidaten",
+    "wcDesc": "Wähle das beste aus den Katastrophen-Stufen 0–499 oder das am wenigsten gewünschte aus den Traum-Stufen 500–1.000.",
+    "wcBtnWorst": "💀 Bestes vom Schlechtesten starten →",
+    "wcBtnBest": "🌟 Schlechtestes vom Besten starten →"
   },
   "it": {
     "prevBtn": "◀ Liv. Prec. (Lv.{prev})",
@@ -225,7 +302,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 Cerca il lavoro per '{name}'",
     "searchName_car": "🔍 Cerca l'auto per '{name}'",
     "searchFood": "🍱 Scopri i 5 pasti del giorno per '{name}' →",
-    "exploreFood": "🍱 Cosa mangio oggi? Esplora 401 piatti →"
+    "exploreFood": "🍱 Cosa mangio oggi? Esplora 401 piatti →",
+    "slotBreakfast": "🌅 Colazione consigliata ora",
+    "slotLunch": "☀️ Pranzo consigliato ora",
+    "slotSnack": "🍩 Spuntino pomeridiano consigliato",
+    "slotDinner": "🌆 Cena consigliata ora",
+    "slotLateNight": "🌙 Spuntino notturno consigliato",
+    "lblCalPrice": "Calorie · Fascia di prezzo",
+    "wcBadge": "🏆 Gioca subito · Torneo a eliminazione",
+    "wcTitle": "Sfida il torneo a sorpresa da 16 a 256 partecipanti",
+    "wcDesc": "Scegli il meno peggio tra i livelli 0–499 oppure quello che eviteresti di più tra i livelli da sogno 500–1.000.",
+    "wcBtnWorst": "💀 Avvia il meglio del peggio →",
+    "wcBtnBest": "🌟 Avvia il peggio del meglio →"
   },
   "pt": {
     "prevBtn": "◀ Nível Ant. (Lv.{prev})",
@@ -250,7 +338,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 Descobrir profissão para '{name}'",
     "searchName_car": "🔍 Descobrir carro para '{name}'",
     "searchFood": "🍱 Ver as 5 refeições de hoje para '{name}' →",
-    "exploreFood": "🍱 O que comer hoje? Explorar 401 pratos →"
+    "exploreFood": "🍱 O que comer hoje? Explorar 401 pratos →",
+    "slotBreakfast": "🌅 Café da manhã recomendado agora",
+    "slotLunch": "☀️ Almoço recomendado agora",
+    "slotSnack": "🍩 Lanche da tarde recomendado",
+    "slotDinner": "🌆 Jantar recomendado agora",
+    "slotLateNight": "🌙 Lanche da madrugada recomendado",
+    "lblCalPrice": "Calorias · Faixa de preço",
+    "wcBadge": "🏆 Jogue agora · Torneio eliminatório",
+    "wcTitle": "Encare o torneio reverso de 16 a 256 opções",
+    "wcDesc": "Escolha o menos pior entre os níveis 0–499 ou o que você mais evitaria entre os níveis dos sonhos 500–1.000 agora mesmo.",
+    "wcBtnWorst": "💀 Começar melhor dos piores →",
+    "wcBtnBest": "🌟 Começar pior dos melhores →"
   },
   "ru": {
     "prevBtn": "◀ Пред. уровень (Lv.{prev})",
@@ -275,7 +374,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 Найти профессию для имени «{name}»",
     "searchName_car": "🔍 Найти авто для имени «{name}»",
     "searchFood": "🍱 Меню из 5 блюд на сегодня для «{name}» →",
-    "exploreFood": "🍱 Что поесть сегодня? Каталог из 401 блюда →"
+    "exploreFood": "🍱 Что поесть сегодня? Каталог из 401 блюда →",
+    "slotBreakfast": "🌅 Рекомендуемый завтрак сейчас",
+    "slotLunch": "☀️ Рекомендуемый обед сейчас",
+    "slotSnack": "🍩 Рекомендуемый полдник",
+    "slotDinner": "🌆 Рекомендуемый ужин сейчас",
+    "slotLateNight": "🌙 Рекомендуемый ночной перекус",
+    "lblCalPrice": "Калории · Цена",
+    "wcBadge": "🏆 Быстрый запуск · Турнир на выбывание",
+    "wcTitle": "Попробуйте турнир-перевёртыш от 16 до 256 участников",
+    "wcDesc": "Выберите лучший вариант из провального списка 0–499 или самый нежелательный из списка мечты 500–1 000 прямо сейчас.",
+    "wcBtnWorst": "💀 Лучшее из худшего →",
+    "wcBtnBest": "🌟 Худшее из лучшего →"
   },
   "hi": {
     "prevBtn": "◀ पिछला स्तर (Lv.{prev})",
@@ -300,7 +410,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 '{name}' नाम के लिए उपयुक्त पेशा खोजें",
     "searchName_car": "🔍 '{name}' नाम के लिए उपयुक्त कार खोजें",
     "searchFood": "🍱 '{name}' के लिए आज के 5 भोजन सुझाव देखें →",
-    "exploreFood": "🍱 आज क्या खाएं? 401 व्यंजनों की सूची देखें →"
+    "exploreFood": "🍱 आज क्या खाएं? 401 व्यंजनों की सूची देखें →",
+    "slotBreakfast": "🌅 अभी का सुझाया नाश्ता",
+    "slotLunch": "☀️ अभी का सुझाया दोपहर का खाना",
+    "slotSnack": "🍩 अभी का सुझाया शाम का नाश्ता",
+    "slotDinner": "🌆 अभी का सुझाया रात का खाना",
+    "slotLateNight": "🌙 अभी का सुझाया देर रात का स्नैक",
+    "lblCalPrice": "कैलोरी · मूल्य सीमा",
+    "wcBadge": "🏆 तुरंत खेलें · नॉकआउट टूर्नामेंट",
+    "wcTitle": "16 से 256 विकल्पों वाले उल्टे टूर्नामेंट में भाग लें",
+    "wcDesc": "अभी 0–499 स्तर की खराब सूची में से सबसे बेहतर चुनें, या 500–1,000 स्तर की ड्रीम सूची में से सबसे बचने योग्य विकल्प चुनें।",
+    "wcBtnWorst": "💀 सबसे बुरे में सबसे अच्छा शुरू करें →",
+    "wcBtnBest": "🌟 सबसे अच्छे में सबसे बुरा शुरू करें →"
   },
   "vi": {
     "prevBtn": "◀ Cấp trước (Lv.{prev})",
@@ -325,7 +446,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 Tìm nghề nghiệp hợp với tên '{name}'",
     "searchName_car": "🔍 Tìm chiếc xe hợp với tên '{name}'",
     "searchFood": "🍱 Gợi ý thực đơn 5 bữa hôm nay cho '{name}' →",
-    "exploreFood": "🍱 Hôm nay ăn gì? Khám phá 401 món ăn →"
+    "exploreFood": "🍱 Hôm nay ăn gì? Khám phá 401 món ăn →",
+    "slotBreakfast": "🌅 Gợi ý bữa sáng lúc này",
+    "slotLunch": "☀️ Gợi ý bữa trưa lúc này",
+    "slotSnack": "🍩 Gợi ý ăn vặt buổi chiều",
+    "slotDinner": "🌆 Gợi ý bữa tối lúc này",
+    "slotLateNight": "🌙 Gợi ý ăn đêm lúc này",
+    "lblCalPrice": "Calo · Mức giá",
+    "wcBadge": "🏆 Chơi ngay · Giải đấu loại trực tiếp",
+    "wcTitle": "Thử sức giải đấu ngược từ 16 đến 256 ứng viên",
+    "wcDesc": "Chọn phương án đỡ tệ nhất trong nhóm 0–499, hoặc chọn phương án bạn muốn né nhất trong nhóm mơ ước 500–1.000 ngay bây giờ.",
+    "wcBtnWorst": "💀 Bắt đầu tốt nhất trong số tệ nhất →",
+    "wcBtnBest": "🌟 Bắt đầu tệ nhất trong số tốt nhất →"
   },
   "id": {
     "prevBtn": "◀ Level Seb. (Lv.{prev})",
@@ -350,7 +482,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 Cari profesi yang cocok untuk '{name}'",
     "searchName_car": "🔍 Cari kendaraan yang cocok untuk '{name}'",
     "searchFood": "🍱 Rekomendasi 5 menu hari ini untuk '{name}' →",
-    "exploreFood": "🍱 Makan apa hari ini? Jelajahi 401 hidangan →"
+    "exploreFood": "🍱 Makan apa hari ini? Jelajahi 401 hidangan →",
+    "slotBreakfast": "🌅 Rekomendasi Sarapan Saat Ini",
+    "slotLunch": "☀️ Rekomendasi Makan Siang Saat Ini",
+    "slotSnack": "🍩 Rekomendasi Camilan Sore",
+    "slotDinner": "🌆 Rekomendasi Makan Malam Saat Ini",
+    "slotLateNight": "🌙 Rekomendasi Camilan Tengah Malam",
+    "lblCalPrice": "Kalori · Kisaran Harga",
+    "wcBadge": "🏆 Main Cepat · Turnamen Gugur",
+    "wcTitle": "Coba Turnamen Terbalik 16 hingga 256 Pilihan Sekarang",
+    "wcDesc": "Pilih yang paling mendingan dari daftar tingkat 0–499, atau pilih yang paling ingin dihindari dari daftar impian 500–1.000 sekarang juga.",
+    "wcBtnWorst": "💀 Mulai Terbaik dari Terburuk →",
+    "wcBtnBest": "🌟 Mulai Terburuk dari Terbaik →"
   },
   "ms": {
     "prevBtn": "◀ Tahap Seb. (Lv.{prev})",
@@ -375,7 +518,18 @@ export const CROSS_I18N = {
     "searchName_occupation": "🔍 Cari kerjaya sesuai untuk '{name}'",
     "searchName_car": "🔍 Cari kereta sesuai untuk '{name}'",
     "searchFood": "🍱 Cadangan 5 hidangan hari ini untuk '{name}' →",
-    "exploreFood": "🍱 Makan apa hari ini? Terokai 401 hidangan →"
+    "exploreFood": "🍱 Makan apa hari ini? Terokai 401 hidangan →",
+    "slotBreakfast": "🌅 Cadangan Sarapan Sekarang",
+    "slotLunch": "☀️ Cadangan Makan Tengah Hari Sekarang",
+    "slotSnack": "🍩 Cadangan Snek Petang",
+    "slotDinner": "🌆 Cadangan Makan Malam Sekarang",
+    "slotLateNight": "🌙 Cadangan Makanan Lewat Malam",
+    "lblCalPrice": "Kalori · Julat Harga",
+    "wcBadge": "🏆 Main Terus · Kejohanan Kalah Mati",
+    "wcTitle": "Sertai Kejohanan Songsang 16 hingga 256 Pilihan Sekarang",
+    "wcDesc": "Pilih yang paling boleh diterima daripada senarai tahap 0–499, atau pilih yang paling ingin dielakkan daripada senarai idaman 500–1,000 sekarang juga.",
+    "wcBtnWorst": "💀 Mula Terbaik daripada Terburuk →",
+    "wcBtnBest": "🌟 Mula Terburuk daripada Terbaik →"
   }
 };
 
@@ -505,10 +659,11 @@ export function renderCrossLevelSectionHtml(level, activeName = '', lang = 'ko',
   const { slot, food } = pickFoodForCurrentTime(lv, cleanName);
   const foodTitle = useEnData ? (food.en || food.n) : food.n;
   const foodTagline = useEnData ? (food.et || food.t) : food.t;
-  const foodBadge = useEnData ? slot.en : slot.ko;
+  const slotKeyMap = { breakfast: 'slotBreakfast', lunch: 'slotLunch', snack: 'slotSnack', dinner: 'slotDinner', lateNight: 'slotLateNight' };
+  const foodBadge = dict[slotKeyMap[slot.id]] || (useEnData ? slot.en : slot.ko);
   const foodLocalImg = `https://img.tellmyname.app/foods/${food.c}.png`;
   const foodProdImg = `/images/web/${food.c}.webp`;
-  const foodDetailHref = `/food/food/${food.c}${langQuery}`;
+  const foodDetailHref = `/food/${food.c}${langQuery}`;
   const foodNameHref = cleanName
     ? `/food/name/${encodedName}${langQuery}`
     : `/food${langQuery}`;
@@ -528,7 +683,7 @@ export function renderCrossLevelSectionHtml(level, activeName = '', lang = 'ko',
           <div class="cross-card-body">
             <h4 class="cross-card-title">${escapeHtml(foodTitle)}</h4>
             <dl class="cross-card-specs">
-              <div><dt>${useEnData ? 'Calories · Est. Price' : '칼로리 · 가격대'}</dt><dd>${escapeHtml(food.cal)} · ${escapeHtml(foodPrice)}</dd></div>
+              <div><dt>${escapeHtml(dict.lblCalPrice || (useEnData ? 'Calories · Est. Price' : '칼로리 · 가격대'))}</dt><dd>${escapeHtml(food.cal)} · ${escapeHtml(foodPrice)}</dd></div>
             </dl>
             <p class="cross-card-verdict">“${escapeHtml(foodTagline)}”</p>
           </div>
@@ -541,15 +696,11 @@ export function renderCrossLevelSectionHtml(level, activeName = '', lang = 'ko',
 
 
   // Instant Ideal Type World Cup Launch Card
-  const wcBadge = useEnData ? '🏆 Instant Play · Ideal Type World Cup' : '🏆 바로 실행 · 이상형 월드컵 토너먼트';
-  const wcTitle = useEnData
-    ? '16 to 256-Round Multiverse World Cup'
-    : '16강 ~ 256강 반전 이상형 월드컵 바로 도전하기';
-  const wcDesc = useEnData
-    ? 'Pick your favorite survivor among 500 doom tiers (Best of the Worst) or eliminate the most awkward luxury tier (Worst of the Best) right now.'
-    : '0~499단계 폭망 리스트 중 그나마 나은 최선 뽑기, 또는 500~1,000단계 대박 리스트 중 제일 피하고 싶은 최악 뽑기를 지금 바로 시작해 보세요.';
-  const wcBtnWorst = useEnData ? '💀 Play Best of the Worst →' : '💀 최악 중 최선 월드컵 시작 →';
-  const wcBtnBest = useEnData ? '🌟 Play Worst of the Best →' : '🌟 최선 중 최악 월드컵 시작 →';
+  const wcBadge = dict.wcBadge || (useEnData ? '🏆 Instant Play · Ideal Type World Cup' : '🏆 바로 실행 · 이상형 월드컵 토너먼트');
+  const wcTitle = dict.wcTitle || (useEnData ? '16 to 256-Round Multiverse World Cup' : '16강 ~ 256강 반전 이상형 월드컵 바로 도전하기');
+  const wcDesc = dict.wcDesc || (useEnData ? 'Pick your favorite survivor among 500 doom tiers or eliminate the most awkward luxury tier right now.' : '0~499단계 폭망 리스트 중 그나마 나은 최선 뽑기, 또는 500~1,000단계 대박 리스트 중 제일 피하고 싶은 최악 뽑기를 지금 바로 시작해 보세요.');
+  const wcBtnWorst = dict.wcBtnWorst || (useEnData ? '💀 Play Best of the Worst →' : '💀 최악 중 최선 월드컵 시작 →');
+  const wcBtnBest = dict.wcBtnBest || (useEnData ? '🌟 Play Worst of the Best →' : '🌟 최선 중 최악 월드컵 시작 →');
 
   const worldCupCardHtml = `
       <article class="cross-level-card" data-cross-app="worldcup">

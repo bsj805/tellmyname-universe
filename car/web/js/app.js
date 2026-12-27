@@ -547,15 +547,15 @@ export function renderCard(car, name = null, strokeInfo = null) {
   const langMap = getLanguageMap();
   const displayOwnerName = name || (state.lang === 'ko' ? '김서윤' : (langMap[state.lang]?.sampleNames?.[0] || 'Steve'));
   const activeInlineTheme = state.inlineStoryTheme || 'sunset';
-  const inlineStoryTitle = state.lang === 'ko'
-    ? `📸 인스타그램 9:16 스토리 미리보기 (${escapeHtml(displayOwnerName)}님 예시)`
-    : `📸 Instagram Story Share Preview (${escapeHtml(displayOwnerName)})`;
-  const inlineStorySub = state.lang === 'ko'
+  const inlineStoryTitle = (dict.inlineStory?.titleCar || (state.lang === 'ko'
+    ? '📸 인스타그램 9:16 스토리 미리보기 ({name}님 예시)'
+    : '📸 Instagram Story Share Preview ({name})')).replace('{name}', escapeHtml(displayOwnerName));
+  const inlineStorySub = dict.inlineStory?.subCar || (state.lang === 'ko'
     ? '위 검색창에 이름만 입력하면 나에게 어울리는 자동차 인스타 스토리 이미지가 바로 생성됩니다!'
-    : 'Enter any name above to generate your own 9:16 Instagram Story vehicle card!';
-  const inlineDownloadLabel = state.lang === 'ko'
+    : 'Enter any name above to generate your own 9:16 Instagram Story vehicle card!');
+  const inlineDownloadLabel = dict.inlineStory?.downloadBtn || (state.lang === 'ko'
     ? '📥 이 인스타 이미지 바로 저장'
-    : (dict.saveStoryBtn || '📥 Save 9:16 Story PNG');
+    : (dict.saveStoryBtn || '📥 Save 9:16 Story PNG'));
 
   const inlineInstaShowcaseHtml = isRootHomepage ? `
     <section class="inline-insta-showcase" id="inline-insta-showcase" aria-label="${inlineStoryTitle}">
@@ -1022,13 +1022,13 @@ function updateLocalizedStaticTexts() {
   if (dict.footer) {
     setElText('footer-brand-text', dict.footer.brand);
     const isKo = state.lang === 'ko';
-    setElText('footer-link-hub', isKo ? '✨ TellMyName 허브' : '✨ TellMyName Hub');
+    setElText('footer-link-hub', dict.nav?.footerHub || (isKo ? '✨ TellMyName 허브' : '✨ TellMyName Hub'));
     const hubLabelEl = document.querySelector('#family-link-hub .family-nav-label');
-    if (hubLabelEl) hubLabelEl.textContent = isKo ? 'TellMyName 허브' : 'TellMyName Hub';
-    setElText('footer-link-food', isKo ? '🍱 오늘 뭐 먹지?' : '🍱 What to Eat?');
-    setElText('footer-link-job', isKo ? '💼 내 직업 찾기' : '💼 Find My Job');
-    setElText('footer-link-car', isKo ? '🚗 내 자동차 찾기' : '🚗 Find My Car');
-    setElText('footer-link-photodiary', isKo ? '📸 포토 다이어리' : '📸 Photo Diary');
+    if (hubLabelEl) hubLabelEl.textContent = dict.nav?.hub || (isKo ? 'TellMyName 허브' : 'TellMyName Hub');
+    setElText('footer-link-food', dict.nav?.footerFood || (isKo ? '🍱 오늘 뭐 먹지?' : '🍱 What to Eat?'));
+    setElText('footer-link-job', dict.nav?.footerJob || (isKo ? '💼 내 직업 찾기' : '💼 Find My Job'));
+    setElText('footer-link-car', dict.nav?.footerCar || (isKo ? '🚗 내 자동차 찾기' : '🚗 Find My Car'));
+    setElText('footer-link-photodiary', dict.nav?.footerPhotodiary || (isKo ? '📸 포토 다이어리' : '📸 Photo Diary'));
     setElText('footer-link-about', dict.footer.about);
     setElText('footer-link-contact', dict.footer.contact);
     setElText('footer-link-privacy', dict.footer.privacy);

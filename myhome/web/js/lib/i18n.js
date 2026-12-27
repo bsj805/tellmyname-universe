@@ -1,6 +1,6 @@
 // src/lib/i18n.js — 14-Language Internationalization (i18n) Engine & Dynamic House Localizer
 // Supports: ko, en, hi, vi, fr, pt, es, id, ru, de, it, ja, zh, ms
-// Domain: tellmyname.app
+// Domain: myhome.tellmyname.app
 
 import { MASTER_HOUSES } from './master_dataset.js';
 
@@ -347,7 +347,10 @@ export const UI_DICTIONARY = {
       "art2P2": "또한 짝수 단계(0, 2, 4...)는 지구상에 실제로 존재하거나 역사적으로 실존했던 기상천외한 건축물을, 홀수 단계(1, 3, 5...)는 영화, SF 소설, 신화 속 상상의 거주지를 정확히 1단계 단위로 50:50 번갈아 배치하여 지적 탐구와 엔터테인먼트적 재미를 동시에 선사합니다.",
       "art3Title": "🛡️ 3. 개인정보 저장 없는 안전한 재미용 테스트",
       "art3P1": "나에게 어울리는 집(MyHome)은 검색창에 입력한 어떠한 이름이나 검색 기록도 서버에 저장하지 않습니다. 모든 결과는 화면에서 즉시 계산되고 사라지므로 누구나 안심하고 재미로 이름을 검색해 볼 수 있습니다.",
-      "art3P2": "집마다 적혀 있는 건축 연도, 추산 가치, 특별한 기능, AI 감정 총평은 모두 유쾌한 웃음과 상상력을 위해 꾸며낸 재미로 보는 엔터테인먼트 콘텐츠입니다. 결과 카드를 이미지로 저장해 인스타그램 스토리나 카카오톡으로 친구들에게 내 집을 자랑해 보세요!"
+      "art3P2": "집마다 적혀 있는 건축 연도, 추산 가치, 특별한 기능, AI 감정 총평은 모두 유쾌한 웃음과 상상력을 위해 꾸며낸 재미로 보는 엔터테인먼트 콘텐츠입니다. 결과 카드를 이미지로 저장해 인스타그램 스토리나 카카오톡으로 친구들에게 내 집을 자랑해 보세요!",
+      "art4Title": "🏆 4. 최악 중 최선 vs 최선 중 최악 집 월드컵 가이드",
+      "art4P1": "16강부터 256강까지 1,000종의 집을 일대일 토너먼트로 겨루며 내 취향을 확인해 보세요. 0~499단계 폭망 하우스 중에서 그나마 살 만한 집을 고르거나, 500~999단계 대박 하우스 중 의외로 살기 불편한 집을 가려낼 수 있습니다.",
+      "art4P2": "같은 대진표 시드(Seed) 링크를 친구에게 공유하면 똑같은 후보 조합으로 승부를 겨룰 수 있습니다."
     },
     "footer": {
       "brand": "나에게 어울리는 집 (MyHome)",
@@ -370,6 +373,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 왓츠앱 대화창으로 공유 메시지가 전송됩니다!",
       "tiktokDirectBtn": "틱톡 공유 (9:16 카드 & 링크)",
       "tiktokDownloadedToast": "🎵 9:16 스토리가 다운로드되고 링크가 복사되었습니다! 틱톡에서 사진/스토리를 올리고 링크를 붙여보세요."
+    },
+    "nav": {
+      "hub": "✨ TellMyName 허브",
+      "homeShort": "내 집",
+      "foodShort": "오늘 뭐 먹지?",
+      "jobShort": "내 직업",
+      "carShort": "내 자동차",
+      "photodiary": "포토 다이어리",
+      "footerHub": "✨ TellMyName 허브",
+      "footerHome": "🏠 나에게 어울리는 집",
+      "footerFood": "🍱 오늘 뭐 먹지?",
+      "footerJob": "💼 내 직업 찾기",
+      "footerCar": "🚗 내 자동차 찾기",
+      "footerPhotodiary": "📸 포토 다이어리"
+    },
+    "inlineStory": {
+      "titleHome": "📸 내 집 인스타 공유 이미지 미리보기 ({name}님 예시)",
+      "subHome": "위 검색창에 이름만 입력하면 나에게 어울리는 집 인스타 스토리 이미지가 바로 만들어집니다!",
+      "titleJob": "📸 내 직업 인스타 공유 이미지 미리보기 ({name}님 예시)",
+      "subJob": "위 검색창에 이름만 입력하면 나에게 어울리는 직업 인스타 스토리 이미지가 바로 만들어집니다!",
+      "titleCar": "📸 내 자동차 인스타 공유 이미지 미리보기 ({name}님 예시)",
+      "subCar": "위 검색창에 이름만 입력하면 나에게 어울리는 자동차 인스타 스토리 이미지가 바로 만들어집니다!",
+      "downloadBtn": "📥 이 인스타 이미지 바로 저장",
+      "themeSunset": "노을",
+      "themeCert": "감정서",
+      "themeCyber": "네온"
     }
   },
   "en": {
@@ -511,7 +540,10 @@ export const UI_DICTIONARY = {
       "art2P2": "Furthermore, even levels (0, 2, 4...) feature bizarre architectural wonders that actually exist or once existed on Earth, while odd levels (1, 3, 5...) feature imaginative dwellings from cinema, sci-fi novels, and mythology. Alternating strictly 50:50 every single level, it delivers intellectual curiosity and delightful entertainment alike.",
       "art3Title": "🛡️ 3. Safe & Private: Zero Personal Data Stored",
       "art3P1": "MyHome does not store any entered names or search history on any central server or database. All calculations are executed instantly in your browser memory and cleared immediately, so anyone can enjoy searching names with complete peace of mind.",
-      "art3P2": "The construction year, estimated value, special features, and AI appraisal verdict displayed for each house are creative entertainment content designed for humor and imagination. Save your result card as an image and show off your house to friends on Instagram Stories, TikTok, or messaging apps!"
+      "art3P2": "The construction year, estimated value, special features, and AI appraisal verdict displayed for each house are creative entertainment content designed for humor and imagination. Save your result card as an image and show off your house to friends on Instagram Stories, TikTok, or messaging apps!",
+      "art4Title": "🏆 4. Best of the Worst vs. Worst of the Best Home Tournament Guide",
+      "art4P1": "Compare 1,000 homes head-to-head in brackets from 16 to 256 contenders to discover your taste. Pick the most livable place from disaster tiers 0–499, or single out the surprisingly inconvenient mansion from dream tiers 500–999.",
+      "art4P2": "Share the same bracket seed link with a friend to compete on the exact same lineup."
     },
     "footer": {
       "brand": "The House That Suits You (MyHome)",
@@ -534,6 +566,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 WhatsApp share window opened!",
       "tiktokDirectBtn": "Share to TikTok (9:16 Card & Link)",
       "tiktokDownloadedToast": "🎵 9:16 Story downloaded & link copied! Upload it to TikTok with the Link sticker."
+    },
+    "nav": {
+      "hub": "✨ TellMyName Hub",
+      "homeShort": "My Home",
+      "foodShort": "What to Eat?",
+      "jobShort": "My Job",
+      "carShort": "My Car",
+      "photodiary": "Photo Diary",
+      "footerHub": "✨ TellMyName Hub",
+      "footerHome": "🏠 My Matching Home",
+      "footerFood": "🍱 What to Eat Today?",
+      "footerJob": "💼 Find My Job",
+      "footerCar": "🚗 Find My Car",
+      "footerPhotodiary": "📸 Photo Diary"
+    },
+    "inlineStory": {
+      "titleHome": "📸 Instagram Share Image Preview ({name} example)",
+      "subHome": "Just type your name in the search box above to generate your matching home Instagram Story image instantly!",
+      "titleJob": "📸 Instagram Share Image Preview ({name} example)",
+      "subJob": "Just type your name in the search box above to generate your matching job Instagram Story image instantly!",
+      "titleCar": "📸 Instagram Share Image Preview ({name} example)",
+      "subCar": "Just type your name in the search box above to generate your matching car Instagram Story image instantly!",
+      "downloadBtn": "📥 Save This Instagram Image",
+      "themeSunset": "Sunset",
+      "themeCert": "Certificate",
+      "themeCyber": "Neon"
     }
   },
   "hi": {
@@ -675,7 +733,10 @@ export const UI_DICTIONARY = {
       "art2P2": "इसके अलावा, सम स्तर (0, 2, 4...) पृथ्वी पर वास्तव में मौजूद अजूबे निर्माणों को दिखाते हैं, जबकि विषम स्तर (1, 3, 5...) फिल्मों, विज्ञान-कथाओं और पौराणिक कथाओं के काल्पनिक स्थानों को 50:50 के सटीक अनुपात में प्रस्तुत करते हैं, जो ज्ञान और मनोरंजन दोनों का भरपूर आनंद देते हैं।",
       "art3Title": "🛡️ 3. पूर्णतः सुरक्षित: कोई व्यक्तिगत डेटा सुरक्षित नहीं होता",
       "art3P1": "MyHome आपके द्वारा दर्ज किए गए किसी भी नाम या खोज इतिहास को अपने सर्वर पर सुरक्षित नहीं रखता है। सभी परिणाम सीधे आपके ब्राउज़र में तैयार होते हैं और तुरंत समाप्त हो जाते हैं, इसलिए कोई भी पूरी निश्चिंतता के साथ इसका आनंद ले सकता है।",
-      "art3P2": "प्रत्येक घर के लिए प्रदर्शित निर्माण वर्ष, अनुमानित मूल्य, विशेष सुविधाएं और AI मूल्यांकनकर्ता की टिप्पणी केवल मनोरंजन और चेहरे पर मुस्कान लाने के लिए बनाई गई काल्पनिक सामग्री है। अपने परिणाम कार्ड को इमेज के रूप में सेव करें और इंस्टाग्राम स्टोरी या व्हाट्सएप पर दोस्तों के साथ गर्व से शेयर करें!"
+      "art3P2": "प्रत्येक घर के लिए प्रदर्शित निर्माण वर्ष, अनुमानित मूल्य, विशेष सुविधाएं और AI मूल्यांकनकर्ता की टिप्पणी केवल मनोरंजन और चेहरे पर मुस्कान लाने के लिए बनाई गई काल्पनिक सामग्री है। अपने परिणाम कार्ड को इमेज के रूप में सेव करें और इंस्टाग्राम स्टोरी या व्हाट्सएप पर दोस्तों के साथ गर्व से शेयर करें!",
+      "art4Title": "🏆 4. सबसे बुरे में सबसे अच्छा बनाम सबसे अच्छे में सबसे बुरा घर टूर्नामेंट गाइड",
+      "art4P1": "16 से 256 विकल्पों के टूर्नामेंट में 1,000 घरों की आमने-सामने तुलना करें। 0–499 स्तर के खराब घरों में से रहने लायक घर चुनें, या 500–999 स्तर के आलीशान घरों में से सबसे असुविधाजनक घर पहचानें।",
+      "art4P2": "दोस्तों के साथ वही टूर्नामेंट सीड लिंक साझा करें और बिल्कुल एक जैसे विकल्पों पर मुकाबला करें।"
     },
     "footer": {
       "brand": "आपके लिए उपयुक्त घर (MyHome)",
@@ -698,6 +759,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 WhatsApp शेयर विंडो खुल गई है!",
       "tiktokDirectBtn": "TikTok पर शेयर करें (9:16 कार्ड और लिंक)",
       "tiktokDownloadedToast": "🎵 9:16 स्टोरी डाउनलोड हो गई और लिंक कॉपी हो गया! TikTok पर लिंक के साथ शेयर करें।"
+    },
+    "nav": {
+      "hub": "✨ TellMyName हब",
+      "homeShort": "मेरा घर",
+      "foodShort": "आज क्या खाएँ?",
+      "jobShort": "मेरी नौकरी",
+      "carShort": "मेरी कार",
+      "photodiary": "फोटो डायरी",
+      "footerHub": "✨ TellMyName हब",
+      "footerHome": "🏠 मेरे लिए सही घर",
+      "footerFood": "🍱 आज क्या खाएँ?",
+      "footerJob": "💼 मेरी नौकरी खोजें",
+      "footerCar": "🚗 मेरी कार खोजें",
+      "footerPhotodiary": "📸 फोटो डायरी"
+    },
+    "inlineStory": {
+      "titleHome": "📸 इंस्टाग्राम शेयर छवि पूर्वावलोकन ({name} उदाहरण)",
+      "subHome": "ऊपर खोज बॉक्स में बस अपना नाम लिखें और तुरंत अपने अनुकूल घर की इंस्टाग्राम स्टोरी छवि तैयार करें!",
+      "titleJob": "📸 इंस्टाग्राम शेयर छवि पूर्वावलोकन ({name} उदाहरण)",
+      "subJob": "ऊपर खोज बॉक्स में बस अपना नाम लिखें और तुरंत अपनी अनुकूल नौकरी की इंस्टाग्राम स्टोरी छवि तैयार करें!",
+      "titleCar": "📸 इंस्टाग्राम शेयर छवि पूर्वावलोकन ({name} उदाहरण)",
+      "subCar": "ऊपर खोज बॉक्स में बस अपना नाम लिखें और तुरंत अपनी अनुकूल कार की इंस्टाग्राम स्टोरी छवि तैयार करें!",
+      "downloadBtn": "📥 यह इंस्टाग्राम छवि सहेजें",
+      "themeSunset": "सूर्यास्त",
+      "themeCert": "प्रमाणपत्र",
+      "themeCyber": "निऑन"
     }
   },
   "vi": {
@@ -839,7 +926,10 @@ export const UI_DICTIONARY = {
       "art2P2": "Đặc biệt, các cấp số chẵn (0, 2, 4...) là những công trình kiến trúc kỳ lạ có thật ngoài đời hoặc trong lịch sử, còn các cấp số lẻ (1, 3, 5...) là không gian giả tưởng trong phim ảnh, tiểu thuyết viễn tưởng và thần thoại. Tỷ lệ đan xen chuẩn xác 50:50 qua từng cấp độ mang đến cả sự hiểu biết lẫn tiếng cười sảng khoái.",
       "art3Title": "🛡️ 3. An toàn tuyệt đối: Không lưu trữ dữ liệu cá nhân",
       "art3P1": "MyHome không bao giờ lưu lại bất kỳ tên gọi hay lịch sử tìm kiếm nào của bạn trên máy chủ. Mọi kết quả đều được tính toán trực tiếp trên trình duyệt của bạn và biến mất ngay sau đó, giúp bạn hoàn toàn an tâm trải nghiệm.",
-      "art3P2": "Năm xây dựng, giá trị ước tính, tính năng đặc biệt và lời nhận xét của thẩm định viên AI đều là nội dung giải trí hư cấu nhằm mang lại niềm vui và trí tưởng tượng phong phú. Hãy lưu lại tấm thẻ kết quả dạng ảnh và chia sẻ lên Instagram Story, TikTok hay Facebook để khoe với bạn bè ngay nhé!"
+      "art3P2": "Năm xây dựng, giá trị ước tính, tính năng đặc biệt và lời nhận xét của thẩm định viên AI đều là nội dung giải trí hư cấu nhằm mang lại niềm vui và trí tưởng tượng phong phú. Hãy lưu lại tấm thẻ kết quả dạng ảnh và chia sẻ lên Instagram Story, TikTok hay Facebook để khoe với bạn bè ngay nhé!",
+      "art4Title": "🏆 4. Hướng dẫn giải đấu nhà: Tốt nhất trong số tệ nhất vs Tệ nhất trong số tốt nhất",
+      "art4P1": "So sánh trực tiếp 1.000 ngôi nhà trong nhánh đấu từ 16 đến 256 lựa chọn để khám phá gu của bạn. Hãy chọn ngôi nhà còn ở được trong nhóm 0–499, hoặc tìm ra căn biệt thự bất tiện bất ngờ trong nhóm 500–999.",
+      "art4P2": "Chia sẻ liên kết cùng mã nhánh đấu với bạn bè để cùng tranh tài trên đúng một danh sách ứng viên."
     },
     "footer": {
       "brand": "Ngôi Nhà Phù Hợp Với Bạn (MyHome)",
@@ -862,6 +952,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 Đã mở cửa sổ chia sẻ WhatsApp!",
       "tiktokDirectBtn": "Chia Sẻ Lên TikTok (Thẻ 9:16 & Liên Kết)",
       "tiktokDownloadedToast": "🎵 Đã tải ảnh Story 9:16 và sao chép liên kết! Hãy đăng lên TikTok kèm liên kết."
+    },
+    "nav": {
+      "hub": "✨ TellMyName Hub",
+      "homeShort": "Nhà của tôi",
+      "foodShort": "Hôm nay ăn gì?",
+      "jobShort": "Nghề của tôi",
+      "carShort": "Xe của tôi",
+      "photodiary": "Nhật ký ảnh",
+      "footerHub": "✨ TellMyName Hub",
+      "footerHome": "🏠 Ngôi nhà hợp với tôi",
+      "footerFood": "🍱 Hôm nay ăn gì?",
+      "footerJob": "💼 Tìm nghề của tôi",
+      "footerCar": "🚗 Tìm xe của tôi",
+      "footerPhotodiary": "📸 Nhật ký ảnh"
+    },
+    "inlineStory": {
+      "titleHome": "📸 Xem trước ảnh chia sẻ Instagram (ví dụ {name})",
+      "subHome": "Chỉ cần nhập tên ở ô tìm kiếm phía trên là bạn có ngay ảnh Story Instagram về ngôi nhà hợp với mình!",
+      "titleJob": "📸 Xem trước ảnh chia sẻ Instagram (ví dụ {name})",
+      "subJob": "Chỉ cần nhập tên ở ô tìm kiếm phía trên là bạn có ngay ảnh Story Instagram về nghề nghiệp hợp với mình!",
+      "titleCar": "📸 Xem trước ảnh chia sẻ Instagram (ví dụ {name})",
+      "subCar": "Chỉ cần nhập tên ở ô tìm kiếm phía trên là bạn có ngay ảnh Story Instagram về chiếc xe hợp với mình!",
+      "downloadBtn": "📥 Lưu ngay ảnh Instagram này",
+      "themeSunset": "Hoàng hôn",
+      "themeCert": "Chứng nhận",
+      "themeCyber": "Neon"
     }
   },
   "fr": {
@@ -1003,7 +1119,10 @@ export const UI_DICTIONARY = {
       "art2P2": "De plus, les niveaux pairs (0, 2, 4...) mettent en lumière des architectures insolites bien réelles sur Terre, tandis que les niveaux impairs (1, 3, 5...) alternent rigoureusement à 50/50 avec des lieux mythiques du cinéma, de la science-fiction et des légendes, alliant curiosité culturelle et pur divertissement.",
       "art3Title": "🛡️ 3. Sécurité et confidentialité : zéro donnée stockée",
       "art3P1": "MyHome ne stocke aucun prénom ni historique de recherche sur aucun serveur central. Tous les calculs s'effectuent en temps réel dans votre navigateur et s'effacent immédiatement, vous garantissant une utilisation 100 % confidentielle et sereine.",
-      "art3P2": "L'année de construction, la valeur estimée, les fonctionnalités insolites et le verdict de l'expert IA sont des éléments humoristiques conçus pour stimuler votre imaginaire. Téléchargez votre carte en image et partagez-la fièrement en Story Instagram, sur TikTok ou par message !"
+      "art3P2": "L'année de construction, la valeur estimée, les fonctionnalités insolites et le verdict de l'expert IA sont des éléments humoristiques conçus pour stimuler votre imaginaire. Téléchargez votre carte en image et partagez-la fièrement en Story Instagram, sur TikTok ou par message !",
+      "art4Title": "🏆 4. Guide du tournoi maisons : le meilleur du pire vs le pire du meilleur",
+      "art4P1": "Comparez 1 000 maisons en duel de 16 à 256 choix pour révéler vos goûts. Repérez le logement le plus vivable parmi les niveaux catastrophiques 0–499 ou la demeure étonnamment pénible parmi les niveaux de rêve 500–999.",
+      "art4P2": "Partagez le lien de graine du tableau avec un ami pour affronter exactement les mêmes candidats."
     },
     "footer": {
       "brand": "La Maison Qui Vous Convient (MyHome)",
@@ -1026,6 +1145,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 Fenêtre WhatsApp ouverte !",
       "tiktokDirectBtn": "Partager sur TikTok (Carte 9:16 & Lien)",
       "tiktokDownloadedToast": "🎵 Story 9:16 téléchargée et lien copié ! Publiez-la sur TikTok avec le lien."
+    },
+    "nav": {
+      "hub": "✨ TellMyName Hub",
+      "homeShort": "Ma maison",
+      "foodShort": "On mange quoi ?",
+      "jobShort": "Mon métier",
+      "carShort": "Ma voiture",
+      "photodiary": "Journal photo",
+      "footerHub": "✨ TellMyName Hub",
+      "footerHome": "🏠 La maison qui me va",
+      "footerFood": "🍱 On mange quoi aujourd'hui ?",
+      "footerJob": "💼 Trouver mon métier",
+      "footerCar": "🚗 Trouver ma voiture",
+      "footerPhotodiary": "📸 Journal photo"
+    },
+    "inlineStory": {
+      "titleHome": "📸 Aperçu de l'image Instagram (exemple {name})",
+      "subHome": "Tapez simplement votre prénom ci-dessus pour créer aussitôt votre story Instagram de maison assortie !",
+      "titleJob": "📸 Aperçu de l'image Instagram (exemple {name})",
+      "subJob": "Tapez simplement votre prénom ci-dessus pour créer aussitôt votre story Instagram de métier assorti !",
+      "titleCar": "📸 Aperçu de l'image Instagram (exemple {name})",
+      "subCar": "Tapez simplement votre prénom ci-dessus pour créer aussitôt votre story Instagram de voiture assortie !",
+      "downloadBtn": "📥 Enregistrer cette image Instagram",
+      "themeSunset": "Coucher de soleil",
+      "themeCert": "Certificat",
+      "themeCyber": "Néon"
     }
   },
   "pt": {
@@ -1167,7 +1312,10 @@ export const UI_DICTIONARY = {
       "art2P2": "Além disso, os níveis pares (0, 2, 4...) trazem arquiteturas inacreditáveis que realmente existem ou existiram na Terra, enquanto os níveis ímpares (1, 3, 5...) trazem locais icônicos do cinema, ficção científica e mitologia. A alternância perfeita de 50:50 a cada nível garante diversão e curiosidade garantidas.",
       "art3Title": "🛡️ 3. Seguro e privado: nenhum dado pessoal é armazenado",
       "art3P1": "O MyHome não salva nenhum nome ou histórico de busca em servidores ou bancos de dados. Todos os cálculos acontecem instantaneamente na memória do seu navegador e somem na hora, para que você possa se divertir com total tranquilidade.",
-      "art3P2": "O ano de construção, valor estimado, recursos especiais e o veredito do avaliador IA são conteúdos criativos feitos para arrancar risadas e atiçar a imaginação. Salve o seu cartão como imagem e compartilhe nos Stories do Instagram, TikTok ou WhatsApp para mostrar sua nova casa!"
+      "art3P2": "O ano de construção, valor estimado, recursos especiais e o veredito do avaliador IA são conteúdos criativos feitos para arrancar risadas e atiçar a imaginação. Salve o seu cartão como imagem e compartilhe nos Stories do Instagram, TikTok ou WhatsApp para mostrar sua nova casa!",
+      "art4Title": "🏆 4. Guia do torneio de casas: melhor dos piores vs. pior dos melhores",
+      "art4P1": "Compare 1.000 casas em duelos diretos de 16 a 256 opções e descubra seu estilo. Escolha a mais habitável entre os desastres 0–499 ou aponte a mansão surpreendentemente desconfortável entre os níveis 500–999.",
+      "art4P2": "Compartilhe o link com a mesma semente de chaves para disputar com amigos usando exatamente os mesmos candidatos."
     },
     "footer": {
       "brand": "A Casa Ideal Para Você (MyHome)",
@@ -1190,6 +1338,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 Janela do WhatsApp aberta!",
       "tiktokDirectBtn": "Compartilhar no TikTok (Cartão 9:16 e link)",
       "tiktokDownloadedToast": "🎵 Story 9:16 baixado e link copiado! Publique no TikTok com o link."
+    },
+    "nav": {
+      "hub": "✨ TellMyName Hub",
+      "homeShort": "Minha casa",
+      "foodShort": "O que comer?",
+      "jobShort": "Meu trabalho",
+      "carShort": "Meu carro",
+      "photodiary": "Diário de fotos",
+      "footerHub": "✨ TellMyName Hub",
+      "footerHome": "🏠 A casa que combina comigo",
+      "footerFood": "🍱 O que comer hoje?",
+      "footerJob": "💼 Encontrar meu trabalho",
+      "footerCar": "🚗 Encontrar meu carro",
+      "footerPhotodiary": "📸 Diário de fotos"
+    },
+    "inlineStory": {
+      "titleHome": "📸 Prévia da imagem para Instagram (exemplo {name})",
+      "subHome": "Basta digitar seu nome acima para gerar na hora a imagem para stories do Instagram com a casa ideal para você!",
+      "titleJob": "📸 Prévia da imagem para Instagram (exemplo {name})",
+      "subJob": "Basta digitar seu nome acima para gerar na hora a imagem para stories do Instagram com o trabalho ideal para você!",
+      "titleCar": "📸 Prévia da imagem para Instagram (exemplo {name})",
+      "subCar": "Basta digitar seu nome acima para gerar na hora a imagem para stories do Instagram com o carro ideal para você!",
+      "downloadBtn": "📥 Salvar esta imagem para Instagram",
+      "themeSunset": "Pôr do sol",
+      "themeCert": "Certificado",
+      "themeCyber": "Neon"
     }
   },
   "es": {
@@ -1331,7 +1505,10 @@ export const UI_DICTIONARY = {
       "art2P2": "Además, los niveles pares (0, 2, 4...) presentan construcciones insólitas que existen o existieron realmente en la Tierra, mientras que los niveles impares (1, 3, 5...) alternan paso a paso con espacios imaginarios del cine, novelas de ciencia ficción y mitología, garantizando entretenimiento y curiosidad al 50:50.",
       "art3Title": "🛡️ 3. Máxima privacidad: ningún dato personal se almacena",
       "art3P1": "MyHome no guarda ningún nombre ni historial de búsqueda en servidores centrales. Todos los resultados se calculan al instante en la memoria de tu navegador y desaparecen de inmediato, para que disfrutes del test con total tranquilidad.",
-      "art3P2": "El año de construcción, el valor estimado, las características especiales y el veredicto del tasador IA son contenidos puramente recreativos creados para sacarte una sonrisa. ¡Guarda tu tarjeta como imagen y compártela en tus historias de Instagram, TikTok o WhatsApp para presumir de casa!"
+      "art3P2": "El año de construcción, el valor estimado, las características especiales y el veredicto del tasador IA son contenidos puramente recreativos creados para sacarte una sonrisa. ¡Guarda tu tarjeta como imagen y compártela en tus historias de Instagram, TikTok o WhatsApp para presumir de casa!",
+      "art4Title": "🏆 4. Guía del torneo de casas: lo mejor de lo peor vs. lo peor de lo mejor",
+      "art4P1": "Compara 1.000 casas cara a cara en rondas de 16 a 256 finalistas y descubre tu estilo. Elige la más habitable entre los desastres 0–499 o señala la mansión más incómoda entre las opciones 500–999.",
+      "art4P2": "Comparte el enlace con la misma semilla de llaves para competir con tus amigos usando exactamente las mismas opciones."
     },
     "footer": {
       "brand": "La Casa Que Va Contigo (MyHome)",
@@ -1354,6 +1531,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 ¡Ventana de WhatsApp abierta!",
       "tiktokDirectBtn": "Compartir en TikTok (Tarjeta 9:16 y enlace)",
       "tiktokDownloadedToast": "🎵 ¡Story 9:16 descargada y enlace copiado! Súbela a TikTok con el enlace."
+    },
+    "nav": {
+      "hub": "✨ TellMyName Hub",
+      "homeShort": "Mi casa",
+      "foodShort": "¿Qué comer?",
+      "jobShort": "Mi trabajo",
+      "carShort": "Mi auto",
+      "photodiary": "Diario fotográfico",
+      "footerHub": "✨ TellMyName Hub",
+      "footerHome": "🏠 Mi casa ideal",
+      "footerFood": "🍱 ¿Qué comer hoy?",
+      "footerJob": "💼 Encuentra mi trabajo",
+      "footerCar": "🚗 Encuentra mi auto",
+      "footerPhotodiary": "📸 Diario fotográfico"
+    },
+    "inlineStory": {
+      "titleHome": "📸 Vista previa para Instagram ({name}, ejemplo)",
+      "subHome": "Escribe tu nombre en el buscador de arriba y crea al instante tu imagen para historias de Instagram con tu casa ideal.",
+      "titleJob": "📸 Vista previa para Instagram ({name}, ejemplo)",
+      "subJob": "Escribe tu nombre en el buscador de arriba y crea al instante tu imagen para historias de Instagram con tu trabajo ideal.",
+      "titleCar": "📸 Vista previa para Instagram ({name}, ejemplo)",
+      "subCar": "Escribe tu nombre en el buscador de arriba y crea al instante tu imagen para historias de Instagram con tu auto ideal.",
+      "downloadBtn": "📥 Guardar esta imagen para Instagram",
+      "themeSunset": "Atardecer",
+      "themeCert": "Certificado",
+      "themeCyber": "Neón"
     }
   },
   "id": {
@@ -1495,7 +1698,10 @@ export const UI_DICTIONARY = {
       "art2P2": "Selain itu, level genap (0, 2, 4...) menampilkan arsitektur ajaib yang benar-benar ada di dunia nyata, sedangkan level ganjil (1, 3, 5...) menyajikan tempat tinggal imajinatif dari film, novel fiksi ilmiah, dan mitologi. Semuanya berselang-seling rapi 50:50 di setiap level untuk menghadirkan rasa ingin tahu sekaligus tawa.",
       "art3Title": "🛡️ 3. Aman tanpa simpan data pribadi: Tes murni untuk bersenang-senang",
       "art3P1": "MyHome sama sekali tidak menyimpan nama atau riwayat pencarian apa pun di server pusat. Semua hasil dihitung seketika di memori browser perangkatmu dan langsung terhapus, sehingga siapa pun bisa bermain dengan aman dan nyaman tanpa khawatir privasi.",
-      "art3P2": "Tahun pembangunan, estimasi nilai, fitur unik, dan penilaian AI yang tertera semuanya adalah konten hiburan yang dibuat untuk memicu tawa dan imajinasi. Simpan kartu hasilmu sebagai gambar dan pamerkan ke teman-teman di Instagram Story, TikTok, atau grup WhatsApp!"
+      "art3P2": "Tahun pembangunan, estimasi nilai, fitur unik, dan penilaian AI yang tertera semuanya adalah konten hiburan yang dibuat untuk memicu tawa dan imajinasi. Simpan kartu hasilmu sebagai gambar dan pamerkan ke teman-teman di Instagram Story, TikTok, atau grup WhatsApp!",
+      "art4Title": "🏆 4. Panduan Turnamen Rumah: Terbaik dari Terburuk vs Terburuk dari Terbaik",
+      "art4P1": "Bandingkan 1.000 rumah satu lawan satu dalam turnamen 16 hingga 256 pilihan untuk mengenali seleramu. Pilih rumah yang masih layak huni dari tingkat 0–499, atau cari rumah mewah yang ternyata kurang nyaman dari tingkat 500–999.",
+      "art4P2": "Bagikan tautan kode bagan yang sama kepada teman agar kalian bertanding dengan daftar pilihan yang sama persis."
     },
     "footer": {
       "brand": "Rumah Yang Cocok Untuk Anda (MyHome)",
@@ -1518,6 +1724,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 Jendela berbagi WhatsApp telah dibuka!",
       "tiktokDirectBtn": "Bagikan ke TikTok (Kartu 9:16 & Tautan)",
       "tiktokDownloadedToast": "🎵 Story 9:16 diunduh dan tautan disalin! Unggah ke TikTok dengan stiker tautan."
+    },
+    "nav": {
+      "hub": "✨ TellMyName Hub",
+      "homeShort": "Rumahku",
+      "foodShort": "Makan apa?",
+      "jobShort": "Pekerjaanku",
+      "carShort": "Mobilku",
+      "photodiary": "Diari Foto",
+      "footerHub": "✨ TellMyName Hub",
+      "footerHome": "🏠 Rumah yang Cocok",
+      "footerFood": "🍱 Makan Apa Hari Ini?",
+      "footerJob": "💼 Cari Pekerjaanku",
+      "footerCar": "🚗 Cari Mobilku",
+      "footerPhotodiary": "📸 Diari Foto"
+    },
+    "inlineStory": {
+      "titleHome": "📸 Pratinjau Gambar Instagram (contoh {name})",
+      "subHome": "Cukup ketik namamu di kotak pencarian di atas untuk langsung membuat gambar Story Instagram rumah yang cocok!",
+      "titleJob": "📸 Pratinjau Gambar Instagram (contoh {name})",
+      "subJob": "Cukup ketik namamu di kotak pencarian di atas untuk langsung membuat gambar Story Instagram pekerjaan yang cocok!",
+      "titleCar": "📸 Pratinjau Gambar Instagram (contoh {name})",
+      "subCar": "Cukup ketik namamu di kotak pencarian di atas untuk langsung membuat gambar Story Instagram mobil yang cocok!",
+      "downloadBtn": "📥 Simpan Gambar Instagram Ini",
+      "themeSunset": "Senja",
+      "themeCert": "Sertifikat",
+      "themeCyber": "Neon"
     }
   },
   "ru": {
@@ -1659,7 +1891,10 @@ export const UI_DICTIONARY = {
       "art2P2": "Кроме того, четные уровни (0, 2, 4...) представляют реальные архитектурные диковинки планеты Земля, а нечетные (1, 3, 5...) строго чередуются с вымышленными обителями из кино, научной фантастики и мифов в пропорции 50:50, сочетая познавательный интерес и море веселья.",
       "art3Title": "🛡️ 3. Безопасно и конфиденциально: персональные данные не сохраняются",
       "art3P1": "MyHome не сохраняет введенные имена и историю поиска на серверах или в базах данных. Все результаты вычисляются прямо в памяти вашего браузера и мгновенно исчезают, гарантируя полную конфиденциальность.",
-      "art3P2": "Год постройки, оценочная стоимость, особые функции и вердикт AI-оценщика — это вымышленный развлекательный контент, созданный для поднятия настроения. Сохраните карточку с результатом и поделитесь ей в Instagram Stories, TikTok, Telegram или ВКонтакте!"
+      "art3P2": "Год постройки, оценочная стоимость, особые функции и вердикт AI-оценщика — это вымышленный развлекательный контент, созданный для поднятия настроения. Сохраните карточку с результатом и поделитесь ей в Instagram Stories, TikTok, Telegram или ВКонтакте!",
+      "art4Title": "🏆 4. Гид по турниру домов: лучшее из худшего vs худшее из лучшего",
+      "art4P1": "Сравните 1 000 домов один на один в сетке от 16 до 256 участников, чтобы узнать свой вкус. Выберите самый пригодный дом из уровней 0–499 или неожиданно неудобный особняк из уровней мечты 500–999.",
+      "art4P2": "Поделитесь ссылкой с тем же зерном сетки с друзьями, чтобы сыграть на абсолютно одинаковом наборе вариантов."
     },
     "footer": {
       "brand": "Дом, который подходит именно вам (MyHome)",
@@ -1682,6 +1917,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 Окно WhatsApp открыто!",
       "tiktokDirectBtn": "Поделиться в TikTok (Карточка 9:16 и ссылка)",
       "tiktokDownloadedToast": "🎵 Карточка 9:16 скачана, ссылка скопирована! Загрузите в TikTok с ссылкой."
+    },
+    "nav": {
+      "hub": "✨ TellMyName Хаб",
+      "homeShort": "Мой дом",
+      "foodShort": "Что поесть?",
+      "jobShort": "Моя работа",
+      "carShort": "Моя машина",
+      "photodiary": "Фотодневник",
+      "footerHub": "✨ TellMyName Хаб",
+      "footerHome": "🏠 Дом, который мне подходит",
+      "footerFood": "🍱 Что поесть сегодня?",
+      "footerJob": "💼 Найти мою работу",
+      "footerCar": "🚗 Найти мою машину",
+      "footerPhotodiary": "📸 Фотодневник"
+    },
+    "inlineStory": {
+      "titleHome": "📸 Предпросмотр картинки для соцсетей (пример: {name})",
+      "subHome": "Просто введите имя в строку поиска выше, и вертикальная картинка с вашим домом будет готова!",
+      "titleJob": "📸 Предпросмотр картинки для соцсетей (пример: {name})",
+      "subJob": "Просто введите имя в строку поиска выше, и вертикальная картинка с вашей работой будет готова!",
+      "titleCar": "📸 Предпросмотр картинки для соцсетей (пример: {name})",
+      "subCar": "Просто введите имя в строку поиска выше, и вертикальная картинка с вашей машиной будет готова!",
+      "downloadBtn": "📥 Сохранить эту картинку",
+      "themeSunset": "Закат",
+      "themeCert": "Сертификат",
+      "themeCyber": "Неон"
     }
   },
   "de": {
@@ -1823,7 +2084,10 @@ export const UI_DICTIONARY = {
       "art2P2": "Gerade Stufen (0, 2, 4...) zeigen kuriose architektonische Wunder, die auf der Erde tatsächlich existieren oder existierten. Ungerade Stufen (1, 3, 5...) wechseln sich exakt im 50:50-Rhythmus mit fantastischen Schauplätzen aus Filmen, Sci-Fi-Romanen und der Mythologie ab – eine perfekte Mischung aus Wissensdurst und purem Humor.",
       "art3Title": "🛡️ 3. Sicherer Spielspaß: Keine Speicherung persönlicher Daten",
       "art3P1": "MyHome speichert keinerlei eingegebene Namen oder Suchverläufe auf Servern oder in Datenbanken. Alle Berechnungen erfolgen blitzschnell im Speicher Ihres Browsers und verfallen sofort. So kann jeder vollkommen unbesorgt drauflostesten.",
-      "art3P2": "Baujahr, geschätzter Wert, besondere Merkmale und das KI-Gutachterurteil sind humorvolle, fiktive Inhalte zur Unterhaltung und Anregung der Fantasie. Speichern Sie Ihre Ergebnis-Karte als Bild und teilen Sie sie stolz in Ihrer Instagram-Story, auf TikTok oder per WhatsApp!"
+      "art3P2": "Baujahr, geschätzter Wert, besondere Merkmale und das KI-Gutachterurteil sind humorvolle, fiktive Inhalte zur Unterhaltung und Anregung der Fantasie. Speichern Sie Ihre Ergebnis-Karte als Bild und teilen Sie sie stolz in Ihrer Instagram-Story, auf TikTok oder per WhatsApp!",
+      "art4Title": "🏆 4. Haus-Turnier-Guide: Bestes vom Schlechtesten vs. Schlechtestes vom Besten",
+      "art4P1": "Vergleiche 1.000 Häuser im direkten Duell von 16 bis 256 Teilnehmern und finde deinen Geschmack heraus. Wähle das noch bewohnbarste Haus aus den Stufen 0–499 oder die überraschend unpraktische Villa aus den Stufen 500–999.",
+      "art4P2": "Teile den Link mit demselben Turnier-Seed mit Freunden, um mit exakt derselben Auswahl gegeneinander anzutreten."
     },
     "footer": {
       "brand": "Das Haus, das zu Ihnen passt (MyHome)",
@@ -1846,6 +2110,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 WhatsApp-Teilen-Fenster geöffnet!",
       "tiktokDirectBtn": "Auf TikTok teilen (9:16-Karte & Link)",
       "tiktokDownloadedToast": "🎵 9:16 Story-Bild heruntergeladen & Link kopiert! Auf TikTok mit Link teilen."
+    },
+    "nav": {
+      "hub": "✨ TellMyName Hub",
+      "homeShort": "Mein Haus",
+      "foodShort": "Was essen?",
+      "jobShort": "Mein Job",
+      "carShort": "Mein Auto",
+      "photodiary": "Fototagebuch",
+      "footerHub": "✨ TellMyName Hub",
+      "footerHome": "🏠 Mein passendes Haus",
+      "footerFood": "🍱 Was essen wir heute?",
+      "footerJob": "💼 Meinen Job finden",
+      "footerCar": "🚗 Mein Auto finden",
+      "footerPhotodiary": "📸 Fototagebuch"
+    },
+    "inlineStory": {
+      "titleHome": "📸 Instagram-Vorschaubild (Beispiel: {name})",
+      "subHome": "Gib einfach oben deinen Namen ein, um sofort dein passendes Haus-Bild für Instagram Stories zu erstellen!",
+      "titleJob": "📸 Instagram-Vorschaubild (Beispiel: {name})",
+      "subJob": "Gib einfach oben deinen Namen ein, um sofort dein passendes Job-Bild für Instagram Stories zu erstellen!",
+      "titleCar": "📸 Instagram-Vorschaubild (Beispiel: {name})",
+      "subCar": "Gib einfach oben deinen Namen ein, um sofort dein passendes Auto-Bild für Instagram Stories zu erstellen!",
+      "downloadBtn": "📥 Dieses Instagram-Bild speichern",
+      "themeSunset": "Abendrot",
+      "themeCert": "Urkunde",
+      "themeCyber": "Neon"
     }
   },
   "it": {
@@ -1987,7 +2277,10 @@ export const UI_DICTIONARY = {
       "art2P2": "Inoltre, i livelli pari (0, 2, 4...) presentano stranezze architettoniche realmente esistite o tuttora presenti sulla Terra, mentre i livelli dispari (1, 3, 5...) si alternano rigorosamente al 50:50 con ambientazioni di film, romanzi sci-fi e mitologia, regalando intrattenimento e curiosità culturale.",
       "art3Title": "🛡️ 3. Sicuro e riservato: nessun dato personale salvato",
       "art3P1": "MyHome non memorizza alcun nome o cronologia di ricerca sui propri server. Tutti i risultati vengono calcolati in tempo reale nella memoria del tuo browser e svaniscono immediatamente, permettendoti di giocare in totale sicurezza e privacy.",
-      "art3P2": "L'anno di costruzione, il valore stimato, le caratteristiche insolite e il verdetto del perito AI sono contenuti puramente ricreativi pensati per regalare un sorriso. Salva la scheda come immagine e condividila nelle tue Storie Instagram, su TikTok o tramite messaggi per mostrare la tua casa agli amici!"
+      "art3P2": "L'anno di costruzione, il valore stimato, le caratteristiche insolite e il verdetto del perito AI sono contenuti puramente ricreativi pensati per regalare un sorriso. Salva la scheda come immagine e condividila nelle tue Storie Instagram, su TikTok o tramite messaggi per mostrare la tua casa agli amici!",
+      "art4Title": "🏆 4. Guida al torneo delle case: il meglio del peggio vs il peggio del meglio",
+      "art4P1": "Metti a confronto 1.000 case in sfide dirette da 16 a 256 partecipanti per scoprire i tuoi gusti. Scegli la più vivibile tra le case disastrose 0–499 o la villa più scomoda tra i livelli da sogno 500–999.",
+      "art4P2": "Condividi lo stesso link con il seme del tabellone per sfidare i tuoi amici con esattamente le stesse opzioni."
     },
     "footer": {
       "brand": "La Casa Che Fa Per Te (MyHome)",
@@ -2010,6 +2303,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 Finestra di WhatsApp aperta!",
       "tiktokDirectBtn": "Condividi su TikTok (Card 9:16 & Link)",
       "tiktokDownloadedToast": "🎵 Story 9:16 scaricata e link copiato! Pubblicala su TikTok con il link."
+    },
+    "nav": {
+      "hub": "✨ TellMyName Hub",
+      "homeShort": "La mia casa",
+      "foodShort": "Cosa mangio?",
+      "jobShort": "Il mio lavoro",
+      "carShort": "La mia auto",
+      "photodiary": "Diario foto",
+      "footerHub": "✨ TellMyName Hub",
+      "footerHome": "🏠 La casa che fa per me",
+      "footerFood": "🍱 Cosa mangio oggi?",
+      "footerJob": "💼 Trova il mio lavoro",
+      "footerCar": "🚗 Trova la mia auto",
+      "footerPhotodiary": "📸 Diario foto"
+    },
+    "inlineStory": {
+      "titleHome": "📸 Anteprima immagine Instagram (esempio {name})",
+      "subHome": "Scrivi il tuo nome nella barra sopra per creare subito la storia Instagram della casa adatta a te!",
+      "titleJob": "📸 Anteprima immagine Instagram (esempio {name})",
+      "subJob": "Scrivi il tuo nome nella barra sopra per creare subito la storia Instagram del lavoro adatto a te!",
+      "titleCar": "📸 Anteprima immagine Instagram (esempio {name})",
+      "subCar": "Scrivi il tuo nome nella barra sopra per creare subito la storia Instagram dell'auto adatta a te!",
+      "downloadBtn": "📥 Salva subito questa immagine Instagram",
+      "themeSunset": "Tramonto",
+      "themeCert": "Certificato",
+      "themeCyber": "Neon"
     }
   },
   "ja": {
@@ -2151,7 +2470,10 @@ export const UI_DICTIONARY = {
       "art2P2": "さらに、偶数レベル（0, 2, 4...）には地球上に実在する（または歴史上実在した）世界の奇想天外な建築物を、奇数レベル（1, 3, 5...）には映画・SF小説・神話に登場する空想の住居を、1レベル刻みで50:50きれいに交互配置。知的好奇心と笑えるエンタメ性を同時にお届けします。",
       "art3Title": "🛡️ 3. 個人情報の保存なし！安心・安全なエンタメ診断",
       "art3P1": "「MyHome」は、検索ボックスに入力された名前や検索履歴をサーバー上に一切保存しません。すべての結果はお使いのブラウザ上で即座に計算されて消去されるため、誰でも安心して名前を検索してお楽しみいただけます。",
-      "art3P2": "各住宅に記載されている建築年、推定評価額、特別機能、AI鑑定士の総評は、すべて皆様に笑顔と想像力をお届けするために創作されたエンターテインメントコンテンツです。結果カードを画像として保存し、InstagramストーリーやLINEなどで友達にシェアして自慢の家を共有しましょう！"
+      "art3P2": "各住宅に記載されている建築年、推定評価額、特別機能、AI鑑定士の総評は、すべて皆様に笑顔と想像力をお届けするために創作されたエンターテインメントコンテンツです。結果カードを画像として保存し、InstagramストーリーやLINEなどで友達にシェアして自慢の家を共有しましょう！",
+      "art4Title": "🏆 4. 最悪の中の最善 vs 最善の中の最悪・家トーナメントガイド",
+      "art4P1": "16強から256強まで1,000種類の家を1対1のトーナメントで比べて好みを確認できます。0〜499段階のハズレ住宅からまだ住めそうな家を選ぶか、500〜999段階の豪邸から意外と暮らしにくい家を見極められます。",
+      "art4P2": "同じ組み合わせシードのリンクを友達に共有すると、まったく同じ候補で勝負できます。"
     },
     "footer": {
       "brand": "あなたにふさわしい家 (MyHome)",
@@ -2174,6 +2496,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 WhatsAppの共有画面が開きました！",
       "tiktokDirectBtn": "TikTokでシェア（9:16カード＆リンク）",
       "tiktokDownloadedToast": "🎵 9:16 ストーリー画像が保存され、リンクをコピーしました！TikTokでシェアしてみましょう。"
+    },
+    "nav": {
+      "hub": "✨ TellMyName ハブ",
+      "homeShort": "マイホーム",
+      "foodShort": "今日何食べる？",
+      "jobShort": "私の仕事",
+      "carShort": "私の車",
+      "photodiary": "フォト日記",
+      "footerHub": "✨ TellMyName ハブ",
+      "footerHome": "🏠 私に似合う家",
+      "footerFood": "🍱 今日何食べる？",
+      "footerJob": "💼 私の仕事診断",
+      "footerCar": "🚗 私の車診断",
+      "footerPhotodiary": "📸 フォト日記"
+    },
+    "inlineStory": {
+      "titleHome": "📸 インスタ共有画像プレビュー（{name}さんの例）",
+      "subHome": "上の検索欄に名前を入力するだけで、あなたに合う家のインスタストーリー画像がすぐ作れます！",
+      "titleJob": "📸 インスタ共有画像プレビュー（{name}さんの例）",
+      "subJob": "上の検索欄に名前を入力するだけで、あなたに合う仕事のインスタストーリー画像がすぐ作れます！",
+      "titleCar": "📸 インスタ共有画像プレビュー（{name}さんの例）",
+      "subCar": "上の検索欄に名前を入力するだけで、あなたに合う車のインスタストーリー画像がすぐ作れます！",
+      "downloadBtn": "📥 このインスタ画像を保存",
+      "themeSunset": "夕焼け",
+      "themeCert": "鑑定書",
+      "themeCyber": "ネオン"
     }
   },
   "zh": {
@@ -2315,7 +2663,10 @@ export const UI_DICTIONARY = {
       "art2P2": "此外，偶数等级（0, 2, 4...）展示地球上真实存在或历史曾存的奇特建筑物，奇数等级（1, 3, 5...）则呈现电影、科幻小说与神话世界中的虚构居所，以 1 级为单位 50:50 严格交替排列，兼具趣味性与探索世界的知识乐趣。",
       "art3Title": "🛡️ 3. 不留存个人隐私，安全绿色的趣味测试",
       "art3P1": "“MyHome”绝不会将您在搜索框中输入的任何姓名或查询记录保存在服务器端。所有结果均在您的浏览器端即时计算并即刻销毁，没有任何数据泄露风险，人人都可以放心玩测。",
-      "art3P2": "每套房屋注明的建造年份、估算价值、特色功能以及 AI 鉴定师总评，均为激发想象力与带来欢笑而精心创作的娱乐内容。您可以将结果卡片保存为高清图片，分享到微信、朋友圈、小红书或 Instagram 快拍，向好友展示你的奇趣豪宅！"
+      "art3P2": "每套房屋注明的建造年份、估算价值、特色功能以及 AI 鉴定师总评，均为激发想象力与带来欢笑而精心创作的娱乐内容。您可以将结果卡片保存为高清图片，分享到微信、朋友圈、小红书或 Instagram 快拍，向好友展示你的奇趣豪宅！",
+      "art4Title": "🏆 4. 烂房里挑最好 vs 豪宅里挑最不想住 房屋锦标赛指南",
+      "art4P1": "从 16 强到 256 强，让 1,000 套房屋一对一淘汰对决，测出你的居住偏好。你可以从 0~499 级离谱房屋中选出勉强能住的，也可以从 500~999 级豪宅中找出意外不便的一套。",
+      "art4P2": "把相同的对阵种子链接分享给朋友，就能用完全一样的候选组合一决高下。"
     },
     "footer": {
       "brand": "最适合你的房子 (MyHome)",
@@ -2338,6 +2689,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 已打开 WhatsApp 分享窗口！",
       "tiktokDirectBtn": "分享到抖音/TikTok（9:16卡片与链接）",
       "tiktokDownloadedToast": "🎵 9:16 快拍图片已下载且链接已复制！可在抖音/TikTok中发布照片并附带链接。"
+    },
+    "nav": {
+      "hub": "✨ TellMyName 中心",
+      "homeShort": "我的家",
+      "foodShort": "今天吃什么？",
+      "jobShort": "我的职业",
+      "carShort": "我的座驾",
+      "photodiary": "摄影日记",
+      "footerHub": "✨ TellMyName 中心",
+      "footerHome": "🏠 适合我的家",
+      "footerFood": "🍱 今天吃什么？",
+      "footerJob": "💼 查找我的职业",
+      "footerCar": "🚗 查找我的座驾",
+      "footerPhotodiary": "📸 摄影日记"
+    },
+    "inlineStory": {
+      "titleHome": "📸 社交分享图预览（{name} 示例）",
+      "subHome": "只需在上方搜索框输入名字，即可马上生成适合你的房屋竖版分享图！",
+      "titleJob": "📸 社交分享图预览（{name} 示例）",
+      "subJob": "只需在上方搜索框输入名字，即可马上生成适合你的职业竖版分享图！",
+      "titleCar": "📸 社交分享图预览（{name} 示例）",
+      "subCar": "只需在上方搜索框输入名字，即可马上生成适合你的座驾竖版分享图！",
+      "downloadBtn": "📥 立即保存此分享图",
+      "themeSunset": "晚霞",
+      "themeCert": "鉴定书",
+      "themeCyber": "霓虹"
     }
   },
   "ms": {
@@ -2479,7 +2856,10 @@ export const UI_DICTIONARY = {
       "art2P2": "Selain itu, tahap genap (0, 2, 4...) memaparkan seni bina pelik yang benar-benar wujud di dunia, manakala tahap ganjil (1, 3, 5...) menampilkan kediaman imaginasi daripada filem, novel sains fiksyen dan mitologi. Susunan berselang-seli 50:50 ini menggabungkan pengetahuan menarik dan hiburan santai serentak.",
       "art3Title": "🛡️ 3. Selamat dan peribadi: Tiada data peribadi disimpan",
       "art3P1": "MyHome tidak pernah menyimpan sebarang nama atau sejarah carian anda pada pelayan pusat. Segala pengiraan diproses serta-merta dalam memori pelayar anda dan terpadam serta-merta, membolehkan sesiapa sahaja mencubanya dengan rasa selamat dan tenang.",
-      "art3P2": "Tahun binaan, nilai anggaran, keistimewaan dan ulasan penilai AI yang dipaparkan adalah kandungan rekaan santai yang dicipta untuk menceriakan hari anda. Simpan kad keputusan sebagai imej dan kongsikan di Instagram Story, TikTok atau WhatsApp untuk berbangga dengan rumah baharu anda!"
+      "art3P2": "Tahun binaan, nilai anggaran, keistimewaan dan ulasan penilai AI yang dipaparkan adalah kandungan rekaan santai yang dicipta untuk menceriakan hari anda. Simpan kad keputusan sebagai imej dan kongsikan di Instagram Story, TikTok atau WhatsApp untuk berbangga dengan rumah baharu anda!",
+      "art4Title": "🏆 4. Panduan Kejohanan Rumah: Terbaik daripada Terburuk vs Terburuk daripada Terbaik",
+      "art4P1": "Bandingkan 1,000 buah rumah secara satu lawan satu dalam kejohanan 16 hingga 256 pilihan untuk mengenali cita rasa anda. Pilih rumah yang masih boleh didiami dalam tahap 0–499, atau rumah mewah yang rupa-rupanya menyusahkan dalam tahap 500–999.",
+      "art4P2": "Kongsi pautan kod carta yang sama dengan rakan supaya anda berdua bersaing dengan senarai calon yang sama tepat."
     },
     "footer": {
       "brand": "Rumah Yang Sesuai Untuk Anda (MyHome)",
@@ -2502,6 +2882,32 @@ export const UI_DICTIONARY = {
       "whatsappOpenedToast": "🟢 Tetingkap perkongsian WhatsApp telah dibuka!",
       "tiktokDirectBtn": "Kongsi ke TikTok (Kad 9:16 & Pautan)",
       "tiktokDownloadedToast": "🎵 Story 9:16 dimuat turun dan pautan disalin! Muat naik ke TikTok dengan pelekat pautan."
+    },
+    "nav": {
+      "hub": "✨ TellMyName Hub",
+      "homeShort": "Rumah Saya",
+      "foodShort": "Makan apa?",
+      "jobShort": "Kerja Saya",
+      "carShort": "Kereta Saya",
+      "photodiary": "Diari Foto",
+      "footerHub": "✨ TellMyName Hub",
+      "footerHome": "🏠 Rumah yang Sesuai",
+      "footerFood": "🍱 Nak Makan Apa Hari Ini?",
+      "footerJob": "💼 Cari Kerja Saya",
+      "footerCar": "🚗 Cari Kereta Saya",
+      "footerPhotodiary": "📸 Diari Foto"
+    },
+    "inlineStory": {
+      "titleHome": "📸 Pratonton Imej Instagram (contoh {name})",
+      "subHome": "Taip sahaja nama anda di kotak carian di atas untuk terus menjana imej Story Instagram rumah yang sesuai dengan anda!",
+      "titleJob": "📸 Pratonton Imej Instagram (contoh {name})",
+      "subJob": "Taip sahaja nama anda di kotak carian di atas untuk terus menjana imej Story Instagram pekerjaan yang sesuai dengan anda!",
+      "titleCar": "📸 Pratonton Imej Instagram (contoh {name})",
+      "subCar": "Taip sahaja nama anda di kotak carian di atas untuk terus menjana imej Story Instagram kereta yang sesuai dengan anda!",
+      "downloadBtn": "📥 Simpan Imej Instagram Ini",
+      "themeSunset": "Senja",
+      "themeCert": "Sijil",
+      "themeCyber": "Neon"
     }
   }
 };
