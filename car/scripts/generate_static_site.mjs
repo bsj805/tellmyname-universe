@@ -507,7 +507,22 @@ export async function buildStaticSite() {
     console.log('ℹ data/chunks/ not found; skipping chunk copy');
   }
 
-  // 최종 dist/ 파일 수 검증 (Zero-File-Explosion Contract: < 50 files)
+  // Copy 12-language runtime item bundles (data/i18n/*.json -> dist/data/i18n/*.json)
+  const i18nSrcDir = path.join(ROOT_DIR, 'data', 'i18n');
+  if (fs.existsSync(i18nSrcDir)) {
+    const distI18nDir = path.join(DIST_DIR, 'data', 'i18n');
+    fs.mkdirSync(distI18nDir, { recursive: true });
+    let i18nCount = 0;
+    for (const fn of fs.readdirSync(i18nSrcDir)) {
+      if (fn.endsWith('.json')) {
+        fs.copyFileSync(path.join(i18nSrcDir, fn), path.join(distI18nDir, fn));
+        i18nCount++;
+      }
+    }
+    console.log(`✔ Copied ${i18nCount} language bundles to dist/data/i18n/`);
+  }
+
+  // 최종 dist/ 파일 수 검증 (Zero-File-Explosion Contract: <= 80 files)
   const allDistFiles = listFilesRecursively(DIST_DIR);
   const totalFiles = allDistFiles.length;
   console.log('\n======================================================');
@@ -517,7 +532,7 @@ export async function buildStaticSite() {
   console.log('======================================================');
 
   assert(
-    totalFiles <= 60,
+    totalFiles <= 80,
     `File explosion detected! Expected < 50 files in dist/, but found ${totalFiles}`
   );
   console.log(`✔ Zero-File-Explosion Verified: ${totalFiles} < 50 files`);

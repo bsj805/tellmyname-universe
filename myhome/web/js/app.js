@@ -7,7 +7,7 @@ import { renderHouseArtworkSvg, getHouseArtworkSvgDataUri } from './lib/taxonomy
 import { getNextActiveLevel, getPrevActiveLevel, getRandomActiveLevel, normalizeToActiveLevel, MAX_LEVEL, GOOD_HOUSE_THRESHOLD } from './lib/constants.js';
 import { openShareModal, copyShareUrl } from './share.js?v=20261125';
 import { renderStoryCanvas } from './share.js?v=20261125';
-import { SUPPORTED_LANGUAGES, LANGUAGE_MAP, UI_DICTIONARY, getTranslation, localizeHouse, getWorldCupTranslation } from './lib/i18n.js';
+import { SUPPORTED_LANGUAGES, LANGUAGE_MAP, UI_DICTIONARY, getTranslation, localizeHouse, getWorldCupTranslation, ensureLangBundle } from './lib/i18n.js';
 import { LEVEL_TO_NAME_MAP, getSitemapNameForLevel } from './lib/level_name_map.js';
 import { openWorldCupMode, setWorldCupLanguage, renderWorldCup } from './worldcup.js';
 import { renderCrossLevelSectionHtml } from './lib/cross_level_map.js';
@@ -845,6 +845,21 @@ export function setLanguage(langCode, updateUrl = true) {
     }
     window.history.replaceState(window.history.state, '', url.toString());
   }
+
+  // Lazy-load full 1,000-house native translation bundle for non-ko/en languages
+  if (code !== 'ko' && code !== 'en' && typeof ensureLangBundle === 'function') {
+    ensureLangBundle(code).then((loaded) => {
+      if (loaded && state.lang === code) {
+        if (state.currentHouse) renderCard(state.currentHouse, state.activeName, state.activeStrokeInfo);
+        state.scrollRenderedCount = 0;
+        renderScrollPreviewList(true);
+        if (state.activeTab !== 'search') {
+          const wcRoot = document.getElementById('worldcup-root');
+          if (wcRoot) renderWorldCup(wcRoot);
+        }
+      }
+    });
+  }
 }
 
 /**
@@ -1009,6 +1024,26 @@ function updateLocalizedStaticTexts() {
     setElText('footer-link-terms', dict.footer.terms);
     setElText('footer-link-consent', dict.footer.consent);
     setElText('footer-desc-text', dict.footer.desc);
+  }
+
+  // Top editorial pills & Featured Editorial Studio Guides (14-language)
+  if (dict.editorialUi) {
+    setElText('top-link-guides', dict.editorialUi.topGuides);
+    setElText('top-link-gallery', dict.editorialUi.topGallery);
+    setElText('featured-guides-title', dict.editorialUi.guidesTitle);
+    setElText('featured-guides-subtitle', dict.editorialUi.guidesSub);
+    setElText('featured-guides-all-btn', dict.editorialUi.guidesAllBtn);
+    const guideLinks = document.querySelectorAll('.featured-guides-grid .featured-guide-link');
+    if (Array.isArray(dict.editorialUi.guidesCards)) {
+      guideLinks.forEach((a, idx) => {
+        const pair = dict.editorialUi.guidesCards[idx];
+        if (!pair) return;
+        const st = a.querySelector('strong');
+        const sp = a.querySelector('span');
+        if (st) st.textContent = pair[0];
+        if (sp) sp.textContent = pair[1];
+      });
+    }
   }
 
   // Loading Overlay

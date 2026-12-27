@@ -2032,6 +2032,33 @@ export function getWorldCupTranslation(lang = 'ko') {
  * @param {string|null} [nameQuery=null] Current candidate name
  * @returns {object}
  */
+const RUNTIME_LANG_BUNDLES = {};
+const RUNTIME_LANG_PROMISES = {};
+
+export async function ensureLangBundle(lang) {
+  if (!lang || lang === 'ko' || lang === 'en') return false;
+  if (RUNTIME_LANG_BUNDLES[lang]) return false;
+  if (typeof fetch !== 'function') return false;
+  if (RUNTIME_LANG_PROMISES[lang]) return RUNTIME_LANG_PROMISES[lang];
+  RUNTIME_LANG_PROMISES[lang] = (async () => {
+    const urls = [`/data/i18n/${encodeURIComponent(lang)}.json`, `/job/data/i18n/${encodeURIComponent(lang)}.json`];
+    for (const url of urls) {
+      try {
+        const resp = await fetch(url);
+        if (resp.ok) {
+          const ct = resp.headers.get('content-type') || '';
+          if (ct.includes('json')) {
+            RUNTIME_LANG_BUNDLES[lang] = await resp.json();
+            return true;
+          }
+        }
+      } catch (_) {}
+    }
+    return false;
+  })();
+  return RUNTIME_LANG_PROMISES[lang];
+}
+
 export function localizeJob(job, lang = 'ko', nameQuery = null) {
   if (!job) return job;
 
@@ -2060,14 +2087,15 @@ export function localizeJob(job, lang = 'ko', nameQuery = null) {
 
   const masterJob = MASTER_JOBS?.[lv];
   const masterEn = job.en || masterJob?.en;
+  const rtEntry = RUNTIME_LANG_BUNDLES[selectedLang]?.[String(lv)];
 
-  const rawTitle = masterEn?.title || (/[가-힣]/.test(String(job.title || '')) ? `Level ${lv} Special Occupation` : job.title);
+  const rawTitle = rtEntry?.t || masterEn?.title || (/[가-힣]/.test(String(job.title || '')) ? `Level ${lv} Special Occupation` : job.title);
   const title = String(rawTitle || '').replace(/\s*[—-]\s*Tier\s*#\d+/gi, '').replace(/\s*\(Tier\s*#\d+\)/gi, '').trim();
-  let era = masterEn?.era || masterEn?.builtYear || (/[가-힣]/.test(String(job.era || job.builtYear || '')) ? 'Contemporary & Multiverse' : (job.era || job.builtYear));
-  let estimatedSalary = masterEn?.estimatedSalary || masterEn?.estimatedValue || (/[가-힣]/.test(String(job.estimatedSalary || job.estimatedValue || '')) ? '$50,000 / year' : (job.estimatedSalary || job.estimatedValue));
-  const rawDuty = masterEn?.specialDuty || masterEn?.specialFeature || (/[가-힣]/.test(String(job.specialDuty || job.specialFeature || '')) ? 'Performs unique tasks across the multiverse.' : (job.specialDuty || job.specialFeature));
+  let era = rtEntry?.y || masterEn?.era || masterEn?.builtYear || (/[가-힣]/.test(String(job.era || job.builtYear || '')) ? 'Contemporary & Multiverse' : (job.era || job.builtYear));
+  let estimatedSalary = rtEntry?.v || masterEn?.estimatedSalary || masterEn?.estimatedValue || (/[가-힣]/.test(String(job.estimatedSalary || job.estimatedValue || '')) ? '$50,000 / year' : (job.estimatedSalary || job.estimatedValue));
+  const rawDuty = rtEntry?.f || masterEn?.specialDuty || masterEn?.specialFeature || (/[가-힣]/.test(String(job.specialDuty || job.specialFeature || '')) ? 'Performs unique tasks across the multiverse.' : (job.specialDuty || job.specialFeature));
   const specialDuty = String(rawDuty || '').replace(/\s*[—-]\s*Tier\s*#\d+/gi, '').trim();
-  const rawVerdict = masterEn?.aiVerdict || (/[가-힣]/.test(String(job.aiVerdict || '')) ? 'An iconic career certified by the Multiverse Career Registry.' : job.aiVerdict);
+  const rawVerdict = rtEntry?.a || masterEn?.aiVerdict || (/[가-힣]/.test(String(job.aiVerdict || '')) ? 'An iconic career certified by the Multiverse Career Registry.' : job.aiVerdict);
   const aiVerdict = String(rawVerdict || '').replace(/\s*[—-]\s*Tier\s*#\d+/gi, '').trim();
 
   return {

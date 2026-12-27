@@ -1132,6 +1132,18 @@ export function setLanguage(langCode, updateUrl = true) {
       window.history.replaceState(window.history.state, '', url.toString());
     } catch (_) {}
   }
+
+  if (code !== 'ko' && code !== 'en' && typeof i18nMod.ensureLangBundle === 'function') {
+    i18nMod.ensureLangBundle(code).then((loaded) => {
+      if (loaded && state.lang === code) {
+        if (state.currentCar) renderCard(state.currentCar, state.activeName, state.activeStrokeInfo);
+        if (state.activeTab !== 'finder' && state.activeTab !== 'search') {
+          const wcRoot = document.getElementById('worldcup-root');
+          if (wcRoot) renderWorldCup(wcRoot);
+        }
+      }
+    });
+  }
 }
 
 export const ENGLISH_SAMPLE_NAMES = [

@@ -172,6 +172,21 @@ export async function buildStaticSite() {
   }
   console.log(`✔ Successfully copied ${copiedChunksCount} JSON chunks to dist/data/chunks/`);
 
+  // 4-b. Copy 12-language runtime item bundles (data/i18n/*.json -> dist/data/i18n/*.json)
+  const i18nSrcDir = path.join(ROOT_DIR, 'data', 'i18n');
+  if (fs.existsSync(i18nSrcDir)) {
+    const distI18nDir = path.join(DIST_DIR, 'data', 'i18n');
+    fs.mkdirSync(distI18nDir, { recursive: true });
+    let i18nCount = 0;
+    for (const fn of fs.readdirSync(i18nSrcDir)) {
+      if (fn.endsWith('.json')) {
+        fs.copyFileSync(path.join(i18nSrcDir, fn), path.join(distI18nDir, fn));
+        i18nCount++;
+      }
+    }
+    console.log(`✔ Copied ${i18nCount} language bundles to dist/data/i18n/`);
+  }
+
   // 5. 50,000 시드 이름 읽기 및 분할 Sitemap 생성
   console.log('\n[5/8] Reading 50,000 seed names & generating split XML sitemaps...');
   if (!fs.existsSync(SEED_NAMES_PATH)) {
@@ -526,8 +541,8 @@ export async function buildStaticSite() {
   console.log('======================================================');
 
   assert(
-    totalFiles <= 60,
-    `File explosion detected! Expected < 50 files in dist/, but found ${totalFiles}`
+    totalFiles <= 80,
+    `File explosion detected! Expected <= 80 files in dist/, but found ${totalFiles}`
   );
   console.log(`✔ Zero-File-Explosion Verified: ${totalFiles} < 50 files`);
   console.log(`✔ Build completed in ${Date.now() - startTime}ms`);

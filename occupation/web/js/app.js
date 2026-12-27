@@ -5,7 +5,7 @@ import { analyzeNameToJob } from './lib/hash.js';
 import { getJobConceptByLevel, renderJobArtworkSvg, getJobArtworkSvgDataUri } from './lib/taxonomy.js';
 import { getNextActiveLevel, getPrevActiveLevel, getRandomActiveLevel, MAX_LEVEL, GOOD_JOB_THRESHOLD } from './lib/constants.js';
 import { openShareModal, copyShareUrl, renderStoryCanvas } from './share.js?v=20261125';
-import { SUPPORTED_LANGUAGES, LANGUAGE_MAP, UI_DICTIONARY, getTranslation, localizeJob, getWorldCupTranslation } from './lib/i18n.js';
+import { SUPPORTED_LANGUAGES, LANGUAGE_MAP, UI_DICTIONARY, getTranslation, localizeJob, getWorldCupTranslation, ensureLangBundle } from './lib/i18n.js';
 import { LEVEL_TO_NAME_MAP, getSitemapNameForLevel } from './lib/level_name_map.js';
 import { openWorldCupMode, setWorldCupLanguage, renderWorldCup } from './worldcup.js';
 import { renderCrossLevelSectionHtml } from './lib/cross_level_map.js';
@@ -795,6 +795,20 @@ export function setLanguage(langCode, updateUrl = true) {
       url.searchParams.set('lang', code);
     }
     window.history.replaceState(window.history.state, '', url.toString());
+  }
+
+  if (code !== 'ko' && code !== 'en' && typeof ensureLangBundle === 'function') {
+    ensureLangBundle(code).then((loaded) => {
+      if (loaded && state.lang === code) {
+        if (state.currentJob) renderCard(state.currentJob, state.activeName, state.activeStrokeInfo);
+        state.scrollRenderedCount = 0;
+        renderScrollPreviewList(true);
+        if (state.activeTab !== 'search') {
+          const wcRoot = document.getElementById('worldcup-root');
+          if (wcRoot) renderWorldCup(wcRoot);
+        }
+      }
+    });
   }
 }
 
